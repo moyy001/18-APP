@@ -276,14 +276,14 @@ aprapp-clone.pages.dev
 客服按钮的统一开启和旧会话自动恢复逻辑位于：
 
 ```text
-site\assets\js\crisp-chat.js
+site\assets\js\support-widget.js
 ```
 
 正常更换 Website ID 时不需要修改这个辅助文件。它会先正常打开聊天；只有 2.5 秒后仍未展开时，才为当前访客重置一次失效会话并重试，解决网站从旧 Crisp 工作区切换到新工作区后一直转圈的问题。
 
 替换后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；分别点击首页“咨询详情”、套餐页“Buy Now”和统计页“与在线客服聊天！”，应看到完整聊天窗口及“输入你的信息…”输入框。最后在你的 Crisp 收件箱确认新访客出现；如果要实际发送测试消息，消息内容应注明“部署测试”。
 
-如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `client.crisp.chat/l.js` 加载代码和 `crisp-chat.js` 引用，并把所有 `window.openCrispChat()` 按钮改成你的客服链接。
+如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `client.crisp.chat/l.js` 加载代码和 `support-widget.js` 引用，并把所有 `window.openCrispChat()` 按钮改成你的客服链接。
 
 ### 4.2 Tawk.to 已删除，不需要填写
 
@@ -980,7 +980,7 @@ site\2020-statistics.html
 2. Crisp → Settings → Workspace Settings → Information → `Domain` 应只填写实际访问域名，例如 `aprapp-clone.pages.dev`，不要带 `https://`。
 3. Crisp → Chatbox Settings → Security 中确认没有把聊天框锁到其他域名。
 4. Crisp → Chatbox Settings → Restrictions 中确认没有隐藏当前页面、国家、语言或 IP。
-5. 关闭广告拦截器后强制刷新页面，再点击页面内的“咨询详情”，等待约 3 秒；`site\assets\js\crisp-chat.js` 会自动恢复从旧工作区遗留的失效访客会话。
+5. 强制刷新页面，再点击页面内的“咨询详情”，等待约 6 秒；`site\assets\js\support-widget.js` 会自动恢复从旧工作区遗留的失效访客会话。辅助文件使用中性名称，避免常见拦截规则误判文件名。
 6. 仍无反应时，用无痕窗口访问网站。如果无痕窗口正常，说明只是旧浏览器会话；无需修改源码，也不要随意清空 Crisp 的全部封禁规则。
 
 ### 视频打不开
