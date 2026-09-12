@@ -15,4 +15,4 @@ Cloudflare Pages 发布目录：`site`
 - 服务端：`functions/api/contact.js`
 - 浏览器提交逻辑：`site/assets/js/cloudflare-forms.js`
 - 支持：Turnstile、蜜罐、Telegram 通知、Resend 邮箱通知。
-- 密钥配置：见部署教程的 2.10–2.19，真实 Secret 不得提交到 GitHub。
+- 密钥配置：见部署教程的 4.10–4.19，真实 Secret 不得提交到 GitHub。

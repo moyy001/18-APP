@@ -2,9 +2,104 @@
 
 > 适用项目：`D:\xmu\aprapp-clone`
 >
-> **先不要直接公开上线原版。** 当前工程仍保留原站品牌、客服账号、追踪配置、联系方式和下载地址，仅用于保真验收。请先完成本文第 2 章的替换。
+> **先不要直接公开上线原版。** 当前工程仍保留原站品牌、客服账号、追踪配置、联系方式和下载地址，仅用于保真验收。请先完成本文第四步的替换。
 
-## 0. 你要完成什么
+## 教程总路线
+
+请严格按照这个顺序操作：
+
+```text
+从 GitHub 下载源码
+→ 解压并用 VS Code 打开
+→ 替换原版品牌、账号、联系方式和下载链接
+→ 创建 Turnstile
+→ 将修改后的源码推回 GitHub
+→ Cloudflare Pages 连接 GitHub
+→ 填写构建目录 site
+→ 添加 Telegram/邮箱/Turnstile Secrets
+→ 重新部署
+→ 使用 pages.dev 测试
+→ 绑定正式域名
+→ 做发布前残留检查
+```
+
+## 第一步：从 GitHub 下载源码
+
+项目私有仓库：
+
+```text
+https://github.com/moyy001/aprapp-clone
+```
+
+只有 GitHub 账号 `moyy001` 和以后被邀请的协作者可以打开这个私有仓库。
+
+### 方法 A：完全不会 Git，下载 ZIP
+
+1. 登录 GitHub。
+2. 打开 `https://github.com/moyy001/aprapp-clone`。
+3. 点击绿色的 `Code` 按钮。
+4. 点击 `Download ZIP`。
+5. 下载完成后，右键 ZIP 文件，选择“全部解压”。
+6. 将解压出来的文件夹放到容易找到的位置，例如：
+
+```text
+D:\websites\aprapp-clone
+```
+
+7. 确认文件夹里面直接能看到：
+
+```text
+README.md
+CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md
+site
+functions
+```
+
+如果最外层还有一个同名文件夹，要进入下一层，直到看见 `site` 和 `functions`。
+
+ZIP 方法适合第一次下载，但以后无法一键把修改推回 GitHub。要长期维护，推荐方法 B。
+
+### 方法 B：推荐，使用 GitHub Desktop
+
+1. 安装并打开 GitHub Desktop。
+2. 登录 GitHub 账号 `moyy001`。
+3. 选择 `File` → `Clone repository`。
+4. 在 GitHub.com 列表中找到 `moyy001/aprapp-clone`。
+5. Local path 选择你希望保存源码的位置。
+6. 点击 `Clone`。
+7. 下载完成后点击 `Show in Explorer` 可以打开源码文件夹。
+
+以后修改完成，在 GitHub Desktop 左下角填写本次修改说明，点击 `Commit to main`，再点击顶部 `Push origin`，Cloudflare 才能收到最新代码。
+
+### 方法 C：会一点命令行时使用
+
+打开 PowerShell，执行：
+
+```powershell
+cd D:\websites
+git clone https://github.com/moyy001/aprapp-clone.git
+cd aprapp-clone
+```
+
+如果提示登录，用 GitHub 浏览器授权。不要输入 GitHub 账号密码，也不要把 Token 写进命令。
+
+### 下载完成后的目录说明
+
+```text
+aprapp-clone\
+├─ site\                 Cloudflare 实际发布的网站文件
+├─ functions\            Cloudflare 表单后台函数
+├─ tools\                本地分析和验收工具
+├─ REPORTS\              原站分析报告
+├─ README.md              仓库首页说明
+├─ CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md
+├─ POST_CLONE_CUSTOMIZATION_GUIDE.md
+└─ .gitignore             防止密钥和分析证据被上传
+```
+
+日常修改主要集中在 `site`。表单服务器代码在 `functions`。真实密钥不在任何源码目录中，而是在 Cloudflare Dashboard 的 Secrets 里。
+
+## 第二步：认识要部署的内容
 
 整个过程只有四件事：
 
@@ -21,7 +116,7 @@ site
 
 不要把整个项目根目录填成发布目录，也不要填写 `RECON`。
 
-## 1. 先备份
+## 第三步：先备份
 
 在 Windows 文件资源管理器打开：
 
@@ -37,7 +132,7 @@ aprapp-clone-backup
 
 以后改错时可以从备份恢复。
 
-## 2. 上线前必须替换的内容
+## 第四步：上线前必须替换的内容
 
 推荐使用 VS Code。打开 VS Code 后选择“文件 → 打开文件夹”，选择：
 
@@ -47,7 +142,25 @@ D:\xmu\aprapp-clone
 
 按 `Ctrl + Shift + F` 可以搜索整个项目。修改后按 `Ctrl + S` 保存。
 
-### 2.1 Crisp 客服账号
+### 4.0 原版保留项总表：每一项在哪里改
+
+| 原版保留内容 | 搜索什么 | 修改文件 | 应该换成什么 |
+|---|---|---|---|
+| Crisp 客服 | `124d1889-7744-4366-a7e7-ae1eaf961a5a` | `site/index.html`、`site/premium/index.html`、`site/2020-statistics.html` | 你的 Crisp Website ID |
+| Tawk.to 客服 | `58127f62c7829d0cd36c88a9/default` | `site/premium/js/scripts.js` | 你的 Tawk 嵌入路径，或删除 Tawk 加载段 |
+| Telegram 联系链接 | `https://t.me/aprapproot` | `site/index.html`、`site/2020-statistics.html` | 你的公开 Telegram 联系链接 |
+| LINE 联系链接 | `https://line.me/ti/p/v_NxA7Vzrf` | 同上 | 你的 LINE 链接 |
+| WhatsApp 联系链接 | `https://wa.me/14422184631` | 同上 | 你的 WhatsApp 链接 |
+| 联系邮箱 | `AprAppRoot@gmail.com` | 同上 | 你的公开客服邮箱 |
+| APP/商店入口 | `https://app.aprapp.org` | `site/index.html` | 你的商店或下载地址 |
+| 原品牌 | `APRIL`、`AprApp`、`APR-Team` | 三个 HTML 和图片目录 | 你的品牌名、团队名和 Logo |
+| 原域名 | `aprapp.org` | 全项目搜索，重点三个 HTML | 你的正式域名 |
+| 原价格 | `10880`、`15360`、`20160` | `site/index.html`、`site/premium/index.html` | 你的价格和币种 |
+| Turnstile 占位符 | `YOUR_TURNSTILE_SITE_KEY` | 三个 HTML | 你的公开 Turnstile Site Key |
+
+修改时不要使用“全部替换”后直接关闭。逐个查看结果，尤其不要修改报告文件中的历史说明。真正上线使用的是 `site` 和 `functions` 目录。
+
+### 4.1 Crisp 客服账号
 
 原版 Crisp Website ID：
 
@@ -67,7 +180,7 @@ site\2020-statistics.html
 
 如果你不使用 Crisp：不要只删除 ID。还要删除同一段中的 `client.crisp.chat/l.js` 加载代码，并把所有 `$crisp.push(['do','chat:open'])` 按钮改成你的客服链接。
 
-### 2.2 Tawk.to 客服账号
+### 4.2 Tawk.to 客服账号
 
 修改文件：
 
@@ -83,7 +196,7 @@ https://embed.tawk.to/58127f62c7829d0cd36c88a9/default
 
 把它替换为 Tawk.to 后台提供给你的完整嵌入地址。如果只使用 Crisp，可以删除 `scripts.js` 中加载 Tawk.to 的那一小段代码，但不要删除整个 `scripts.js`。
 
-### 2.3 Telegram、LINE、WhatsApp 和邮箱
+### 4.3 Telegram、LINE、WhatsApp 和邮箱
 
 修改两个文件：
 
@@ -103,7 +216,7 @@ AprAppRoot@gmail.com
 
 注意：链接和页面上显示的文字都要修改。例如更换邮箱时，`mailto:` 后面的地址和用户看见的邮箱文字都要换。
 
-### 2.4 APP、Google Play、App Store 和 APK 链接
+### 4.4 APP、Google Play、App Store 和 APK 链接
 
 主要修改文件：
 
@@ -129,7 +242,7 @@ download
 下载
 ```
 
-### 2.5 品牌、域名、标题和文案
+### 4.5 品牌、域名、标题和文案
 
 重点修改三个页面：
 
@@ -157,7 +270,7 @@ aprapp.org
 - 图片的 `alt` 文本。
 - 所有绝对链接。
 
-### 2.6 Logo、favicon 和图片
+### 4.6 Logo、favicon 和图片
 
 首页通用图片目录：
 
@@ -180,7 +293,7 @@ site\assets\images\favicon.webp
 
 最省事的替换方法：把你的图片转为 WebP，保持原文件名覆盖，并尽量保持原图片宽高比例。覆盖后刷新浏览器；如果图片被拉伸，再调整 HTML 中的 `width` 或对应 CSS。
 
-### 2.7 价格、团队资料和统计内容
+### 4.7 价格、团队资料和统计内容
 
 价格和首页内容：
 
@@ -212,7 +325,7 @@ site\assets\images\StatisticalReport_*.webp
 20160
 ```
 
-### 2.8 Cloudflare 追踪
+### 4.8 Cloudflare 追踪
 
 当前 HTML 保留原版 Cloudflare Rocket Loader 标记：
 
@@ -226,7 +339,7 @@ site\2020-statistics.html
 
 如果需要 Web Analytics：登录 Cloudflare → Web Analytics → Add a site，复制 Cloudflare 为你的站点生成的脚本，再放到三个 HTML 的 `</body>` 前。只使用你自己的 Token。
 
-### 2.9 表单后台
+### 4.9 表单后台
 
 原站存在 PHP 地址，但 Cloudflare Pages **不能直接运行 PHP**：
 
@@ -255,7 +368,7 @@ site\premium\index.html
 
 不要把邮件服务私钥、Cloudflare API Token 或数据库密码写进 HTML/JS。私钥必须放在 Cloudflare 项目的 Settings → Variables and Secrets。
 
-### 2.10 本项目已经加入的表单功能
+### 4.10 本项目已经加入的表单功能
 
 源码已经准备好以下功能：
 
@@ -280,7 +393,7 @@ site\2020-statistics.html
 site\premium\index.html
 ```
 
-### 2.11 创建 Cloudflare Turnstile 密钥
+### 4.11 创建 Cloudflare Turnstile 密钥
 
 1. 登录 Cloudflare Dashboard。
 2. 左侧找到 `Turnstile`。
@@ -309,7 +422,7 @@ Site Key：公开标识，可以写在 HTML 中。
 Secret Key：秘密验证密钥，绝对不能写入源码或 GitHub。
 ```
 
-### 2.12 把 Turnstile Site Key 写进网页
+### 4.12 把 Turnstile Site Key 写进网页
 
 在 VS Code 按 `Ctrl + Shift + F`，全局搜索：
 
@@ -327,7 +440,7 @@ site\premium\index.html
 
 Site Key 本来就是给浏览器公开使用的，可以提交到 GitHub。不要在这里填写 Secret Key。
 
-### 2.13 把 Turnstile Secret Key 加到 Cloudflare
+### 4.13 把 Turnstile Secret Key 加到 Cloudflare
 
 网站部署完成后：
 
@@ -348,7 +461,7 @@ TURNSTILE_SECRET_KEY
 
 变量名不能增加空格、不能改成中文、大小写不能改变。保存以后 Cloudflare 通常不会再次显示完整 Secret，这是正常现象。
 
-### 2.14 创建 Telegram Bot 通知
+### 4.14 创建 Telegram Bot 通知
 
 1. 在 Telegram 搜索官方账号 `@BotFather`，确认用户名拼写正确。
 2. 向 BotFather 发送 `/newbot`。
@@ -379,7 +492,7 @@ TELEGRAM_CHAT_ID = 你的 Chat ID
 
 两项都选择 `Encrypt/Secret`。如果只配置其中一项，Telegram 通知不会工作。
 
-### 2.15 创建邮箱通知（Resend）
+### 4.15 创建邮箱通知（Resend）
 
 邮箱通知采用 Resend API。步骤：
 
@@ -407,7 +520,7 @@ NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
 网站通知 <notice@example.com>
 ```
 
-### 2.16 Cloudflare 最终变量清单
+### 4.16 Cloudflare 最终变量清单
 
 至少必须配置 Turnstile Secret，再选择 Telegram或邮箱中的一种通知方式：
 
@@ -422,7 +535,7 @@ NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
 
 如果 Telegram 和邮箱全部配置，访客提交一次，你会同时收到 Telegram 和邮件。
 
-### 2.17 保存密钥后重新部署
+### 4.17 保存密钥后重新部署
 
 变量保存后：
 
@@ -433,7 +546,7 @@ NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
 
 旧部署在创建时可能没有读取到新变量，因此添加 Secret 后一定要重新部署再测试。
 
-### 2.18 配置频率限制
+### 4.18 配置频率限制
 
 Turnstile 和蜜罐已经能过滤大量机器人。如果你的 Cloudflare 套餐提供 Rate limiting rules，再增加一层：
 
@@ -453,7 +566,7 @@ Turnstile 和蜜罐已经能过滤大量机器人。如果你的 Cloudflare 套�
 
 不同 Cloudflare 套餐可用次数和界面可能不同。如果你的账户没有该功能，Turnstile + 蜜罐仍然可以使用。
 
-### 2.19 怎样测试表单是否成功
+### 4.19 怎样测试表单是否成功
 
 1. 使用正式 `pages.dev` 或自定义域名打开网站，不能双击本地 HTML 文件测试 Turnstile。
 2. 填写真实测试邮箱和留言。
@@ -473,7 +586,7 @@ Turnstile 和蜜罐已经能过滤大量机器人。如果你的 Cloudflare 套�
 
 不要把真实密钥发在聊天截图、教程截图或 GitHub Issue 中。需要我代为配置时，也应通过 Cloudflare 的 Secret 输入流程，不要写进源码文件。
 
-## 3. 修改完成后的本地检查
+## 第五步：修改完成后的本地检查
 
 项目当前预览地址：
 
@@ -504,7 +617,7 @@ app.aprapp.org
 aprapp.org
 ```
 
-## 4. 上传到 GitHub
+## 第六步：把修改后的源码上传到 GitHub
 
 ### 推荐方式：私有仓库
 
@@ -540,7 +653,7 @@ git commit -m "Update website"
 git push
 ```
 
-## 5. 在 Cloudflare Pages 连接 GitHub
+## 第七步：在 Cloudflare Pages 连接 GitHub
 
 1. 登录 Cloudflare Dashboard。
 2. 左侧进入 `Workers & Pages`。
@@ -583,7 +696,7 @@ https://aprapp-clone.pages.dev
 
 如果首页 404，第一件事是确认 Build output directory 为 `site`，并确认仓库里存在 `site/index.html`。
 
-## 6. 绑定自己的域名
+## 第八步：绑定自己的域名
 
 1. 打开 Cloudflare → Workers & Pages → 你的项目。
 2. 点击 `Custom domains`。
@@ -595,7 +708,7 @@ https://aprapp-clone.pages.dev
 
 不要删除还在使用的旧 DNS 记录。正式切换前先用 `pages.dev` 地址完整测试。
 
-## 7. 每次修改如何自动上线
+## 第九步：以后每次修改如何自动上线
 
 GitHub 集成成功后，每次执行 `git push`，Cloudflare Pages 都会自动重新部署。流程是：
 
@@ -605,7 +718,7 @@ GitHub 集成成功后，每次执行 `git push`，Cloudflare Pages 都会自动
 
 不要直接在 Cloudflare 线上临时改文件，否则 GitHub 源码和线上版本可能不一致。
 
-## 8. 常见问题
+## 第十步：常见问题
 
 ### 页面只有文字，没有样式
 
@@ -642,7 +755,7 @@ site\assets\mp4\aprapp-video.mp4
 
 进入 Cloudflare 项目的 Deployments，查看最新提交是否构建失败。确认生产分支仍为 `main`。
 
-## 9. 正式发布前最后确认
+## 第十一步：正式发布前最后确认
 
 - [ ] GitHub 仓库目前为 Private。
 - [ ] 原版 Crisp/Tawk/联系方式全部替换。
@@ -654,7 +767,7 @@ site\assets\mp4\aprapp-video.mp4
 - [ ] 隐私政策说明了客服、分析和表单数据用途。
 - [ ] `pages.dev` 地址验收通过后才绑定正式域名。
 
-## 10. 官方参考
+## 第十二步：官方参考
 
 - Cloudflare Pages 静态 HTML：https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
 - GitHub 集成：https://developers.cloudflare.com/pages/get-started/git-integration/
