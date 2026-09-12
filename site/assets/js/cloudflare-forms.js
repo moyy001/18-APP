@@ -3,6 +3,22 @@
   var selectors = ["#contact-form", "#mc-form", "#mc-form-premium"];
   var resultSelectors = { "contact-form": "#contact-result", "mc-form": "#mc-result", "mc-form-premium": "#mc-result-premium" };
 
+  function loadTurnstileIfConfigured() {
+    var widget = document.querySelector('.cf-turnstile[data-sitekey]');
+    var siteKey = widget && widget.getAttribute("data-sitekey");
+    if (!siteKey || siteKey === "YOUR_TURNSTILE_SITE_KEY" || document.querySelector('script[data-aprapp-turnstile="true"]')) return;
+
+    var script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    script.defer = true;
+    script.setAttribute("data-cfasync", "false");
+    script.setAttribute("data-aprapp-turnstile", "true");
+    document.head.appendChild(script);
+  }
+
+  loadTurnstileIfConfigured();
+
   function resultElement(form) {
     return document.querySelector(resultSelectors[form.id] || "");
   }

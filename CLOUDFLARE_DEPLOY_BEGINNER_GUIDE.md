@@ -174,6 +174,8 @@ D:\xmu\aprapp-clone
 
 修改时不要使用“全部替换”后直接关闭。逐个查看结果，尤其不要修改报告文件中的历史说明。真正上线使用的是 `site` 和 `functions` 目录。
 
+Turnstile 的脚本由 `site\assets\js\cloudflare-forms.js` 自动按需加载：只要页面里仍是 `YOUR_TURNSTILE_SITE_KEY`，就不会加载无效验证码，也不会产生 `400020` 错误；替换为真实 Site Key 后会自动启用，无需再手工加入脚本标签。
+
 ### 4.0.1 小白实际操作：先判断你下载的是哪个包
 
 解压后先看最外层文件：
