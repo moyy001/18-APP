@@ -161,7 +161,7 @@ D:\xmu\aprapp-clone
 | 原版保留内容 | 搜索什么 | 修改文件 | 应该换成什么 |
 |---|---|---|---|
 | Crisp 客服 | `124d1889-7744-4366-a7e7-ae1eaf961a5a` | `site/index.html`、`site/premium/index.html`、`site/2020-statistics.html` | 你的 Crisp Website ID |
-| Tawk.to 客服 | `58127f62c7829d0cd36c88a9/default` | `site/premium/js/scripts.js` | 你的 Tawk 嵌入路径，或删除 Tawk 加载段 |
+| Tawk.to 客服 | 原版曾使用 `58127f62c7829d0cd36c88a9/default` | 已从 `site/premium/js/scripts.js` 删除 | 不需要填写；正式版统一使用 Crisp |
 | Telegram 联系链接 | `https://t.me/aprapproot` | `site/index.html`、`site/2020-statistics.html` | 你的公开 Telegram 联系链接 |
 | LINE 联系链接 | `https://line.me/ti/p/v_NxA7Vzrf` | 同上 | 你的 LINE 链接 |
 | WhatsApp 联系链接 | `https://wa.me/14422184631` | 同上 | 你的 WhatsApp 链接 |
@@ -210,7 +210,6 @@ D:\xmu\aprapp-clone
 我的 LINE 公开链接：
 我的 WhatsApp 公开链接：https://wa.me/
 我的 Crisp Website ID（不用就写“不用”）：
-我的 Tawk.to 嵌入地址（不用就写“不用”）：
 我的 Google Play 链接：
 我的 App Store 链接：
 我的 APK 下载链接：
@@ -229,7 +228,6 @@ D:\xmu\aprapp-clone
 | LINE 公开链接 | LINE 提供的完整加好友链接 | LINE 的分享/加好友页面 | 可以 |
 | WhatsApp 公开链接 | `https://wa.me/国家代码手机号` | 用自己的 WhatsApp 号码拼接 | 可以 |
 | Crisp Website ID | 类似 `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` | Crisp 网站设置的安装说明 | 可以；它不是登录密码 |
-| Tawk.to 嵌入地址 | `https://embed.tawk.to/属性ID/小组件ID` | Tawk.to Administration → Chat Widget | 可以；不要填登录密码 |
 | Google Play 链接 | `https://play.google.com/store/apps/details?id=...` | 应用在 Google Play 的公开页面 | 可以 |
 | App Store 链接 | `https://apps.apple.com/.../app/.../id...` | 应用在 App Store 的公开页面 | 可以 |
 | APK 下载链接 | 必须是公网 HTTPS 文件地址 | 你的 R2、服务器或可信下载服务 | 可以 |
@@ -271,23 +269,11 @@ site\2020-statistics.html
 
 如果你不使用 Crisp：不要只删除 ID。还要删除同一段中的 `client.crisp.chat/l.js` 加载代码，并把所有 `$crisp.push(['do','chat:open'])` 按钮改成你的客服链接。
 
-### 4.2 Tawk.to 客服账号
+### 4.2 Tawk.to 已删除，不需要填写
 
-修改文件：
+原站 Premium 模板遗留了 Tawk.to，同时又加载 Crisp，造成两套客服代码共存。现已从 `site\premium\js\scripts.js` 删除 Tawk.to 的 `livechat()` 调用和加载函数。你不需要申请或填写 Tawk.to Property ID/Widget ID。
 
-```text
-site\premium\js\scripts.js
-```
-
-搜索：
-
-```text
-https://embed.tawk.to/58127f62c7829d0cd36c88a9/default
-```
-
-把它替换为 Tawk.to 后台提供给你的完整嵌入地址。如果只使用 Crisp，可以删除 `scripts.js` 中加载 Tawk.to 的那一小段代码，但不要删除整个 `scripts.js`。
-
-Tawk.to 地址通常同时包含 Property ID 和 Widget ID。请复制后台提供的完整地址，不要只改其中一半。若同时保留 Crisp 与 Tawk.to，移动端可能显示两个悬浮按钮，必须检查是否互相遮挡。
+正式版统一使用 Crisp。检查 `site` 目录时搜索 `embed.tawk.to` 和 `Tawk_API`，结果应为 0；教程和历史分析报告中仍可能出现原值，用于说明原站情况。
 
 ### 4.3 Telegram、LINE、WhatsApp 和邮箱
 
@@ -972,7 +958,7 @@ site\2020-statistics.html
 
 ### 客服按钮没反应
 
-检查 Crisp/Tawk ID 是否正确；打开浏览器开发者工具查看是否被广告拦截器、CORS 或地区网络阻止。
+检查 Crisp Website ID 是否正确；打开浏览器开发者工具查看是否被广告拦截器、CORS 或地区网络阻止。
 
 ### 视频打不开
 
@@ -989,7 +975,7 @@ site\assets\mp4\aprapp-video.mp4
 ## 第十一步：正式发布前最后确认
 
 - [ ] GitHub 仓库目前为 Private。
-- [ ] 原版 Crisp/Tawk/联系方式全部替换。
+- [ ] 原版 Crisp 和联系方式全部替换，Tawk.to 运行代码保持已删除。
 - [ ] 原品牌、域名、团队资料和价格全部替换。
 - [ ] 下载链接全部属于你。
 - [ ] 表单已连接你的服务并测试成功/失败状态。

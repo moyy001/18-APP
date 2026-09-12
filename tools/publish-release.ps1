@@ -22,12 +22,14 @@ $headers = @{
 $body = @{
   tag_name = $Tag
   target_commitish = "main"
-  name = "APR App Cloudflare 可部署基线版 v1.0.0"
+  name = "APR App Cloudflare 可部署版 $Tag"
   body = @"
 ## 下载说明
 
-- ``aprapp-cloudflare-direct-v1.0.0-baseline.zip``：解压后将根目录内容直接上传到 Cloudflare Pages，内含 ``_worker.js`` 表单后台。
-- ``aprapp-cloudflare-source-v1.0.0-baseline.zip``：完整工程源码，适合 GitHub 集成、Wrangler 部署和二次修改。
+- ``aprapp-cloudflare-direct-$Tag.zip``：解压后将根目录内容直接上传到 Cloudflare Pages，内含 ``_worker.js`` 表单后台。
+- ``aprapp-cloudflare-source-$Tag.zip``：完整工程源码，适合 GitHub 集成、Wrangler 部署和二次修改。
+
+本版本已删除原站 Premium 模板遗留的 Tawk.to，在线客服统一使用 Crisp。
 
 ## 部署前必须做
 

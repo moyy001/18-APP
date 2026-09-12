@@ -48,15 +48,13 @@
 - 不使用时：删除对应 Crisp 加载代码，并把调用 `$crisp.push` 的按钮改成你的客服链接。
 - 怎么检查：右下角客服属于你的 Crisp 工作区，测试消息能进入你的收件箱。
 
-## 6. Tawk.to 在线客服
+## 6. Tawk.to（已经删除，不需要填写）
 
-- 你要准备：Tawk.to 提供的完整嵌入网址。
-- 去哪里拿：Tawk.to → Administration → Channels → Chat Widget → Direct Chat Link/Widget Code。
-- 填在哪里：`site/premium/js/scripts.js`。
-- 搜索原值：`https://embed.tawk.to/58127f62c7829d0cd36c88a9/default`。
-- 怎么填：替换为完整的 `https://embed.tawk.to/你的PropertyID/你的WidgetID`。
-- 不使用时：仅删除 `scripts.js` 中加载 Tawk 的代码段，不能删除整个文件。
-- 怎么检查：Premium 页面出现你的客服；若 Crisp、Tawk 都保留，确认两个按钮不重叠。
+- 原因：原站 Premium 模板遗留 Tawk.to，后来又接入 Crisp，形成两套客服代码。
+- 当前处理：`site/premium/js/scripts.js` 中的 Tawk `livechat()` 调用和加载函数均已删除。
+- 你要填写：无。正式版统一使用第 5 项 Crisp。
+- 怎么检查：只搜索 `site` 目录中的 `embed.tawk.to`、`Tawk_API` 和原 ID，结果必须为 0。
+- 注意：历史报告和教程可能保留“Tawk.to”文字，用来记录原站事实，不会在网页中运行。
 
 ## 7. 页面上的 Telegram 联系按钮
 

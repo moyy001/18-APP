@@ -37,7 +37,7 @@
 
 - [ ] Cloudflare Web Analytics / RUM 替换为用户自有 Zone/Token。
 - [ ] Crisp Website ID 替换为用户自有 ID。
-- [ ] Tawk.to Property ID / Widget ID 替换为用户自有 ID。
+- [x] 原站遗留 Tawk.to 已删除；正式版统一使用 Crisp。
 - [ ] Email、Telegram、LINE、WhatsApp 替换为用户账号。
 - [ ] `app.aprapp.org`、Google Play、App Store 和 APK 下载链接替换为用户地址。
 - [ ] Logo、品牌名、文案、团队资料、统计数据、套餐价格和素材替换。

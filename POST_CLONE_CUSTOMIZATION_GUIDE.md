@@ -21,10 +21,8 @@ Logo / favicon 文件：
 Cloudflare Zone：
 Cloudflare Web Analytics Token：
 
-客服方案：Crisp / Tawk.to / 两者都用
+客服方案：Crisp（Tawk.to 原站遗留代码已删除）
 Crisp Website ID：
-Tawk.to Property ID：
-Tawk.to Widget ID：
 
 客服邮箱：
 Telegram 链接：
@@ -64,8 +62,8 @@ APK 下载链接：
 ### 3.3 换客服账号
 
 - 首页和统计页的 `CRISP_WEBSITE_ID`。
-- 套餐页的 Crisp/Tawk.to 配置。
-- 决定是否统一为一套客服；如果统一，保留按钮、移动布局和开启行为，只替换底层 SDK。
+- 套餐页的 Crisp 配置；Tawk.to 已删除，不需要填写。
+- 保留按钮、移动布局和开启行为，只替换 Crisp Website ID。
 - 验证 Hero“咨询详情”、套餐“Buy Now”、联系区“在线客服”和表单成功提示中的客服入口。
 
 ### 3.4 换联系方式
@@ -114,7 +112,6 @@ AprAppRoot@gmail.com
 aprapproot
 124d1889-7744-4366-a7e7-ae1eaf961a5a
 client.crisp.chat
-embed.tawk.to
 cloudflareinsights
 data-cf-beacon
 googletagmanager
@@ -143,4 +140,3 @@ gtag(
 ## 6. 每次交付必须出现的提醒
 
 > **提醒：当前是原版保真基线。复刻完成后，请先执行 `POST_CLONE_CUSTOMIZATION_GUIDE.md`，重点替换追踪、客服、联系方式、品牌、表单和下载链接，再公开发布。**
-
