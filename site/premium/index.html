@@ -444,6 +444,7 @@
         <div class="container">
           <div class="row">
             <form id="mc-form-premium" class="w-100">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
               <div class="col-md-6 offset-md-3">
                 <div class="general-input">
                   <input type="email" name="email" placeholder="请输入您的邮箱地址" class="fill-input" maxlength="50">
@@ -451,6 +452,7 @@
                 </div>
               </div>
               <div class="col-md-6 offset-md-3 text-center pt-4">
+                <div class="cf-turnstile d-flex justify-content-center" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
                 <div id="mc-result-premium"></div>
                 <p>留下您的邮箱，我们将在24小时内与您联系，为您提供专属定制方案。</p>
               </div>
@@ -524,5 +526,7 @@ window.CRISP_WEBSITE_ID = "124d1889-7744-4366-a7e7-ae1eaf961a5a";
   d.getElementsByTagName("head")[0].appendChild(s);
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" data-cfasync="false" async defer></script>
+<script src="../assets/js/cloudflare-forms.js" data-cfasync="false" defer></script>
 <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="936fdc5ea9a50fb32755d99e-|49" defer></script></body>
 </html>

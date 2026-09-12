@@ -9,3 +9,10 @@ Cloudflare Pages 发布目录：`site`
 - [细节复核报告](DETAIL_AUDIT.md)
 
 > 当前仓库内容是原版保真基线。替换原站品牌、客服、追踪、联系方式、表单与下载链接，并确认素材授权前，请保持仓库私有，不要公开发布。
+
+## Cloudflare 表单
+
+- 服务端：`functions/api/contact.js`
+- 浏览器提交逻辑：`site/assets/js/cloudflare-forms.js`
+- 支持：Turnstile、蜜罐、Telegram 通知、Resend 邮箱通知。
+- 密钥配置：见部署教程的 2.10–2.19，真实 Secret 不得提交到 GitHub。

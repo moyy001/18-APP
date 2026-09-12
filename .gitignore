@@ -4,3 +4,7 @@ RECON/
 mirror-manifest.json
 own-asset-urls.txt
 third-party.json
+.env
+.env.*
+.dev.vars
+.dev.vars.*

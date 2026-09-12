@@ -255,6 +255,224 @@ site\premium\index.html
 
 不要把邮件服务私钥、Cloudflare API Token 或数据库密码写进 HTML/JS。私钥必须放在 Cloudflare 项目的 Settings → Variables and Secrets。
 
+### 2.10 本项目已经加入的表单功能
+
+源码已经准备好以下功能：
+
+- 首页联系表单发送通知。
+- 首页邮箱订阅发送通知。
+- Statistics 页面联系表单和邮箱订阅发送通知。
+- Premium 页面邮箱订阅发送通知。
+- Telegram 通知，可选。
+- Resend 邮箱通知，可选。
+- Cloudflare Turnstile 验证码。
+- 隐藏蜜罐字段，普通访客看不到，机器人填写后会被静默拦截。
+- 服务端再次检查邮箱、姓名和留言，不能只靠浏览器验证。
+- 提交成功、验证失败、未配置和通知失败状态。
+
+代码位置：
+
+```text
+functions\api\contact.js
+site\assets\js\cloudflare-forms.js
+site\index.html
+site\2020-statistics.html
+site\premium\index.html
+```
+
+### 2.11 创建 Cloudflare Turnstile 密钥
+
+1. 登录 Cloudflare Dashboard。
+2. 左侧找到 `Turnstile`。
+3. 点击 `Add widget`（添加小组件）。
+4. Widget name 可填写：
+
+```text
+aprapp-contact-forms
+```
+
+5. Hostname 添加你的正式域名，例如：
+
+```text
+example.com
+www.example.com
+```
+
+6. Widget Mode 选择 `Managed`。
+7. 点击 `Create`。
+8. 页面会显示两项：`Site Key` 和 `Secret Key`。
+
+两者用途不同：
+
+```text
+Site Key：公开标识，可以写在 HTML 中。
+Secret Key：秘密验证密钥，绝对不能写入源码或 GitHub。
+```
+
+### 2.12 把 Turnstile Site Key 写进网页
+
+在 VS Code 按 `Ctrl + Shift + F`，全局搜索：
+
+```text
+YOUR_TURNSTILE_SITE_KEY
+```
+
+把所有搜索结果替换为 Cloudflare 给你的 **Site Key**。涉及文件：
+
+```text
+site\index.html
+site\2020-statistics.html
+site\premium\index.html
+```
+
+Site Key 本来就是给浏览器公开使用的，可以提交到 GitHub。不要在这里填写 Secret Key。
+
+### 2.13 把 Turnstile Secret Key 加到 Cloudflare
+
+网站部署完成后：
+
+1. Cloudflare → `Workers & Pages`。
+2. 点击你的 Pages 项目。
+3. 点击 `Settings`。
+4. 点击 `Variables and Secrets`。
+5. 点击 `Add`。
+6. Variable name 必须准确填写：
+
+```text
+TURNSTILE_SECRET_KEY
+```
+
+7. Value 粘贴 Turnstile 的 **Secret Key**。
+8. 选择 `Encrypt` 或变量类型选择 `Secret`。
+9. 点击 `Save`。
+
+变量名不能增加空格、不能改成中文、大小写不能改变。保存以后 Cloudflare 通常不会再次显示完整 Secret，这是正常现象。
+
+### 2.14 创建 Telegram Bot 通知
+
+1. 在 Telegram 搜索官方账号 `@BotFather`，确认用户名拼写正确。
+2. 向 BotFather 发送 `/newbot`。
+3. 按提示填写机器人显示名称和以 `bot` 结尾的用户名。
+4. BotFather 会返回一段 Bot Token。
+5. 不要把 Token 发给其他人，也不要写进 GitHub。
+6. 打开你刚创建的机器人，点击 `Start`，随便发送一句话。
+7. 获取 Chat ID。最简单的方式是浏览器打开下面地址，把 `<BOT_TOKEN>` 换成你的 Token：
+
+```text
+https://api.telegram.org/bot<BOT_TOKEN>/getUpdates
+```
+
+8. 在返回内容中找到类似：
+
+```json
+"chat":{"id":123456789}
+```
+
+数字 `123456789` 就是私人 Chat ID。群组 Chat ID 通常是负数。
+
+然后在 Cloudflare Pages → Settings → Variables and Secrets 中添加两个 Secret：
+
+```text
+TELEGRAM_BOT_TOKEN = BotFather 给你的 Token
+TELEGRAM_CHAT_ID = 你的 Chat ID
+```
+
+两项都选择 `Encrypt/Secret`。如果只配置其中一项，Telegram 通知不会工作。
+
+### 2.15 创建邮箱通知（Resend）
+
+邮箱通知采用 Resend API。步骤：
+
+1. 注册并登录 Resend。
+2. 在 Resend 添加并验证你的发件域名。
+3. 创建 API Key。
+4. 不要把 API Key 写进源码或 GitHub。
+5. 在 Cloudflare Pages → Settings → Variables and Secrets 添加：
+
+```text
+RESEND_API_KEY = Resend 创建的 API Key
+NOTIFY_EMAIL_TO = 你接收通知的邮箱
+NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
+```
+
+建议设置：
+
+- `RESEND_API_KEY`：选择 Secret/Encrypt。
+- `NOTIFY_EMAIL_TO`：可以选择普通 Variable；如果不想公开配置，也可选择 Secret。
+- `NOTIFY_EMAIL_FROM`：普通 Variable 即可。
+
+`NOTIFY_EMAIL_FROM` 的域名必须已在 Resend 验证，否则邮件会发送失败。例如：
+
+```text
+网站通知 <notice@example.com>
+```
+
+### 2.16 Cloudflare 最终变量清单
+
+至少必须配置 Turnstile Secret，再选择 Telegram或邮箱中的一种通知方式：
+
+| 变量名 | 填什么 | 是否加密 | 是否必需 |
+|---|---|---|---|
+| `TURNSTILE_SECRET_KEY` | Turnstile Secret Key | 是 | 必需 |
+| `TELEGRAM_BOT_TOKEN` | Telegram Bot Token | 是 | Telegram 通知需要 |
+| `TELEGRAM_CHAT_ID` | Telegram Chat ID | 是 | Telegram 通知需要 |
+| `RESEND_API_KEY` | Resend API Key | 是 | 邮箱通知需要 |
+| `NOTIFY_EMAIL_TO` | 接收通知的邮箱 | 推荐 | 邮箱通知需要 |
+| `NOTIFY_EMAIL_FROM` | 已验证域名的发件地址 | 否 | 邮箱通知需要 |
+
+如果 Telegram 和邮箱全部配置，访客提交一次，你会同时收到 Telegram 和邮件。
+
+### 2.17 保存密钥后重新部署
+
+变量保存后：
+
+1. 进入 Pages 项目的 `Deployments`。
+2. 找到最新一次成功部署。
+3. 点击重新部署 `Retry deployment`，或者向 GitHub 推送一次新提交。
+4. 等部署状态变成 `Success`。
+
+旧部署在创建时可能没有读取到新变量，因此添加 Secret 后一定要重新部署再测试。
+
+### 2.18 配置频率限制
+
+Turnstile 和蜜罐已经能过滤大量机器人。如果你的 Cloudflare 套餐提供 Rate limiting rules，再增加一层：
+
+1. Cloudflare 选择你的正式域名。
+2. 进入 `Security` → `Security rules`。
+3. 点击 `Create rule` → `Rate limiting rules`。
+4. Rule name 填写 `Protect contact form`。
+5. 匹配条件选择 URI Path equals：
+
+```text
+/api/contact
+```
+
+6. 建议从每个 IP 每分钟 5 次开始。
+7. 超过后选择 `Block`，持续 10 分钟。
+8. 点击 `Deploy`。
+
+不同 Cloudflare 套餐可用次数和界面可能不同。如果你的账户没有该功能，Turnstile + 蜜罐仍然可以使用。
+
+### 2.19 怎样测试表单是否成功
+
+1. 使用正式 `pages.dev` 或自定义域名打开网站，不能双击本地 HTML 文件测试 Turnstile。
+2. 填写真实测试邮箱和留言。
+3. 完成 Turnstile 验证。
+4. 点击提交。
+5. 页面应该显示“提交成功，我们会尽快联系您”。
+6. 检查 Telegram 和接收邮箱。
+
+常见错误：
+
+```text
+管理员尚未配置验证码密钥：TURNSTILE_SECRET_KEY 没有保存或没有重新部署。
+验证码未通过：Site Key 与 Secret Key 不是同一小组件，或正式域名未加入 Turnstile Hostname。
+管理员尚未配置通知渠道：Telegram 和 Resend 都没有完整配置。
+通知发送失败：Bot Token、Chat ID、Resend API Key 或发件域名错误。
+```
+
+不要把真实密钥发在聊天截图、教程截图或 GitHub Issue 中。需要我代为配置时，也应通过 Cloudflare 的 Secret 输入流程，不要写进源码文件。
+
 ## 3. 修改完成后的本地检查
 
 项目当前预览地址：

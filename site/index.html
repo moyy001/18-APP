@@ -828,6 +828,7 @@
                                 </div>
                                 <div class="col-md-6 col-lg-6 wow fadeInUp">
                                     <form id="contact-form" action="contact-form/contact.php" method="post">
+                                        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
                                         <div class="form-group">
                                             <input type="text" name="contact_name" id="contact_name" class="form-control" placeholder="Full Name" maxlength="20">
                                         </div>
@@ -839,6 +840,7 @@
                                         </div>
                                         <div class="d-flex justify-content-start mb-4"><input type="submit" name="contact_submit" class="btn btn-cta text-uppercase btn-xl" value="Submit"></div>
                                         <div id="contact-result"></div>
+                                        <div class="cf-turnstile mt-3" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
                                     </form>
                                 </div>
 
@@ -858,6 +860,7 @@
                             <div class="row">
                                 <div class="col-md-8 col-lg-8 ml-auto mr-auto">
                                     <form action="mailchimp/process-subscribe.php" id="mc-form" method="post">
+                                        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
                                         <div class="row">
                                             <div class="col-12 col-lg-8 px-md-0 px-lg-2">
                                                 <div class="form-group">
@@ -868,6 +871,7 @@
                                                 <input type="submit" name="mc_add" class="btn btn-cta btn-sm mb-4" value="Subscribe">
                                             </div>
                                         </div>
+                                        <div class="cf-turnstile mt-3 d-flex justify-content-center" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
                                         <div class="text-center" id="mc-result"></div>
                                     </form>
                                 </div>
@@ -919,5 +923,7 @@
         </script>
         <!-- Start clicky
         <script async src="//static.getclicky.com/101310822.js"></script>-->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" data-cfasync="false" async defer></script>
+    <script src="assets/js/cloudflare-forms.js" data-cfasync="false" defer></script>
     <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="dc4ada8509c145dc1a8f4605-|49" defer></script></body>
 </html>
