@@ -1,0 +1,355 @@
+# Clone Audit
+
+- Project: D:\xmu\aprapp-clone
+- Scanned files: 41
+- Findings: 340
+
+## 追踪脚本 / 统计像素
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:120 · Google Tag Manager · `googletagmanager`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:121 · Google Analytics / gtag · `gtag(`
+- site\premium\css\all.css:1717 · Hotjar / Clarity · `hotjar`
+- site\premium\js\jquery.min.js:266 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:459 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:465 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:615 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:774 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:1477 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:1485 · Google Analytics / gtag · `ga(`
+- site\premium\js\jquery.min.js:1810 · Google Analytics / gtag · `Ga(`
+- site\premium\js\jquery.min.js:1861 · Google Analytics / gtag · `Ga(`
+- site\premium\js\jquery.min.js:1862 · Google Analytics / gtag · `Ga(`
+
+## 原站品牌残留
+- mirror-manifest.json:3 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:9 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:15 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:21 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:27 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:33 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:39 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:45 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:51 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:57 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:63 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:69 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:75 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:81 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:87 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:93 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:99 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:105 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:111 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:117 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:123 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:129 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:135 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:147 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:153 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:159 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:165 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:177 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:183 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:189 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:195 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:201 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:207 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:213 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:219 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:225 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:231 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:237 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:243 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:249 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:255 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:261 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:267 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:273 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:279 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:285 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:291 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:297 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:303 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:309 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:315 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:321 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:327 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:333 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:339 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:345 · brand residue: AprApp · `aprapp`
+- mirror-manifest.json:3 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:9 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:15 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:21 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:27 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:33 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:39 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:45 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:51 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:57 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:63 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:69 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:75 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:81 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:87 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:93 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:99 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:105 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:111 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:117 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:123 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:129 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:135 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:147 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:153 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:159 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:165 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:177 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:183 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:189 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:195 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:201 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:207 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:213 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:219 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:225 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:231 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:237 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:243 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:249 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:255 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:261 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:267 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:273 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:279 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:285 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:291 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:297 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:303 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:309 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:315 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:321 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:327 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:333 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:339 · brand residue: aprapp.org · `aprapp.org`
+- mirror-manifest.json:345 · brand residue: aprapp.org · `aprapp.org`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: APRIL · `APRIL`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: APRIL · `April`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:108 · brand residue: APRIL · `APRIL`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:109 · brand residue: APRIL · `April`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: April App · `April App`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:109 · brand residue: April App · `April App`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: AprApp · `AprApp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: AprApp · `aprapp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:73 · brand residue: AprApp · `AprApp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:74 · brand residue: AprApp · `aprapp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:81 · brand residue: AprApp · `aprapp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:110 · brand residue: AprApp · `AprApp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:112 · brand residue: AprApp · `aprapp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:113 · brand residue: AprApp · `AprApp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:114 · brand residue: AprApp · `aprapp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: APR-Team · `APR-Team`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:111 · brand residue: APR-Team · `APR-Team`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:53 · brand residue: aprapp.org · `aprapp.org`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:81 · brand residue: aprapp.org · `aprapp.org`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:112 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\功能清单.md:53 · brand residue: AprApp · `aprapp`
+- REPORTS\功能清单.md:53 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\网站完整分析报告.md:115 · brand residue: APRIL · `April`
+- REPORTS\网站完整分析报告.md:115 · brand residue: April App · `April App`
+- REPORTS\网站完整分析报告.md:4 · brand residue: AprApp · `aprapp`
+- REPORTS\网站完整分析报告.md:5 · brand residue: AprApp · `aprapp`
+- REPORTS\网站完整分析报告.md:5 · brand residue: AprApp · `aprapp`
+- REPORTS\网站完整分析报告.md:30 · brand residue: AprApp · `aprapp`
+- REPORTS\网站完整分析报告.md:109 · brand residue: AprApp · `aprapp`
+- REPORTS\网站完整分析报告.md:115 · brand residue: AprApp · `aprapp`
+- REPORTS\网站完整分析报告.md:4 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\网站完整分析报告.md:5 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\网站完整分析报告.md:5 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\网站完整分析报告.md:115 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\资源清单.md:126 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:7 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:8 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:9 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:10 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:11 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:11 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:32 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:33 · brand residue: AprApp · `aprapp`
+- REPORTS\页面清单.md:36 · brand residue: AprApp · `AprApp`
+- REPORTS\页面清单.md:7 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\页面清单.md:8 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\页面清单.md:9 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\页面清单.md:10 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\页面清单.md:11 · brand residue: aprapp.org · `aprapp.org`
+- REPORTS\页面清单.md:32 · brand residue: aprapp.org · `aprapp.org`
+- site\2020-statistics.html:8 · brand residue: APRIL · `APRIL`
+- site\2020-statistics.html:34 · brand residue: APRIL · `April`
+- site\2020-statistics.html:317 · brand residue: APRIL · `April`
+- site\2020-statistics.html:34 · brand residue: April App · `April App`
+- site\2020-statistics.html:317 · brand residue: April App · `April App`
+- site\2020-statistics.html:215 · brand residue: AprApp · `aprapp`
+- site\2020-statistics.html:244 · brand residue: AprApp · `aprapp`
+- site\2020-statistics.html:244 · brand residue: AprApp · `AprApp`
+- site\2020-statistics.html:248 · brand residue: AprApp · `AprApp`
+- site\2020-statistics.html:252 · brand residue: AprApp · `AprApp`
+- site\2020-statistics.html:256 · brand residue: AprApp · `AprApp`
+- site\2020-statistics.html:256 · brand residue: AprApp · `AprApp`
+- site\index.html:9 · brand residue: APRIL · `APRIL`
+- site\index.html:10 · brand residue: APRIL · `APRIL`
+- site\index.html:33 · brand residue: APRIL · `APRIL`
+- site\index.html:885 · brand residue: APRIL · `April`
+- site\index.html:885 · brand residue: April App · `April App`
+- site\index.html:399 · brand residue: AprApp · `aprapp`
+- site\index.html:690 · brand residue: AprApp · `aprapp`
+- site\index.html:691 · brand residue: AprApp · `aprapp`
+- site\index.html:814 · brand residue: AprApp · `aprapp`
+- site\index.html:814 · brand residue: AprApp · `AprApp`
+- site\index.html:818 · brand residue: AprApp · `AprApp`
+- site\index.html:822 · brand residue: AprApp · `AprApp`
+- site\index.html:826 · brand residue: AprApp · `AprApp`
+- site\index.html:826 · brand residue: AprApp · `AprApp`
+- site\index.html:415 · brand residue: APR-Team · `APR-Team`
+- site\index.html:690 · brand residue: aprapp.org · `aprapp.org`
+- site\index.html:691 · brand residue: aprapp.org · `aprapp.org`
+- site\premium\index.html:7 · brand residue: APRIL · `APRIL`
+- site\premium\index.html:9 · brand residue: AprApp · `AprApp`
+- site\premium\index.html:31 · brand residue: AprApp · `AprApp`
+- site\premium\index.html:42 · brand residue: AprApp · `AprApp`
+- site\premium\index.html:68 · brand residue: AprApp · `AprApp`
+- site\premium\index.html:69 · brand residue: AprApp · `AprApp`
+- site\premium\index.html:82 · brand residue: AprApp · `aprapp`
+- site\premium\index.html:100 · brand residue: AprApp · `AprApp`
+- site\premium\index.html:160 · brand residue: AprApp · `AprApp`
+- 还有 5 条未展开
+
+## 日文残留
+- 未发现
+
+## TODO / 占位内容
+- site\2020-statistics.html:287 · TODO / placeholder content · `Lorem Ipsum`
+- site\premium\css\all.css:2035 · TODO / placeholder content · `todo`
+
+## 外部依赖 / 外链风险
+- mirror-manifest.json:3 · external URL · `https://www.aprapp.org/`
+- mirror-manifest.json:9 · external URL · `https://www.aprapp.org/cdn-cgi/speculation`
+- mirror-manifest.json:15 · external URL · `https://www.aprapp.org/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js`
+- mirror-manifest.json:21 · external URL · `https://www.aprapp.org/assets/css/main.css`
+- mirror-manifest.json:27 · external URL · `https://www.aprapp.org/assets/plugins/dist/css/plugins.min.css`
+- mirror-manifest.json:33 · external URL · `https://www.aprapp.org/assets/css/fonts-local.css`
+- mirror-manifest.json:39 · external URL · `https://www.aprapp.org/assets/images/mobile-4.webp`
+- mirror-manifest.json:45 · external URL · `https://www.aprapp.org/assets/images/logo1.webp`
+- mirror-manifest.json:51 · external URL · `https://www.aprapp.org/assets/images/slide-00.webp`
+- mirror-manifest.json:57 · external URL · `https://www.aprapp.org/assets/images/testmonials-bg.webp`
+- mirror-manifest.json:63 · external URL · `https://www.aprapp.org/assets/images/video-bg.webp`
+- mirror-manifest.json:69 · external URL · `https://www.aprapp.org/assets/images/appscreen1.webp`
+- mirror-manifest.json:75 · external URL · `https://www.aprapp.org/assets/fonts/montserrat/Montserrat-Medium.woff2`
+- mirror-manifest.json:81 · external URL · `https://www.aprapp.org/assets/images/appscreen2.webp`
+- mirror-manifest.json:87 · external URL · `https://www.aprapp.org/assets/fonts/opensans/OpenSans-Regular.woff2`
+- mirror-manifest.json:93 · external URL · `https://www.aprapp.org/assets/fonts/montserrat/Montserrat-Bold.woff2`
+- mirror-manifest.json:99 · external URL · `https://www.aprapp.org/assets/fonts/montserrat/Montserrat-SemiBold.woff2`
+- mirror-manifest.json:105 · external URL · `https://www.aprapp.org/assets/fonts/montserrat/Montserrat-Regular.woff2`
+- mirror-manifest.json:111 · external URL · `https://www.aprapp.org/assets/fonts/opensans/OpenSans-Light.woff2`
+- mirror-manifest.json:117 · external URL · `https://www.aprapp.org/assets/plugins/dist/js/plugins.min.js`
+- mirror-manifest.json:123 · external URL · `https://www.aprapp.org/assets/js/main.js`
+- mirror-manifest.json:129 · external URL · `https://www.aprapp.org/assets/plugins/linearicons/fonts/Linearicons-Free.woff2?w118d`
+- mirror-manifest.json:135 · external URL · `https://www.aprapp.org/assets/plugins/font-awesome/fonts/fontawesome-webfont.woff2?v=4.7.0`
+- mirror-manifest.json:141 · external URL · `https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495`
+- mirror-manifest.json:147 · external URL · `https://www.aprapp.org/cdn-cgi/rum?`
+- mirror-manifest.json:153 · external URL · `https://www.aprapp.org/assets/images/appscreen7.webp`
+- mirror-manifest.json:159 · external URL · `https://www.aprapp.org/assets/images/favicon.webp`
+- mirror-manifest.json:165 · external URL · `https://www.aprapp.org/assets/images/appscreen5.webp`
+- mirror-manifest.json:171 · external URL · `https://client.crisp.chat/l.js`
+- mirror-manifest.json:177 · external URL · `https://www.aprapp.org/assets/images/appscreen3.webp`
+- mirror-manifest.json:183 · external URL · `https://www.aprapp.org/assets/images/appscreen4.webp`
+- mirror-manifest.json:189 · external URL · `https://www.aprapp.org/assets/images/appscreen6.webp`
+- mirror-manifest.json:195 · external URL · `https://www.aprapp.org/assets/images/appscreen8.webp`
+- mirror-manifest.json:201 · external URL · `https://www.aprapp.org/assets/images/mobile.webp`
+- mirror-manifest.json:207 · external URL · `https://www.aprapp.org/assets/images/Rear-stand-3.webp`
+- mirror-manifest.json:213 · external URL · `https://www.aprapp.org/assets/images/Rear-stand-2.webp`
+- mirror-manifest.json:219 · external URL · `https://www.aprapp.org/assets/images/Rear-stand-1.webp`
+- mirror-manifest.json:225 · external URL · `https://www.aprapp.org/assets/images/appscreen-2.webp`
+- mirror-manifest.json:231 · external URL · `https://www.aprapp.org/assets/images/appscreen-1.webp`
+- mirror-manifest.json:237 · external URL · `https://www.aprapp.org/assets/images/appscreen-3.webp`
+- mirror-manifest.json:243 · external URL · `https://www.aprapp.org/assets/images/appscreen-4.webp`
+- mirror-manifest.json:249 · external URL · `https://www.aprapp.org/assets/images/appscreen-5.webp`
+- mirror-manifest.json:255 · external URL · `https://www.aprapp.org/assets/images/appscreen-6.webp`
+- mirror-manifest.json:261 · external URL · `https://www.aprapp.org/assets/images/play-icon.webp`
+- mirror-manifest.json:267 · external URL · `https://www.aprapp.org/assets/images/member2.webp`
+- mirror-manifest.json:273 · external URL · `https://www.aprapp.org/assets/images/member4.webp`
+- mirror-manifest.json:279 · external URL · `https://www.aprapp.org/assets/images/member1.webp`
+- mirror-manifest.json:285 · external URL · `https://www.aprapp.org/assets/images/member3.webp`
+- mirror-manifest.json:291 · external URL · `https://www.aprapp.org/assets/images/MarketAnalysis-1.webp`
+- mirror-manifest.json:297 · external URL · `https://www.aprapp.org/assets/images/MarketAnalysis-2.webp`
+- mirror-manifest.json:303 · external URL · `https://www.aprapp.org/assets/images/phone-safe1.webp`
+- mirror-manifest.json:309 · external URL · `https://www.aprapp.org/assets/images/Rounded-Rectangle-352.webp`
+- mirror-manifest.json:315 · external URL · `https://www.aprapp.org/assets/images/Rounded-Rectangle-353.webp`
+- mirror-manifest.json:321 · external URL · `https://www.aprapp.org/assets/images/app-screen.webp`
+- mirror-manifest.json:327 · external URL · `https://www.aprapp.org/assets/images/Rounded-Rectangle-35.webp`
+- mirror-manifest.json:333 · external URL · `https://www.aprapp.org/assets/images/app-store.webp`
+- mirror-manifest.json:339 · external URL · `https://www.aprapp.org/assets/images/google-play.webp`
+- mirror-manifest.json:345 · external URL · `https://www.aprapp.org/assets/images/Rounded-Rectangle-351.webp`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:74 · external URL · `https://t.me/aprapproot'`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:75 · external URL · `https://line.me/ti/p/v_NxA7Vzrf'`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:76 · external URL · `https://wa.me/14422184631'`
+- POST_CLONE_CUSTOMIZATION_GUIDE.md:81 · external URL · `https://app.aprapp.org/'`
+- REPORTS\网站完整分析报告.md:4 · external URL · `https://www.aprapp.org/'`
+- REPORTS\资源清单.md:28 · external URL · `https://client.crisp.chat/l.js'`
+- REPORTS\资源清单.md:29 · external URL · `https://static.cloudflareinsights.com/beacon.min.js/...'`
+- REPORTS\资源清单.md:62 · external URL · `https://embed.tawk.to/58127f62c7829d0cd36c88a9/default'`
+- REPORTS\资源清单.md:63 · external URL · `https://client.crisp.chat/l.js'`
+- REPORTS\页面清单.md:7 · external URL · `https://www.aprapp.org/'`
+- REPORTS\页面清单.md:8 · external URL · `https://www.aprapp.org/index.html'`
+- REPORTS\页面清单.md:9 · external URL · `https://www.aprapp.org/premium/index.html'`
+- REPORTS\页面清单.md:10 · external URL · `https://www.aprapp.org/2020-statistics.html'`
+- REPORTS\页面清单.md:11 · external URL · `https://www.aprapp.org/assets/mp4/aprapp-video.mp4'`
+- REPORTS\页面清单.md:32 · external URL · `https://app.aprapp.org/'`
+- REPORTS\页面清单.md:33 · external URL · `https://t.me/aprapproot'`
+- REPORTS\页面清单.md:34 · external URL · `https://line.me/ti/p/v_NxA7Vzrf'`
+- REPORTS\页面清单.md:35 · external URL · `https://wa.me/14422184631'`
+- REPORTS\页面清单.md:37 · external URL · `https://client.crisp.chat/l.js'`
+- REPORTS\页面清单.md:38 · external URL · `https://embed.tawk.to/...'`
+- REPORTS\页面清单.md:39 · external URL · `https://static.cloudflareinsights.com/...'`
+- site\2020-statistics.html:244 · external URL · `https://t.me/aprapproot`
+- site\2020-statistics.html:248 · external URL · `https://line.me/ti/p/v_NxA7Vzrf`
+- site\2020-statistics.html:252 · external URL · `https://wa.me/14422184631`
+- site\2020-statistics.html:350 · external URL · `https://client.crisp.chat/l.js`
+- site\index.html:690 · external URL · `https://app.aprapp.org`
+- site\index.html:691 · external URL · `https://app.aprapp.org`
+- site\index.html:814 · external URL · `https://t.me/aprapproot`
+- site\index.html:818 · external URL · `https://line.me/ti/p/v_NxA7Vzrf`
+- site\index.html:822 · external URL · `https://wa.me/14422184631`
+- site\index.html:915 · external URL · `https://client.crisp.chat/l.js`
+- site\premium\css\all.css:2 · external URL · `https://fontawesome.com`
+- site\premium\css\all.css:3 · external URL · `https://fontawesome.com/license`
+- site\premium\css\bootstrap.min.css:2 · external URL · `https://getbootstrap.com/`
+- site\premium\css\bootstrap.min.css:5 · external URL · `https://github.com/twbs/bootstrap/blob/master/LICENSE`
+- site\premium\css\idangerous.swiper.css:5 · external URL · `http://www.idangero.us/sliders/swiper/`
+- site\premium\css\idangerous.swiper.css:9 · external URL · `http://www.idangero.us/`
+- site\premium\css\owl.carousel.css:4 · external URL · `https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE`
+- site\premium\css\style.css:6 · external URL · `http://inebur.com/`
+- site\premium\css\style.css:7 · external URL · `https://themeforest.net/user/inebur`
+- site\premium\index.html:469 · external URL · `https://www.aprapp.org`
+- site\premium\index.html:522 · external URL · `https://client.crisp.chat/l.js`
+- site\premium\js\bootstrap.min.js:2 · external URL · `https://getbootstrap.com/`
+- site\premium\js\bootstrap.min.js:3 · external URL · `https://github.com/twbs/bootstrap/graphs/contributors`
+- site\premium\js\bootstrap.min.js:4 · external URL · `https://github.com/twbs/bootstrap/blob/master/LICENSE`
+- site\premium\js\bootstrap.min.js:680 · external URL · `https://popper.js.org/`
+- site\premium\js\bootstrap.min.js:1176 · external URL · `https://popper.js.org/`
+- site\premium\js\idangerous.swiper.min.js:5 · external URL · `http://www.idangero.us/sliders/swiper/`
+- site\premium\js\idangerous.swiper.min.js:9 · external URL · `http://www.idangero.us/`
+- site\premium\js\isotope.min.js:7 · external URL · `http://isotope.metafizzy.co`
+- site\premium\js\isotope.min.js:130 · external URL · `http://bit.ly/getsizebug1`
+- site\premium\js\jquery.countdown.js:2 · external URL · `http://hilios.github.io/jQuery.countdown/`
+- site\premium\js\jquery.magnific-popup.min.js:2 · external URL · `http://dimsemenov.com/plugins/magnific-popup/`
+- site\premium\js\owl.carousel.min.js:4 · external URL · `https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE`
+- site\premium\js\popper.min.js:3 · external URL · `http://opensource.org/licenses/MIT`
+- site\premium\js\scripts.js:6 · external URL · `http://inebur.com/`
+- site\premium\js\scripts.js:7 · external URL · `https://themeforest.net/user/inebur`
+- site\premium\js\scripts.js:170 · external URL · `https://embed.tawk.to/58127f62c7829d0cd36c88a9/default`
+- site\premium\js\slick.min.js:11 · external URL · `http://kenwheeler.github.io`
+- site\premium\js\slick.min.js:12 · external URL · `http://kenwheeler.github.io/slick`
+- site\premium\js\slick.min.js:13 · external URL · `http://github.com/kenwheeler/slick`
+- site\premium\js\slick.min.js:14 · external URL · `http://github.com/kenwheeler/slick/issues`
+
+## 结论
+- 需要处理上面的残留项后再声明可部署。

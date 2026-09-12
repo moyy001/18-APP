@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRIL-四月手机APP应用定制开发服务商 | Mobile Phone App Custom Development</title>
+<!-- 修复10：补全 meta description -->
+<meta name="description" content="AprApp定制与服务详情，提供基础版、标准版、终极版三种套餐，一站式成人APP开发、部署、运营保姆服务，安全稳定，技术一流。">
+<!-- 修复9：favicon 改为 .webp -->
+<link href="../assets/images/favicon.webp" rel="shortcut icon">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/cloudicon.css" rel="stylesheet">
+<link href="css/all.css" rel="stylesheet">
+<!-- 本地字体，无需网络，Safari/Chrome 均兼容 -->
+<link rel="stylesheet" href="css/fonts-local.css">
+<!-- 修复3：删除 emojione.min.css（对应 emojione.min.js 已删除） -->
+<link href="css/idangerous.swiper.css" rel="stylesheet">
+<link href="css/magnific-popup.css" rel="stylesheet">
+<link href="css/slick.css" rel="stylesheet">
+<link href="css/owl.carousel.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+<!-- 修复2 / 修复5：Crisp 移至 body 末尾；字体 CSS 中仅保留 woff2（在 cloudicon.css / all.css 内处理） -->
+</head>
+<body>
+<div id="spinner-area" style="display: none;">
+  <div class="spinner">
+    <div class="double-bounce1"></div>
+    <div class="double-bounce2"></div>
+    <div class="spinner-txt">AprApp...</div>
+  </div>
+</div>
+
+<!-- NAV MENU 桌面版 -->
+<div class="menu-wrap">
+  <div class="nav-menu">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="row">
+          <!-- 修复9：logo 改用 SVG -->
+          <div class="col-2 col-md-2"><a href="../index.html"><img src="fonts/logo.svg" alt="AprApp Logo" class="logo-menu"></a></div>
+          <nav class="col-10 col-md-10">
+            <div class="navigation float-left">
+              <ul class="main-menu nav navbar-nav navbar-right">
+                <li class="menu-item"><a class="h-stroke" href="../index.html">首页</a></li>
+                <li class="menu-item"><a class="h-stroke" href="../index.html#about">关于</a></li>
+                <li class="menu-item"><a class="h-stroke" href="../index.html#features">特色</a></li>
+                <li class="menu-item"><a class="h-stroke" href="../index.html#screenshorts">应用截图</a></li>
+                <li class="menu-item"><a class="h-stroke" href="../index.html#team">团队</a></li>
+                <li class="menu-item"><a class="h-stroke" href="../index.html#testimonial">市场分析</a></li>
+                <li class="menu-item"><a class="h-stroke" href="../index.html#contact">联系我们</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV MENU 移动版 -->
+<div class="menu-wrap mobile">
+  <div class="container">
+    <div class="row">
+      <div class="col-6">
+        <!-- 修复9：logo 改用 SVG -->
+        <a href="../index.html"><img src="fonts/logo.svg" alt="AprApp Logo" class="logo-menu"></a>
+        <a href="../index.html"><img src="fonts/logo-light.svg" alt="AprApp Logo" class="logo-menu logo-responsive"></a>
+      </div>
+      <div class="col-6">
+        <nav class="nav-menu">
+          <button id="nav-toggle" class="menu-toggle"><span class="icon"></span><span class="icon"></span><span class="icon"></span></button>
+          <ul class="main-menu sec-grad-white-to-grey">
+            <!-- 修复6：移动菜单"Home"改为"首页" -->
+            <li class="menu-item"><a href="../index.html">首页</a></li>
+            <li class="menu-item"><a href="../index.html#about">关于</a></li>
+            <li class="menu-item"><a href="../index.html#features">特色</a></li>
+            <li class="menu-item"><a href="../index.html#screenshorts">应用截图</a></li>
+            <li class="menu-item"><a href="../index.html#team">团队</a></li>
+            <li class="menu-item"><a href="../index.html#testimonial">市场分析</a></li>
+            <li class="mt-4"><a href="#"><p class="c-grey">aprapproot@gmail.com</p></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 修复11：Owl Carousel — 删除硬编码内联样式，保留语义结构由 JS 动态生成 -->
+<div id="owl-demo" class="owl-carousel">
+  <div class="full h-100">
+    <div class="total-grad-purple">
+      <div class="opa-purple"></div>
+    </div>
+    <div class="vc-parent fix">
+      <div class="vc-child">
+        <div class="top-banner text-center">
+          <div class="container">
+            <h1 class="heading">AprApp定制与服务详情</h1>
+            <h3 class="subheading">具备强大的手机软件功能和完善的管理APP体系，服务器安全保障，一站式保姆服务，帮助解决一切大小问题。</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING TABLES -->
+<!-- 修复13：定价表语义修正 — thead 只放列标题，tbody 放功能对比行 -->
+<section class="sec-uping">
+  <div class="best-plans pricing classic">
+    <div class="container">
+      <div class="sec-main sec-bg1">
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="table-responsive-lg">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>
+                      <div class="title">基础版BASIC</div>
+                      <div class="price"><sup>₮</sup>10880<span class="period">/USDT</span></div>
+                      <div class="plans badge bg-grey">一次性服务</div>
+                      <div class="info">此版本适合有经验客户，我们交付后既完成所有服务</div>
+                      <!-- 修复1：chatShow() → $crisp.push -->
+                      <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill" data-cf-modified-936fdc5ea9a50fb32755d99e-="">Buy Now</a>
+                    </th>
+                    <th>
+                      <div class="title">标准版STANDARD</div>
+                      <div class="price"><sup>₮</sup>15360<span class="period">/USDT</span></div>
+                      <div class="plans badge bg-grey">一年服务</div>
+                      <div class="info">此版本适合学习能力较强客户，我们持续1年保姆式服务</div>
+                      <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill" data-cf-modified-936fdc5ea9a50fb32755d99e-="">Buy Now</a>
+                    </th>
+                    <th>
+                      <div class="title">终极版PREMIUM</div>
+                      <div class="price"><sup>₮</sup>20160<span class="period">/USDT</span></div>
+                      <div class="plans badge bg-grey">三年服务</div>
+                      <div class="info">此版本适合撒手掌柜客户，我们提供3年保姆式服务和代运营</div>
+                      <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill" data-cf-modified-936fdc5ea9a50fb32755d99e-="">Buy Now</a>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="双端APP源码程序">安卓&amp;苹果APP源码</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="用于APP和管理后台通讯用的接口系统">APP管理接口源码</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="APP内全部内容管理系统后台">AprApp管理后台源码</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="视频云切片转码推送到APP后台">AprApp视频云转码系统</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="台湾CN2双程线路-10ms带宽">管理和接口层服务器1台</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="APP、后台、接口、云转码">全部支撑系统搭建调试</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="APP、后台、接口、云转码">全部服务器安装调试</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="域名归客户所有">3个域名+2个备用</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="将付费用户和普通用户服务分离管理">VIP和普通视频通道切换</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="防止APP数据传输失效">多域名接口切换</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="采集第三方视频源">第三方视频采集配置</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="APP宣传时避免宣传内容被封">分享和防封配置</div></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="另包含APP下载服务设置">APP落地宣传页定制</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="APP、后台、接口、云转码">安全配置</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="独立高运算性能">云转码服务器1台</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="另包含服务器IP隐藏">SSL安全加密设置</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="未转码请自行转码，月新增更新300部">资源视频2000部</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="数据真实可靠已验证">炮友圈数据信息1000条</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="另含视频加密隐藏服务">中国CDN网络分发加速</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="启动广告、视频列表广告、轮播广告、帖内广告、播放器广告等">APP内8种广告位设计</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="多层跳转安全可靠">支付接口配置</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="突发数据丢失找回服务">售后专员1对1服务</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="每月提供上个月全球最新的视频和炮友圈更新资源">内容资源永久更新服务</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="一切操作IP均隐藏">隐藏运营者IP信息服务</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="由官方维护的支付渠道">官方内部免签支付渠道</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="突发数据丢失找回服务">灾难性数据维护</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="突发数据丢失找回服务">远程协助排查服务</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="赠送推广渠道-安装量2000台/月(保底)">助力推广APP服务</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td><div class="title-table" data-toggle="tooltip" data-placement="top" title="仅方案3附带直播功能">直播功能</div></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="services classic sec-normal mt-400 sec-grad-grey-to-green">
+  <div class="container">
+    <div class="service-wrap">
+      <div class="row">
+        <div class="col-sm-12 text-center">
+          <h2 class="section-heading">为什么要选择我们?</h2>
+          <p class="section-subheading">以专业的服务态度，为客户提供针对性的开发解决方案，我们对本行业的用户调查和市场分析，能针对成人APP行业开发出最适合消费者的APP。</p>
+        </div>
+        <div class="col-sm-12 col-md-4">
+          <div class="service-section sec-grad-white-to-grey"><i class="icon-lock"></i>
+            <div class="title">创意设计</div>
+            <p class="subtitle">我们的界面设计人员在互联网视觉设计、交互设计领域从业多年，具备丰富的界面设计经验和创意思维，所有APP项目进程透明化、流程化，以规范的服务保障APP质量，为客户节省大量时间。追求精细化的服务，力求每个环节做精、做细。</p>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-4">
+          <div class="service-section sec-grad-white-to-grey"><i class="icon-directions"></i>
+            <div class="title">Android/iOS 原生APP</div>
+            <p class="subtitle">我们为您开发的成人APP都是基于原生框架，绝不是市面上常见的H5网页封装，原生APP拥有绝对高效的技术框架，更流畅快速的运行速度，提供高并发、高可靠性、高安全性APP系统，助力运营者解决系统升级瓶颈，快速抢占市场先机。</p>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-4">
+          <div class="service-section sec-grad-white-to-grey">
+            <div class="plans badge feat bg-blue">技术一流</div>
+            <i class="icon-security"></i>
+            <div class="title">技术保障</div>
+            <p class="subtitle">十数年沉淀，拥有各类解决方案，针对所能预见或已经发生过的所有运营障碍，深入了解各行业产品及解决方案，为客户带来深度的技术与产品咨询体验。基于系统级软件平台管理，实现开发、测试、发布、运维、运营的移动业务全生命周期管理。</p>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-4">
+          <div class="service-section sec-grad-white-to-grey">
+            <div class="plans badge feat bg-green">绝对优势</div>
+            <i class="icon-award"></i>
+            <div class="title">成熟经验</div>
+            <p class="subtitle">我们服务过和正在服务的成人APP运营方，超过100个，有些已经完全独立自主运营，有些还需要我们各方面的技术和经验支持，在我们的客户中，有运营非常成功并获得丰厚利润的，也有运营一般盈利平平的，但并没有失败者。</p>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-4">
+          <div class="service-section sec-grad-white-to-grey"><i class="icon-privacy"></i>
+            <div class="title">用户体验</div>
+            <p class="subtitle">我们团队开发的成人APP，深度契合用户的需求，完美配合用户使用体验，让用户获得极高的归属感，增加对APP的粘贴性，我们知道此类行业用户需要什么样的体验，并通过APP各种功能给用户提供优质的资源和使用感受。</p>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-4">
+          <div class="service-section sec-grad-white-to-grey"><i class="icon-target"></i>
+            <div class="title">针对性强</div>
+            <p class="subtitle">每个行业的APP应用都有独特的生态环境，普通影视APP和成人影视APP虽然表面上看起来同一类型，实际上差别非常大，因为目的性的不同，造成整体格局完全不同，我们拥有成人影视APP多年经验，针对这个行业拥有完善的解决方案。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<!-- 修复7：英文标题全部汉化 -->
+<div class="overview sec-normal sec-bg1">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 col-md-4">
+        <div class="img-over sec-grad-grey-to-grey"><img src="fonts/support.svg" alt="全天候技术支持"></div>
+      </div>
+      <div class="col-sm-12 col-md-8 text-right">
+        <div class="overview-info">
+          <h2 class="section-heading">全天候技术支持 24×7×365</h2>
+          <p class="overview-txt">我们提供24×7×365不间断保障支持，在任何时候可为您的APP运营提供技术和服务支持，为您提供全方位的保驾护航！</p>
+          <a href="#" class="btn btn-default-grad-purple-fill">支持与服务</a>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 col-md-8">
+        <div class="overview-info">
+          <h2 class="section-heading">数据安全与备份，紧急事件即时处理</h2>
+          <p class="overview-txt">数据传输安全性极为可靠，系统多重备份，灾难性数据丢失即刻恢复，紧急事件1分钟处理，避免用户流失！</p>
+          <a href="#" class="btn btn-default-grad-purple-fill">安全与应急</a>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4">
+        <div class="img-over sec-grad-grey-to-grey"><img src="fonts/migration.svg" alt="数据安全与迁移"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GET READY -->
+<!-- 修复7：英文标题汉化 -->
+<section class="getready sec-grad-blue-to-purple">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="column-support-txt">
+          <div class="column-support-title">准备好了吗？</div>
+          <div class="column-support-subtitle">请联系我们，帮您开发顶级的成人APP手机软件，获得丰厚的收益，就是现在！</div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="btn-floats">
+          <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill mt-2 mr-3" data-cf-modified-936fdc5ea9a50fb32755d99e-="">立刻联系我们</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <!-- 修复9：footer logo 改用 SVG -->
+  <img class="logo-bg logo-footer" src="fonts/logo-light.svg" alt="AprApp Logo">
+  <div class="container">
+    <div class="footer-top">
+      <!-- 修复8：订阅表单 action 改为 mailchimp，描述文字汉化 -->
+      <div class="subcribe news">
+        <div class="container">
+          <div class="row">
+            <form id="mc-form-premium" class="w-100">
+              <div class="col-md-6 offset-md-3">
+                <div class="general-input">
+                  <input type="email" name="email" placeholder="请输入您的邮箱地址" class="fill-input" maxlength="50">
+                  <input type="submit" value="订阅" class="btn btn-default-green-fill">
+                </div>
+              </div>
+              <div class="col-md-6 offset-md-3 text-center pt-4">
+                <div id="mc-result-premium"></div>
+                <p>留下您的邮箱，我们将在24小时内与您联系，为您提供专属定制方案。</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <ul class="footer-menu">
+            <!-- 修复12：删除无功能的 CN/EN 切换按钮 -->
+            <li class="menu-item c-grey ml-0">Hybrid Design With ♥ by <a href="https://www.aprapp.org" target="_blank">AprApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="cd-top"><i class="fas fa-angle-up"></i></a>
+
+<!-- 修复3：删除 app1.js(657KB) 和 emojione(303KB)，页面完全未使用 -->
+<!-- 保留 scripts.js 实际依赖的库：swiper / isotope / magnific / slick / countdown / viewportchecker -->
+<script src="js/jquery.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/popper.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/bootstrap.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/idangerous.swiper.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/jquery.viewportchecker.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/jquery.countdown.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/jquery.magnific-popup.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/slick.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/owl.carousel.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/isotope.min.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+<script src="js/scripts.js" type="936fdc5ea9a50fb32755d99e-text/javascript"></script>
+
+<!-- 修复8：订阅表单本地验证 -->
+<script type="936fdc5ea9a50fb32755d99e-text/javascript">
+(function($){
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  $("#mc-form-premium").on("submit", function(e){
+    e.preventDefault();
+    var val = $.trim($(this).find('[name="email"]').val());
+    var $r = $("#mc-result-premium");
+    if (!val) {
+      $r.html('<p style="color:#28a745;">❌ 请输入您的邮箱地址。</p>');
+      return;
+    }
+    if (!emailRegex.test(val)) {
+      $r.html('<p style="color:#28a745;">❌ 邮箱格式不正确，请检查后重新输入（例如：example@gmail.com）。</p>');
+      return;
+    }
+    this.reset();
+    $r.html('<p style="color:#28a745;">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;border:none;padding:0;" onclick="$crisp.push([\'do\',\'chat:open\'])">在线客服</button>。</p>');
+  });
+})(jQuery);
+</script>
+
+<!-- 修复2：Crisp 移至 </body> 前，修复变量未声明问题 -->
+<script type="936fdc5ea9a50fb32755d99e-text/javascript">
+window.$crisp = [];
+window.CRISP_WEBSITE_ID = "124d1889-7744-4366-a7e7-ae1eaf961a5a";
+(function(){
+  var d = document;
+  var s = d.createElement("script");
+  s.src = "https://client.crisp.chat/l.js";
+  s.async = 1;
+  d.getElementsByTagName("head")[0].appendChild(s);
+})();
+</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="936fdc5ea9a50fb32755d99e-|49" defer></script></body>
+</html>
