@@ -7,6 +7,7 @@
 <button onclick="$crisp.push(['do','chat:open'])">打开标准 Crisp</button>
 <script data-cfasync="false">
 window.$crisp = [];
+window.CRISP_COOKIE_DOMAIN = window.location.hostname;
 window.CRISP_WEBSITE_ID = "08441863-8c02-4e0a-8c29-ad0b0dc1e03b";
 (function(){var d=document,s=d.createElement('script');s.src='https://client.crisp.chat/l.js';s.async=true;d.head.appendChild(s);})();
 </script>
