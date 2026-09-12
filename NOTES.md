@@ -37,6 +37,7 @@
 
 - [ ] Cloudflare Web Analytics / RUM 替换为用户自有 Zone/Token。
 - [x] Crisp Website ID 已替换为用户自有 ID `08441863-8c02-4e0a-8c29-ad0b0dc1e03b`，主域名已设为 `aprapp-clone.pages.dev`。
+- [x] Crisp 已改用后台 `Setup & Integrations → iFrame` 官方嵌入地址，由 `site/assets/js/crisp-embed.js` 提供单一右下角入口并避免悬浮 SDK 持续转圈。
 - [x] 原站遗留 Tawk.to 已删除；正式版统一使用 Crisp。
 - [ ] Email、Telegram、LINE、WhatsApp 替换为用户账号。
 - [ ] `app.aprapp.org`、Google Play、App Store 和 APK 下载链接替换为用户地址。

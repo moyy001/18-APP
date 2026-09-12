@@ -63,6 +63,7 @@ APK 下载链接：
 
 - 首页和统计页的 `CRISP_WEBSITE_ID`。
 - 套餐页的 Crisp 配置；Tawk.to 已删除，不需要填写。
+- `site/assets/js/crisp-embed.js` 是全站统一的官方 iFrame 弹窗控制器，通常不要改；只替换三个 HTML 文件中的 Crisp Website ID。
 - 保留按钮、移动布局和开启行为，只替换 Crisp Website ID。
 - 验证 Hero“咨询详情”、套餐“Buy Now”、联系区“在线客服”和表单成功提示中的客服入口。
 
