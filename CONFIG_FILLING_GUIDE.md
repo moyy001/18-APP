@@ -47,7 +47,7 @@
 - 修改文件：`site/index.html`、`site/premium/index.html`、`site/2020-statistics.html`。
 - 怎么填：只用你的 Website ID 替换原 ID，不要填 Crisp 邮箱或密码。
 - 域名填在哪里：Crisp → Settings → Workspace Settings → Information → `Domain`，只填 `aprapp-clone.pages.dev`，不要填写 `https://`、路径或末尾斜杠；没有第二个域名时让 `Additional domains` 保持为空。
-- 客服按钮逻辑：`site/assets/js/support-widget.js`，一般无需修改。它会打开客服，并在旧工作区遗留会话导致转圈时自动恢复一次；中性文件名也能减少广告拦截器误判。
+- 客服按钮逻辑：`site/assets/js/support-widget.js`，一般无需修改。它会打开客服，并在旧工作区遗留会话导致转圈时自动恢复、刷新并重试一次；中性文件名也能减少广告拦截器误判。
 - 不使用时：删除三个页面中的 Crisp 加载代码和 `support-widget.js` 引用，并把调用 `window.openCrispChat()` 的按钮改成你的客服链接。
 - 怎么检查：分别打开首页、套餐页和统计页，点击“咨询详情”、“Buy Now”和“与在线客服聊天！”，看到完整聊天窗口和输入框后，再确认 Crisp 收件箱出现新访客。
 
