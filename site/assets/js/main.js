@@ -154,8 +154,8 @@
         }
 
     });
-    /**preloader **/
-    $(window).on('load', function () {
+    /**preloader: release at DOM ready so third-party chat cannot block first paint **/
+    $(function () {
         $('#preloader').addClass('d-none');
     });
 

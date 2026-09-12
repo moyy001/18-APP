@@ -11,8 +11,8 @@
         "#aprapp-crisp-launcher,#aprapp-crisp-close{display:flex;align-items:center;justify-content:center;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:#1972f5;color:#fff;box-shadow:0 5px 20px rgba(0,0,0,.24);cursor:pointer}",
         "#aprapp-crisp-launcher:hover,#aprapp-crisp-close:hover{background:#0f63df}",
         "#aprapp-crisp-launcher:focus-visible,#aprapp-crisp-close:focus-visible{outline:3px solid #fff;outline-offset:3px}",
-        "#aprapp-crisp-panel{position:absolute;right:0;bottom:70px;width:360px;height:min(610px,calc(100vh - 96px));padding:0;box-sizing:border-box;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 12px 46px rgba(0,0,0,.28)}",
-        "#aprapp-crisp-panel[hidden]{display:none}",
+        "#aprapp-crisp-panel{position:absolute;right:0;bottom:70px;width:360px;height:min(610px,calc(100vh - 96px));padding:0;box-sizing:border-box;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 12px 46px rgba(0,0,0,.28);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(14px) scale(.985);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}",
+        "#aprapp-crisp-root[data-open='true'] #aprapp-crisp-panel{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s}",
         "#aprapp-crisp-frame{display:block;width:100%;height:100%;border:0;background:#fff}",
         "#aprapp-crisp-close{position:absolute;right:0;bottom:0}",
         "#aprapp-crisp-root[data-open='true'] #aprapp-crisp-launcher{display:none}",
@@ -27,8 +27,8 @@
         '<button id="aprapp-crisp-launcher" type="button" aria-label="打开在线客服" title="在线客服">' +
             '<svg width="29" height="29" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>' +
         '</button>' +
-        '<section id="aprapp-crisp-panel" aria-label="Crisp 在线客服" hidden>' +
-            '<iframe id="aprapp-crisp-frame" title="Crisp 在线客服" allow="microphone; clipboard-write"></iframe>' +
+        '<section id="aprapp-crisp-panel" aria-label="Crisp 在线客服" aria-hidden="true">' +
+            '<iframe id="aprapp-crisp-frame" title="Crisp 在线客服" src="' + chatUrl + '" allow="microphone; clipboard-write"></iframe>' +
         '</section>' +
         '<button id="aprapp-crisp-close" type="button" aria-label="关闭在线客服" title="关闭在线客服" hidden>' +
             '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>' +
@@ -46,14 +46,14 @@
 
     function openChat() {
         ensureChatLoaded();
-        panel.hidden = false;
+        panel.setAttribute("aria-hidden", "false");
         closeButton.hidden = false;
         root.setAttribute("data-open", "true");
         closeButton.focus();
     }
 
     function closeChat() {
-        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
         closeButton.hidden = true;
         root.setAttribute("data-open", "false");
         launcher.focus();
@@ -87,17 +87,4 @@
     window.$crisp = crispQueue;
     for (var j = 0; j < queuedCommands.length; j += 1) crispQueue.push(queuedCommands[j]);
 
-    function preloadChatWhenIdle() {
-        if ("requestIdleCallback" in window) {
-            window.requestIdleCallback(ensureChatLoaded, { timeout: 4000 });
-        } else {
-            window.setTimeout(ensureChatLoaded, 1200);
-        }
-    }
-
-    if (document.readyState === "complete") {
-        preloadChatWhenIdle();
-    } else {
-        window.addEventListener("load", preloadChatWhenIdle, { once: true });
-    }
 })();
