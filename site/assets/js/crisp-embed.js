@@ -28,7 +28,7 @@
             '<svg width="29" height="29" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>' +
         '</button>' +
         '<section id="aprapp-crisp-panel" aria-label="Crisp 在线客服" hidden>' +
-            '<iframe id="aprapp-crisp-frame" title="Crisp 在线客服" src="' + chatUrl + '" allow="microphone; clipboard-write"></iframe>' +
+            '<iframe id="aprapp-crisp-frame" title="Crisp 在线客服" allow="microphone; clipboard-write"></iframe>' +
         '</section>' +
         '<button id="aprapp-crisp-close" type="button" aria-label="关闭在线客服" title="关闭在线客服" hidden>' +
             '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>' +
@@ -40,7 +40,12 @@
     var closeButton = document.getElementById("aprapp-crisp-close");
     var frame = document.getElementById("aprapp-crisp-frame");
 
+    function ensureChatLoaded() {
+        if (!frame.getAttribute("src")) frame.setAttribute("src", chatUrl);
+    }
+
     function openChat() {
+        ensureChatLoaded();
         panel.hidden = false;
         closeButton.hidden = false;
         root.setAttribute("data-open", "true");
@@ -81,4 +86,18 @@
     };
     window.$crisp = crispQueue;
     for (var j = 0; j < queuedCommands.length; j += 1) crispQueue.push(queuedCommands[j]);
+
+    function preloadChatWhenIdle() {
+        if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(ensureChatLoaded, { timeout: 4000 });
+        } else {
+            window.setTimeout(ensureChatLoaded, 1200);
+        }
+    }
+
+    if (document.readyState === "complete") {
+        preloadChatWhenIdle();
+    } else {
+        window.addEventListener("load", preloadChatWhenIdle, { once: true });
+    }
 })();
