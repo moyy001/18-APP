@@ -62,7 +62,7 @@
                                 <div class="col-md-7 col-lg-7 text-center text-md-left wow zoomIn" data-wow-duration=".2s" data-wow-delay=".1s">
                                     <h1  class="text-white text-capitalize strong mt-0">为您开发成人APP软件</h1>
                                     <p class="lead text-white">打造专属您自己的成人手机APP，成功运营经验，加密支付通道，确保资金安全，一站式保姆维护服务，让您轻松月入百万。</p>
-                                    <button class="btn btn-light btn-xl btn-rounded mr-md-4 mb-4 mb-md-0 align-top" onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do', 'chat:open'])" data-cf-modified-dc4ada8509c145dc1a8f4605-="">咨询详情</button>
+                                    <button class="btn btn-light btn-xl btn-rounded mr-md-4 mb-4 mb-md-0 align-top" onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])">咨询详情</button>
                                     <a href="#testimonial" class="btn btn-outline-light btn-xl btn-rounded mb-4 mb-md-0 align-top">市场分析</a>
                                 </div>
                                 <div class="col-md-4 col-lg-3 col-xl-4 text-center text-md-left ml-auto wow fadeInRight" data-wow-duration=".2s" data-wow-delay=".1s">
@@ -807,7 +807,7 @@
                                 <div class="col-md-6 col-lg-6 wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                                     <div class="address-block mb-2">
                                         <i class="lnr lnr-user"></i>
-                                        <p class="lead"><button class="btn btn-rounded d-lg-block" onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do', 'chat:open'])" data-cf-modified-dc4ada8509c145dc1a8f4605-="">与在线客服聊天！</button></p>
+                                        <p class="lead"><button class="btn btn-rounded d-lg-block" onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])">与在线客服聊天！</button></p>
                                     </div>
                                     <div class="address-block mb-2">
                                         <i class="lnr lnr-contact-telegram"></i>
@@ -910,8 +910,8 @@
         <!-- Main JS -->
         <script src="assets/js/main.js" type="dc4ada8509c145dc1a8f4605-text/javascript"></script>
         <!-- Crisp Chat -->
-        <script type="dc4ada8509c145dc1a8f4605-text/javascript">
-            window.$crisp = [];
+        <script data-cfasync="false">
+            window.$crisp = window.$crisp || [];
             window.CRISP_WEBSITE_ID = "124d1889-7744-4366-a7e7-ae1eaf961a5a";
             (function() {
                 var d = document;

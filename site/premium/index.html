@@ -125,21 +125,21 @@
                       <div class="plans badge bg-grey">一次性服务</div>
                       <div class="info">此版本适合有经验客户，我们交付后既完成所有服务</div>
                       <!-- 修复1：chatShow() → $crisp.push -->
-                      <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill" data-cf-modified-936fdc5ea9a50fb32755d99e-="">Buy Now</a>
+                      <a onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])" class="btn btn-default-green-fill">Buy Now</a>
                     </th>
                     <th>
                       <div class="title">标准版STANDARD</div>
                       <div class="price"><sup>₮</sup>15360<span class="period">/USDT</span></div>
                       <div class="plans badge bg-grey">一年服务</div>
                       <div class="info">此版本适合学习能力较强客户，我们持续1年保姆式服务</div>
-                      <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill" data-cf-modified-936fdc5ea9a50fb32755d99e-="">Buy Now</a>
+                      <a onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])" class="btn btn-default-green-fill">Buy Now</a>
                     </th>
                     <th>
                       <div class="title">终极版PREMIUM</div>
                       <div class="price"><sup>₮</sup>20160<span class="period">/USDT</span></div>
                       <div class="plans badge bg-grey">三年服务</div>
                       <div class="info">此版本适合撒手掌柜客户，我们提供3年保姆式服务和代运营</div>
-                      <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill" data-cf-modified-936fdc5ea9a50fb32755d99e-="">Buy Now</a>
+                      <a onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])" class="btn btn-default-green-fill">Buy Now</a>
                     </th>
                   </tr>
                 </thead>
@@ -426,7 +426,7 @@
       </div>
       <div class="col-lg-4">
         <div class="btn-floats">
-          <a onclick="if (!window.__cfRLUnblockHandlers) return false; $crisp.push(['do','chat:open'])" class="btn btn-default-green-fill mt-2 mr-3" data-cf-modified-936fdc5ea9a50fb32755d99e-="">立刻联系我们</a>
+          <a onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])" class="btn btn-default-green-fill mt-2 mr-3">立刻联系我们</a>
         </div>
       </div>
     </div>
@@ -509,14 +509,14 @@
       return;
     }
     this.reset();
-    $r.html('<p style="color:#28a745;">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;border:none;padding:0;" onclick="$crisp.push([\'do\',\'chat:open\'])">在线客服</button>。</p>');
+    $r.html('<p style="color:#28a745;">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;border:none;padding:0;" onclick="window.$crisp=window.$crisp||[];window.$crisp.push([\'do\',\'chat:open\'])">在线客服</button>。</p>');
   });
 })(jQuery);
 </script>
 
 <!-- 修复2：Crisp 移至 </body> 前，修复变量未声明问题 -->
-<script type="936fdc5ea9a50fb32755d99e-text/javascript">
-window.$crisp = [];
+<script data-cfasync="false">
+window.$crisp = window.$crisp || [];
 window.CRISP_WEBSITE_ID = "124d1889-7744-4366-a7e7-ae1eaf961a5a";
 (function(){
   var d = document;
