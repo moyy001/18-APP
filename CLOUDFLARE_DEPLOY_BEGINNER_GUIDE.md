@@ -172,6 +172,59 @@ D:\xmu\aprapp-clone
 
 修改时不要使用“全部替换”后直接关闭。逐个查看结果，尤其不要修改报告文件中的历史说明。真正上线使用的是 `site` 和 `functions` 目录。
 
+### 4.0.1 小白实际操作：先判断你下载的是哪个包
+
+解压后先看最外层文件：
+
+- 看见 `site`、`functions`：这是**完整工程源码包**。网页内容在 `site`，表单后台在 `functions`。Cloudflare Git 集成部署时输出目录填写 `site`。
+- 直接看见 `index.html`、`assets`、`premium`、`_worker.js`：这是**Cloudflare 直接上传包**。所有路径都从当前文件夹开始，不需要再找 `site`。
+
+以下教程统一使用完整工程路径。如果使用直接上传包，只需去掉开头的 `site\`：
+
+```text
+完整工程：site\index.html
+直接上传包：index.html
+完整工程：site\premium\js\scripts.js
+直接上传包：premium\js\scripts.js
+```
+
+不要直接双击 ZIP 在压缩包预览窗口里修改。正确步骤是：右键 ZIP → “全部解压” → 修改解压后的文件夹 → 测试 → 重新压缩。
+
+### 4.0.2 在 VS Code 中逐项替换
+
+1. 打开 VS Code，点击“文件”→“打开文件夹”，选择解压后的项目文件夹。
+2. 按 `Ctrl + Shift + F` 打开全局搜索，粘贴下文给出的原值。
+3. 点击每一条结果确认位置，只修改 `site`、`functions`，或直接上传包根目录中的对应运行文件。
+4. 修改一项就按 `Ctrl + S` 保存；完成后再次搜索原值。
+5. 搜索结果必须为 0，或者确认剩余结果只存在于教程和历史报告中。
+
+建议先填写自己的资料表：
+
+```text
+我的品牌名：
+我的正式域名：https://
+我的客服邮箱：
+我的 Telegram 公开链接：https://t.me/
+我的 LINE 公开链接：
+我的 WhatsApp 公开链接：https://wa.me/
+我的 Crisp Website ID（不用就写“不用”）：
+我的 Tawk.to 嵌入地址（不用就写“不用”）：
+我的 Google Play 链接：
+我的 App Store 链接：
+我的 APK 下载链接：
+我的应用后台/登录入口：
+我的 Cloudflare Web Analytics Token（不用就写“不用”）：
+```
+
+### 4.0.3 必须分清两类 Telegram 和邮箱配置
+
+项目中有两套完全不同的 Telegram 用途：
+
+1. 页面公开联系按钮 `https://t.me/aprapproot`：访客点击后联系原站账号，必须在 HTML 中换成你的公开 Telegram 链接。
+2. 表单后台通知 `TELEGRAM_BOT_TOKEN` 和 `TELEGRAM_CHAT_ID`：访客提交表单后机器人向你发送通知。这两个值不能写进 HTML、JavaScript、GitHub 或 Release ZIP，只能添加到 Cloudflare 的 Variables and Secrets。
+
+同理，页面公开邮箱 `AprAppRoot@gmail.com` 与后台邮件通知的 `NOTIFY_EMAIL_TO`、`NOTIFY_EMAIL_FROM` 不是同一处配置，二者都要检查。
+
 ### 4.1 Crisp 客服账号
 
 原版 Crisp Website ID：
@@ -190,6 +243,10 @@ site\2020-statistics.html
 
 在 VS Code 全局搜索原 ID，把三个结果全部替换成你自己的 Crisp Website ID。
 
+取得自己 ID 的常见位置：登录 Crisp 后台 → 选择网站 → Settings → Website Settings → Setup instructions，复制 Website ID。它通常是类似 UUID 的公开标识，不是密码。
+
+替换后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；点击“咨询详情”或“在线客服”，并在你的 Crisp 收件箱确认会话进入了新网站。
+
 如果你不使用 Crisp：不要只删除 ID。还要删除同一段中的 `client.crisp.chat/l.js` 加载代码，并把所有 `$crisp.push(['do','chat:open'])` 按钮改成你的客服链接。
 
 ### 4.2 Tawk.to 客服账号
@@ -207,6 +264,8 @@ https://embed.tawk.to/58127f62c7829d0cd36c88a9/default
 ```
 
 把它替换为 Tawk.to 后台提供给你的完整嵌入地址。如果只使用 Crisp，可以删除 `scripts.js` 中加载 Tawk.to 的那一小段代码，但不要删除整个 `scripts.js`。
+
+Tawk.to 地址通常同时包含 Property ID 和 Widget ID。请复制后台提供的完整地址，不要只改其中一半。若同时保留 Crisp 与 Tawk.to，移动端可能显示两个悬浮按钮，必须检查是否互相遮挡。
 
 ### 4.3 Telegram、LINE、WhatsApp 和邮箱
 
@@ -227,6 +286,17 @@ AprAppRoot@gmail.com
 ```
 
 注意：链接和页面上显示的文字都要修改。例如更换邮箱时，`mailto:` 后面的地址和用户看见的邮箱文字都要换。
+
+正确格式示例：
+
+```html
+<a href="https://t.me/你的用户名" target="_blank">你的 Telegram 名称</a>
+<a href="你的 LINE 完整链接" target="_blank">你的 LINE 名称</a>
+<a href="https://wa.me/国家代码加手机号" target="_blank">你的 WhatsApp 名称</a>
+<a href="mailto:service@example.com">service@example.com</a>
+```
+
+WhatsApp 地址只写国家代码和号码，不带 `+`、空格或短横线。例如中国大陆号码格式类似 `https://wa.me/8613812345678`。修改后逐个点击，确认打开的是你的账号。
 
 ### 4.4 APP、Google Play、App Store 和 APK 链接
 
@@ -253,6 +323,12 @@ App Store
 download
 下载
 ```
+
+每个下载按钮都要实际点击测试。APK 如果放在自己的服务器或对象存储，应使用完整 HTTPS 链接，不能填写本机 `D:\...` 路径。文件尚未准备好时可暂时隐藏按钮，但上线页面不能继续把用户送到原站。
+
+- 应用入口：用户登录或使用产品的网址，例如 `https://app.example.com`。
+- 商店入口：Google Play 或 App Store 商品页。
+- APK 下载：直接下载 Android 安装包的地址。
 
 ### 4.5 品牌、域名、标题和文案
 
@@ -282,6 +358,8 @@ aprapp.org
 - 图片的 `alt` 文本。
 - 所有绝对链接。
 
+还要检查公司/团队名称、版权年份、服务地区、套餐价格、隐私政策、服务条款、案例、团队头像和统计数字。原站文案不能只替换品牌名后就当作你的真实业务声明。
+
 ### 4.6 Logo、favicon 和图片
 
 首页通用图片目录：
@@ -304,6 +382,8 @@ site\assets\images\favicon.webp
 ```
 
 最省事的替换方法：把你的图片转为 WebP，保持原文件名覆盖，并尽量保持原图片宽高比例。覆盖后刷新浏览器；如果图片被拉伸，再调整 HTML 中的 `width` 或对应 CSS。
+
+不要只换 Logo。继续查看两个图片目录中的首页横幅、应用截图、二维码、团队头像、案例图、商店徽章、统计报告、视频封面。图片里画进去的原品牌无法被文本搜索发现，必须人工逐张查看。
 
 ### 4.7 价格、团队资料和统计内容
 
@@ -350,6 +430,8 @@ site\2020-statistics.html
 部署到你自己的 Cloudflare Pages 后，Cloudflare 会根据你的账户和域名提供边缘服务。不要复制或手工伪造原域名的 RUM Token。
 
 如果需要 Web Analytics：登录 Cloudflare → Web Analytics → Add a site，复制 Cloudflare 为你的站点生成的脚本，再放到三个 HTML 的 `</body>` 前。只使用你自己的 Token。
+
+全局搜索 `data-cf-beacon`、`cloudflareinsights.com` 和 `token`。旧 Token 必须删除或替换；不要把 Cloudflare API Token 当作网页 Analytics Token。
 
 ### 4.9 表单后台
 
@@ -629,6 +711,23 @@ app.aprapp.org
 aprapp.org
 ```
 
+### 第五步补充：文本搜索之后还要肉眼检查
+
+- 打开每一张 Logo、二维码、团队头像、应用截图，确认图片本身没有原站名称或联系方式。
+- 点击每个客服、邮箱、社交平台、应用入口、商店和下载按钮。
+- 打开浏览器开发者工具的 Network，刷新页面，确认没有继续请求原站 Crisp/Tawk、旧分析服务或 `aprapp.org`。
+- 提交一次正确表单和一次错误表单，分别确认成功、验证码失败、网络失败提示。
+- 用手机宽度检查悬浮客服按钮、菜单、表单和下载按钮没有重叠。
+
+### 第五步补充：修改后如何更新 GitHub 与 Release
+
+两种发布渠道不会互相覆盖，但需要分别更新：
+
+1. **Cloudflare 绑定 GitHub**：把修改提交并推送到 `main`，Cloudflare 自动部署最新代码。
+2. **GitHub Release 下载包**：旧 ZIP 是固定快照，不会随 `main` 更新。修改完成后运行 `tools\package-release.ps1` 重新打包，并发布新版本，例如 `v1.0.1-customized`。不要继续把 baseline ZIP 当正式版本分发。
+
+Release 直传包由打包脚本从 `site` 复制生成，所以应先修改完整工程的 `site`，再运行脚本，不要只改已经生成的 ZIP。
+
 ## 第六步：把修改后的源码上传到 GitHub
 
 ### 推荐方式：私有仓库
@@ -778,6 +877,10 @@ site\assets\mp4\aprapp-video.mp4
 - [ ] 图片、字体、视频和文案具有使用授权。
 - [ ] 隐私政策说明了客服、分析和表单数据用途。
 - [ ] `pages.dev` 地址验收通过后才绑定正式域名。
+- [ ] 页面公开 Telegram 与后台 `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` 已分别配置。
+- [ ] 页面公开邮箱与后台 Resend 收发邮箱已分别配置。
+- [ ] Network 中不再请求原站域名、原 Crisp/Tawk 或原追踪标识。
+- [ ] 已生成新的 customized Release，不再把 baseline ZIP 当正式版本分发。
 
 ## 第十二步：官方参考
 
