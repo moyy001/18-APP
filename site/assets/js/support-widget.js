@@ -2,6 +2,7 @@
   "use strict";
 
   var reopenKey = "__aprapp_crisp_reopen__";
+  var resetDoneKey = "__aprapp_crisp_reset_done__";
 
   function setState(value) {
     document.documentElement.setAttribute("data-support-widget", value);
@@ -32,6 +33,7 @@
   setState("ready");
 
   try {
+    window.__APRAPP_CRISP_RESET_ATTEMPTED__ = window.sessionStorage.getItem(resetDoneKey) === "1";
     if (window.sessionStorage.getItem(reopenKey) === "1") {
       window.sessionStorage.removeItem(reopenKey);
       scheduleOpenRetries();
@@ -52,6 +54,7 @@
       setState("reset-requested");
 
       try {
+        window.sessionStorage.setItem(resetDoneKey, "1");
         window.sessionStorage.setItem(reopenKey, "1");
       } catch (error) {
         // Continue with the no-reload fallback below.
