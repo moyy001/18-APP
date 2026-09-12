@@ -216,7 +216,27 @@ D:\xmu\aprapp-clone
 我的 Cloudflare Web Analytics Token（不用就写“不用”）：
 ```
 
-### 4.0.3 必须分清两类 Telegram 和邮箱配置
+### 4.0.3 我的资料表每一格具体填什么
+
+| 字段 | 填写格式与例子 | 去哪里取得 | 是否能放进源码 |
+|---|---|---|---|
+| 我的品牌名 | 对外显示的完整名称，例如 `星河科技` | 由你决定；应与营业/品牌资料一致 | 可以 |
+| 我的正式域名 | 必须带 `https://`，例如 `https://example.com` | 域名注册商或 Cloudflare 域名列表 | 可以 |
+| 我的客服邮箱 | 完整邮箱，例如 `service@example.com` | 你能登录并收信的邮箱 | 可以公开，但密码不可以 |
+| Telegram 公开链接 | `https://t.me/用户名`，不是手机号 | Telegram 个人/频道资料中的 Username | 可以 |
+| LINE 公开链接 | LINE 提供的完整加好友链接 | LINE 的分享/加好友页面 | 可以 |
+| WhatsApp 公开链接 | `https://wa.me/国家代码手机号` | 用自己的 WhatsApp 号码拼接 | 可以 |
+| Crisp Website ID | 类似 `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` | Crisp 网站设置的安装说明 | 可以；它不是登录密码 |
+| Tawk.to 嵌入地址 | `https://embed.tawk.to/属性ID/小组件ID` | Tawk.to Administration → Chat Widget | 可以；不要填登录密码 |
+| Google Play 链接 | `https://play.google.com/store/apps/details?id=...` | 应用在 Google Play 的公开页面 | 可以 |
+| App Store 链接 | `https://apps.apple.com/.../app/.../id...` | 应用在 App Store 的公开页面 | 可以 |
+| APK 下载链接 | 必须是公网 HTTPS 文件地址 | 你的 R2、服务器或可信下载服务 | 可以 |
+| 应用后台/登录入口 | 例如 `https://app.example.com` | 你的实际产品地址 | 可以 |
+| Web Analytics Token | 只复制 Cloudflare Web Analytics 安装代码里的 token | Cloudflare Web Analytics → Setup | 可以；API Token 不可以 |
+
+如果某项不用，不要把中文“不用”写进 HTML。应删除相应按钮/脚本，或暂时隐藏对应区块。所有示例域名、号码和 ID 都是假例子，不能原样上线。
+
+### 4.0.4 必须分清两类 Telegram 和邮箱配置
 
 项目中有两套完全不同的 Telegram 用途：
 
@@ -509,6 +529,18 @@ www.example.com
 7. 点击 `Create`。
 8. 页面会显示两项：`Site Key` 和 `Secret Key`。
 
+Turnstile 创建页面每个输入项这样填：
+
+| Cloudflare 输入项 | 具体填写 | 示例 | 注意事项 |
+|---|---|---|---|
+| Widget name | 便于自己识别的名称 | `aprapp-contact-forms` | 可任意命名，不会显示给访客 |
+| Hostname | 允许显示验证码的网站域名 | `example.com`、`www.example.com` | 不带 `https://`、不带 `/` 路径；一行/一项一个域名 |
+| Widget Mode | 选择 `Managed` | `Managed` | 让 Cloudflare 自动决定交互方式 |
+| Site Key | 不用自己填写，是创建后生成的 | 类似一长串公开字符 | 写入三个 HTML 的占位符 |
+| Secret Key | 不用自己填写，是创建后生成的 | 类似一长串秘密字符 | 只填 Cloudflare Pages Secret |
+
+如果先用 `项目名.pages.dev` 测试，应把实际的 `项目名.pages.dev` 也加入 Hostname；以后绑定 `example.com` 和 `www.example.com` 时，再把这两个域名加进去。
+
 两者用途不同：
 
 ```text
@@ -534,6 +566,8 @@ site\premium\index.html
 
 Site Key 本来就是给浏览器公开使用的，可以提交到 GitHub。不要在这里填写 Secret Key。
 
+判断是否填对：HTML 中应类似 `data-sitekey="Cloudflare给你的SiteKey"`。不要保留尖括号、中文说明、引号外的空格，也不要把 `TURNSTILE_SECRET_KEY` 这个变量名填到 HTML。
+
 ### 4.13 把 Turnstile Secret Key 加到 Cloudflare
 
 网站部署完成后：
@@ -554,6 +588,17 @@ TURNSTILE_SECRET_KEY
 9. 点击 `Save`。
 
 变量名不能增加空格、不能改成中文、大小写不能改变。保存以后 Cloudflare 通常不会再次显示完整 Secret，这是正常现象。
+
+Cloudflare 添加变量时各输入框填写：
+
+```text
+Type/类型：Secret 或 Encrypt
+Variable name/名称：TURNSTILE_SECRET_KEY
+Value/值：Cloudflare Turnstile 页面生成的 Secret Key 原文
+Environment/环境：Production 和 Preview 都需要测试时，两边都添加
+```
+
+不要填写 Site Key、Widget name、域名或 Cloudflare 登录密码。复制密钥时不要带前后空格和引号。
 
 ### 4.14 创建 Telegram Bot 通知
 
@@ -577,6 +622,17 @@ https://api.telegram.org/bot<BOT_TOKEN>/getUpdates
 
 数字 `123456789` 就是私人 Chat ID。群组 Chat ID 通常是负数。
 
+BotFather 要求填写的两项：
+
+| Telegram 提示 | 填什么 | 示例 |
+|---|---|---|
+| Bot name | 用户看得见的机器人名称，可含中文和空格 | `网站表单通知` |
+| Bot username | 唯一用户名，只能用英文、数字、下划线，并以 `bot` 结尾 | `example_form_notice_bot` |
+
+Bot Token 常见形态类似 `123456789:AA...`，整段都要复制。Chat ID 只填写数字；私人聊天通常为正数，群组常以 `-100` 开头。不要把 `@用户名`、机器人名称或 Telegram 链接当成 Chat ID。
+
+如果 `getUpdates` 返回空的 `result:[]`，先进入机器人聊天点击 Start，再发送一条普通消息，然后刷新 `getUpdates`。用于群组时，要先把机器人加入群组并在群里发送消息，再从返回结果的 `chat.id` 读取群组 ID。
+
 然后在 Cloudflare Pages → Settings → Variables and Secrets 中添加两个 Secret：
 
 ```text
@@ -586,15 +642,29 @@ TELEGRAM_CHAT_ID = 你的 Chat ID
 
 两项都选择 `Encrypt/Secret`。如果只配置其中一项，Telegram 通知不会工作。
 
+准确填写示例（示例值不可使用）：
+
+```text
+名称：TELEGRAM_BOT_TOKEN
+类型：Secret
+值：BotFather 返回的完整 Token
+
+名称：TELEGRAM_CHAT_ID
+类型：Secret
+值：123456789 或 -100xxxxxxxxxx
+```
+
 ### 4.15 创建邮箱通知（Resend）
 
 邮箱通知采用 Resend API。步骤：
 
 1. 注册并登录 Resend。
-2. 在 Resend 添加并验证你的发件域名。
-3. 创建 API Key。
-4. 不要把 API Key 写进源码或 GitHub。
-5. 在 Cloudflare Pages → Settings → Variables and Secrets 添加：
+2. 在 Resend → Domains → Add Domain，填写你控制的发件域名，例如 `mail.example.com`。
+3. Resend 会给出 DNS 记录；逐条到 Cloudflare DNS 中添加，Name、Type、Content/Value 必须照抄，然后等待 Resend 显示 Verified。
+4. 在 Resend → API Keys → Create API Key，名称可填 `aprapp-cloudflare`，权限选择只发送邮件所需的权限。
+5. 创建后立即复制 API Key；关闭页面后通常不能再次查看完整值。
+6. 不要把 API Key 写进源码或 GitHub。
+7. 在 Cloudflare Pages → Settings → Variables and Secrets 添加：
 
 ```text
 RESEND_API_KEY = Resend 创建的 API Key
@@ -614,6 +684,14 @@ NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
 网站通知 <notice@example.com>
 ```
 
+三个字段逐项解释：
+
+- `RESEND_API_KEY`：Resend 创建后显示的完整密钥，通常以 `re_` 开头；类型选 Secret。
+- `NOTIFY_EMAIL_TO`：谁接收网站留言，例如你自己的 `owner@example.com`。这是收件人，不需要与发件域名相同。
+- `NOTIFY_EMAIL_FROM`：访客看到的发件人，格式为 `显示名称 <邮箱地址>`。尖括号中的域名必须已在 Resend 验证，例如验证了 `example.com` 后可用 `notice@example.com`。
+
+不要把访客在表单里填写的邮箱当作 `NOTIFY_EMAIL_FROM`，否则容易因未验证发件人而失败。本项目会把访客邮箱写进通知正文。
+
 ### 4.16 Cloudflare 最终变量清单
 
 至少必须配置 Turnstile Secret，再选择 Telegram或邮箱中的一种通知方式：
@@ -628,6 +706,15 @@ NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
 | `NOTIFY_EMAIL_FROM` | 已验证域名的发件地址 | 否 | 邮箱通知需要 |
 
 如果 Telegram 和邮箱全部配置，访客提交一次，你会同时收到 Telegram 和邮件。
+
+最小可用组合只有两种，任选其一：
+
+```text
+组合 A（Telegram）：TURNSTILE_SECRET_KEY + TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+组合 B（邮箱）：TURNSTILE_SECRET_KEY + RESEND_API_KEY + NOTIFY_EMAIL_TO + NOTIFY_EMAIL_FROM
+```
+
+只填 `TURNSTILE_SECRET_KEY` 不能收到通知；只填 Telegram Token 不填 Chat ID 也不能工作。变量应添加到实际部署使用的环境，通常至少是 Production。
 
 ### 4.17 保存密钥后重新部署
 
@@ -659,6 +746,21 @@ Turnstile 和蜜罐已经能过滤大量机器人。如果你的 Cloudflare 套�
 8. 点击 `Deploy`。
 
 不同 Cloudflare 套餐可用次数和界面可能不同。如果你的账户没有该功能，Turnstile + 蜜罐仍然可以使用。
+
+限速表单中的字段可照下面填写：
+
+```text
+Rule name：Protect contact form
+Field：URI Path
+Operator：equals
+Value：/api/contact
+Requests：5
+Period：1 minute
+Action：Block
+Duration：10 minutes
+```
+
+先用这个保守值观察；如果真实客户经常连续提交，可适度提高次数。不要把 Value 写成完整域名，也不要漏掉开头的 `/`。
 
 ### 4.19 怎样测试表单是否成功
 
@@ -799,6 +901,20 @@ site
 11. Root directory 保持仓库根目录，不要改成 `site`。因为 Build output directory 已经填写了 `site`。
 12. 点击 `Save and Deploy`。
 
+这一页每个项目具体填写如下：
+
+| 页面字段 | 填写值 | 含义/不要怎么填 |
+|---|---|---|
+| Project name | 例如 `aprapp-clone` | 决定默认 `pages.dev` 地址；只能使用 Cloudflare 接受的字符 |
+| Production branch | `main` | 正式上线分支，不是 Release 标签 |
+| Framework preset | `None` | 本项目是静态 HTML，不选 React/Next/Vue |
+| Build command | `exit 0` 或按界面允许留空 | 本项目不需要编译；不要填 `npm run build` |
+| Build output directory | `site` | GitHub 完整工程的网页目录；不要填 `/site`、`D:\...` 或仓库网址 |
+| Root directory | 留空/仓库根目录 | 不要再填 `site`，否则可能寻找 `site/site` |
+| Environment variables | 先可留空，部署后按 4.13–4.16 添加 | 密钥必须用 Secret/Encrypt |
+
+如果使用 Release 的直接上传 ZIP，则不填写 Production branch、Build command 或 output directory；应在 Direct Upload 页面上传 ZIP，ZIP 根目录必须直接包含 `index.html` 和 `_worker.js`。
+
 部署完成后会得到类似地址：
 
 ```text
@@ -818,6 +934,8 @@ https://aprapp-clone.pages.dev
 如果绑定根域名 `example.com`，域名的 Nameserver 通常需要托管到 Cloudflare。绑定完成后等待证书状态变成 Active，再访问 HTTPS 地址。
 
 不要删除还在使用的旧 DNS 记录。正式切换前先用 `pages.dev` 地址完整测试。
+
+域名输入框只填写域名本身，例如 `www.example.com`，不要填写 `https://`、路径 `/index.html` 或端口。根域名填写 `example.com`，子域名填写 `www.example.com`；两者要同时使用时分别添加。
 
 ## 第九步：以后每次修改如何自动上线
 
