@@ -187,7 +187,7 @@
 
         // 全部验证通过 — 显示成功提示，不发送后端请求
         $("#contact-form")[0].reset();
-        $result.html('<p class="text-white mt-2">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;" onmouseover="this.style.background=\'none\'" onclick="window.openCrispChat()">在线客服</button>。</p>');
+        $result.html('<p class="text-white mt-2">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;" onmouseover="this.style.background=\'none\'" onclick="$crisp.push([\'do\',\'chat:open\'])">在线客服</button>。</p>');
     });
 
     /**validate mc form — local-only, no backend call**/
@@ -209,7 +209,7 @@
 
         // 格式正确 — 显示成功提示，不发送后端请求
         $("#mc-form")[0].reset();
-        $result.html('<p class="text-white mt-2">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;" onmouseover="this.style.background=\'none\'" onclick="window.openCrispChat()">在线客服</button>。</p>');
+        $result.html('<p class="text-white mt-2">✅ 我们已收到您的请求，处理时效 24 小时。如需立刻回复，请联系<button class="btn btn-link p-0 align-baseline" style="text-decoration:underline;color:#FFD700;background:none!important;box-shadow:none;" onmouseover="this.style.background=\'none\'" onclick="$crisp.push([\'do\',\'chat:open\'])">在线客服</button>。</p>');
     });
 
     /**animation**/

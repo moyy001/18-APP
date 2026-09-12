@@ -275,19 +275,13 @@ aprapp-clone.pages.dev
 
 `Additional domains` 只用于同一个客服同时服务其他域名；没有其他域名就保持为空。如果以后绑定自己的域名，例如 `example.com`，把 `Domain` 改为 `example.com`，并按需要将旧域名临时放到 `Additional domains`。不要把同一个域名同时放在两处。
 
-客服按钮的统一开启和旧会话自动恢复逻辑位于：
-
-```text
-site\assets\js\support-widget.js
-```
-
-正常更换 Website ID 时不需要修改这个辅助文件。它只负责打开现有 Crisp 会话并做两次无破坏性重试，不会调用 `session:reset`、不会自动刷新页面，也不会主动解除访客身份。因此同一用户正常刷新后仍沿用原会话，后台不会因为这段按钮代码产生一个新访客。
+客服按钮使用 Crisp 官方的 `$crisp.push(["do", "chat:open"])` 方式直接打开当前会话。源码不会调用 `session:reset`、不会删除 Cookie、不会自动刷新页面，也不会主动解除访客身份。因此同一用户正常刷新后仍沿用原会话，后台不会因为按钮代码产生一个新访客。
 
 > 重要：正式上线后不要随意更换 Website ID。修改同一 Crisp 工作区的名称、头像、欢迎语或主域名而保持 Website ID 不变，通常不会改变访客身份；换成另一个 Website ID 等同于换客服工作区，旧工作区历史不会自动迁移，老访客在新工作区可能显示为新访客，少数浏览器还可能暂时保留旧会话。如果业务要求跨工作区、跨域名或跨设备保持同一实名用户，必须有登录后台，并按 Crisp 官方方案接入 Identity Verification / Session Continuity；纯静态匿名站无法保证。
 
 替换后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；分别点击首页“咨询详情”、套餐页“Buy Now”和统计页“与在线客服聊天！”，应看到完整聊天窗口及“输入你的信息…”输入框。最后在你的 Crisp 收件箱确认新访客出现；如果要实际发送测试消息，消息内容应注明“部署测试”。
 
-如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `client.crisp.chat/l.js` 加载代码和 `support-widget.js` 引用，并把所有 `window.openCrispChat()` 按钮改成你的客服链接。
+如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `client.crisp.chat/l.js` 加载代码，并把所有调用 `$crisp.push` 的按钮改成你的客服链接。
 
 ### 4.2 Tawk.to 已删除，不需要填写
 
@@ -984,7 +978,7 @@ site\2020-statistics.html
 2. Crisp → Settings → Workspace Settings → Information → `Domain` 应只填写实际访问域名，例如 `aprapp-clone.pages.dev`，不要带 `https://`。
 3. Crisp → Chatbox Settings → Security 中确认没有把聊天框锁到其他域名。
 4. Crisp → Chatbox Settings → Restrictions 中确认没有隐藏当前页面、国家、语言或 IP。
-5. 强制刷新页面，再点击页面内的“咨询详情”，等待约 3 秒；`site\assets\js\support-widget.js` 会在不重置会话的前提下重试。辅助文件使用中性名称，避免常见拦截规则误判文件名。
+5. 强制刷新页面，再点击页面内的“咨询详情”，等待 Crisp 加载并打开聊天窗口。
 6. 仍无反应时，用无痕窗口访问网站。如果无痕窗口正常，说明只是切换 Website ID 前遗留在这个浏览器里的旧会话；不要在网站代码中自动重置所有访客，也不要随意清空 Crisp 的全部封禁规则。只对受影响的测试浏览器单独清理站点数据即可。
 
 ### 视频打不开

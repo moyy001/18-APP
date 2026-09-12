@@ -237,7 +237,7 @@
                                 <div class="col-md-6 col-lg-6 wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                                     <div class="address-block mb-2">
                                         <i class="lnr lnr-user"></i>
-                                        <p class="lead"><button class="btn btn-rounded d-lg-block" onclick="window.openCrispChat()">与在线客服聊天！</button></p>
+                                        <p class="lead"><button class="btn btn-rounded d-lg-block" onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])">与在线客服聊天！</button></p>
                                     </div>
                                     <div class="address-block mb-2">
                                         <i class="lnr lnr-contact-telegram"></i>
@@ -345,7 +345,6 @@
         <script src="assets/js/main.js" type="f3af8c35838ec6af26c1f1d3-text/javascript"></script>
         <!-- 修复10：删除 zero-styleswitch/script.js（无切换器UI，纯冗余） -->
         <!-- 修复2：Crisp 脚本移至 </body> 前，避免阻塞渲染 -->
-        <script src="assets/js/support-widget.js" data-cfasync="false"></script>
         <script data-cfasync="false">
             window.$crisp = window.$crisp || [];
             window.CRISP_WEBSITE_ID = "08441863-8c02-4e0a-8c29-ad0b0dc1e03b";
