@@ -42,11 +42,14 @@
 
 - 你要准备：Crisp 后台生成的 Website ID，格式类似 UUID。
 - 去哪里拿：Crisp → Settings → Website Settings → Setup instructions。
-- 填在哪里：全局搜索 `124d1889-7744-4366-a7e7-ae1eaf961a5a`。
+- 当前已填写：`08441863-8c02-4e0a-8c29-ad0b0dc1e03b`。
+- 填在哪里：以后更换工作区时，全局搜索上面的当前 ID。
 - 修改文件：`site/index.html`、`site/premium/index.html`、`site/2020-statistics.html`。
 - 怎么填：只用你的 Website ID 替换原 ID，不要填 Crisp 邮箱或密码。
-- 不使用时：删除对应 Crisp 加载代码，并把调用 `$crisp.push` 的按钮改成你的客服链接。
-- 怎么检查：右下角客服属于你的 Crisp 工作区，测试消息能进入你的收件箱。
+- 域名填在哪里：Crisp → Settings → Workspace Settings → Information → `Domain`，只填 `aprapp-clone.pages.dev`，不要填写 `https://`、路径或末尾斜杠；没有第二个域名时让 `Additional domains` 保持为空。
+- 客服按钮逻辑：`site/assets/js/crisp-chat.js`，一般无需修改。它会打开客服，并在旧工作区遗留会话导致转圈时自动恢复一次。
+- 不使用时：删除三个页面中的 Crisp 加载代码和 `crisp-chat.js` 引用，并把调用 `window.openCrispChat()` 的按钮改成你的客服链接。
+- 怎么检查：分别打开首页、套餐页和统计页，点击“咨询详情”、“Buy Now”和“与在线客服聊天！”，看到完整聊天窗口和输入框后，再确认 Crisp 收件箱出现新访客。
 
 ## 6. Tawk.to（已经删除，不需要填写）
 

@@ -108,7 +108,7 @@ async function testSharedForms(page, pageName) {
   if (popupVisible) await page.keyboard.press("Escape");
   await testSharedForms(page, "home");
   const chatHandlers = await page.locator('button:has-text("咨询详情"), button:has-text("与在线客服聊天")').evaluateAll((els) => els.map((el) => el.getAttribute("onclick") || ""));
-  record("home", "original-chat-account-preserved", chatHandlers.length === 2 && chatHandlers.every((value) => value.includes("$crisp")), { chatHandlers });
+  record("home", "crisp-chat-handler-present", chatHandlers.length === 2 && chatHandlers.every((value) => value.includes("openCrispChat")), { chatHandlers });
   await page.close();
 }
 
@@ -128,7 +128,7 @@ async function testSharedForms(page, pageName) {
   const page = await open("premium", `${base}/premium/index.html`);
   record("premium", "pricing-plans", await page.locator(".wrapper.first, .wrapper.second, .wrapper.third").count() >= 3 || (await page.locator('a:has-text("Buy Now")').count()) === 3, { buyButtons: await page.locator('a:has-text("Buy Now")').count() });
   const handlers = await page.locator('a:has-text("Buy Now"), a:has-text("立刻联系我们")').evaluateAll((els) => els.map((el) => el.getAttribute("onclick") || ""));
-  record("premium", "original-chat-account-preserved", handlers.length >= 4 && handlers.every((value) => value.includes("$crisp")), { handlers });
+  record("premium", "crisp-chat-handler-present", handlers.length >= 4 && handlers.every((value) => value.includes("openCrispChat")), { handlers });
   await submitThroughSiteHandler(page.locator("#mc-form-premium"));
   let text = await page.locator("#mc-result-premium").innerText();
   record("premium", "newsletter-empty-email", text.includes("请输入您的邮箱地址"), { text });

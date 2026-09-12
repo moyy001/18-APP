@@ -160,7 +160,7 @@ D:\xmu\aprapp-clone
 
 | 原版保留内容 | 搜索什么 | 修改文件 | 应该换成什么 |
 |---|---|---|---|
-| Crisp 客服 | `124d1889-7744-4366-a7e7-ae1eaf961a5a` | `site/index.html`、`site/premium/index.html`、`site/2020-statistics.html` | 你的 Crisp Website ID |
+| Crisp 客服 | 当前为 `08441863-8c02-4e0a-8c29-ad0b0dc1e03b` | `site/index.html`、`site/premium/index.html`、`site/2020-statistics.html` | 已换成你的 Crisp Website ID；以后换工作区时再替换 |
 | Tawk.to 客服 | 原版曾使用 `58127f62c7829d0cd36c88a9/default` | 已从 `site/premium/js/scripts.js` 删除 | 不需要填写；正式版统一使用 Crisp |
 | Telegram 联系链接 | `https://t.me/aprapproot` | `site/index.html`、`site/2020-statistics.html` | 你的公开 Telegram 联系链接 |
 | LINE 联系链接 | `https://line.me/ti/p/v_NxA7Vzrf` | 同上 | 你的 LINE 链接 |
@@ -247,10 +247,10 @@ D:\xmu\aprapp-clone
 
 ### 4.1 Crisp 客服账号
 
-原版 Crisp Website ID：
+当前源码已经配置的 Crisp Website ID：
 
 ```text
-124d1889-7744-4366-a7e7-ae1eaf961a5a
+08441863-8c02-4e0a-8c29-ad0b0dc1e03b
 ```
 
 需要修改三个文件：
@@ -261,13 +261,29 @@ site\premium\index.html
 site\2020-statistics.html
 ```
 
-在 VS Code 全局搜索原 ID，把三个结果全部替换成你自己的 Crisp Website ID。
+以后更换 Crisp 工作区时，在 VS Code 全局搜索上面的当前 ID，把三个结果全部替换成新工作区的 Website ID。不要填写 Crisp 登录邮箱、密码或 API 密钥。
 
 取得自己 ID 的常见位置：登录 Crisp 后台 → 选择网站 → Settings → Website Settings → Setup instructions，复制 Website ID。它通常是类似 UUID 的公开标识，不是密码。
 
-替换后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；点击“咨询详情”或“在线客服”，并在你的 Crisp 收件箱确认会话进入了新网站。
+还要在 Crisp 后台填写网站域名：Settings → Workspace Settings → Information → `Domain`。这里只填域名，不要填 `https://`、路径或末尾斜杠。例如 Cloudflare 默认域名应填：
 
-如果你不使用 Crisp：不要只删除 ID。还要删除同一段中的 `client.crisp.chat/l.js` 加载代码，并把所有 `$crisp.push(['do','chat:open'])` 按钮改成你的客服链接。
+```text
+aprapp-clone.pages.dev
+```
+
+`Additional domains` 只用于同一个客服同时服务其他域名；没有其他域名就保持为空。如果以后绑定自己的域名，例如 `example.com`，把 `Domain` 改为 `example.com`，并按需要将旧域名临时放到 `Additional domains`。不要把同一个域名同时放在两处。
+
+客服按钮的统一开启和旧会话自动恢复逻辑位于：
+
+```text
+site\assets\js\crisp-chat.js
+```
+
+正常更换 Website ID 时不需要修改这个辅助文件。它会先正常打开聊天；只有 2.5 秒后仍未展开时，才为当前访客重置一次失效会话并重试，解决网站从旧 Crisp 工作区切换到新工作区后一直转圈的问题。
+
+替换后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；分别点击首页“咨询详情”、套餐页“Buy Now”和统计页“与在线客服聊天！”，应看到完整聊天窗口及“输入你的信息…”输入框。最后在你的 Crisp 收件箱确认新访客出现；如果要实际发送测试消息，消息内容应注明“部署测试”。
+
+如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `client.crisp.chat/l.js` 加载代码和 `crisp-chat.js` 引用，并把所有 `window.openCrispChat()` 按钮改成你的客服链接。
 
 ### 4.2 Tawk.to 已删除，不需要填写
 
@@ -958,7 +974,14 @@ site\2020-statistics.html
 
 ### 客服按钮没反应
 
-检查 Crisp Website ID 是否正确；打开浏览器开发者工具查看是否被广告拦截器、CORS 或地区网络阻止。
+按下面顺序检查：
+
+1. 查看三个 HTML 文件中的 Website ID 是否完全一致，不能多空格或少字符。
+2. Crisp → Settings → Workspace Settings → Information → `Domain` 应只填写实际访问域名，例如 `aprapp-clone.pages.dev`，不要带 `https://`。
+3. Crisp → Chatbox Settings → Security 中确认没有把聊天框锁到其他域名。
+4. Crisp → Chatbox Settings → Restrictions 中确认没有隐藏当前页面、国家、语言或 IP。
+5. 关闭广告拦截器后强制刷新页面，再点击页面内的“咨询详情”，等待约 3 秒；`site\assets\js\crisp-chat.js` 会自动恢复从旧工作区遗留的失效访客会话。
+6. 仍无反应时，用无痕窗口访问网站。如果无痕窗口正常，说明只是旧浏览器会话；无需修改源码，也不要随意清空 Crisp 的全部封禁规则。
 
 ### 视频打不开
 
