@@ -5,6 +5,7 @@ Cloudflare Pages 发布目录：`site`
 首次部署和原版账号替换请完整阅读：
 
 - [Cloudflare Pages 纯小白部署教程](CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md)
+- [每个配置怎么填、填在哪里（逐字段手册）](CONFIG_FILLING_GUIDE.md)
 - [复刻后重点修改教程](POST_CLONE_CUSTOMIZATION_GUIDE.md)
 - [细节复核报告](DETAIL_AUDIT.md)
 
