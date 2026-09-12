@@ -275,7 +275,22 @@ aprapp-clone.pages.dev
 
 `Additional domains` 只用于同一个客服同时服务其他域名；没有其他域名就保持为空。如果以后绑定自己的域名，例如 `example.com`，把 `Domain` 改为 `example.com`，并按需要将旧域名临时放到 `Additional domains`。不要把同一个域名同时放在两处。
 
-客服窗口使用 Crisp 后台 `Setup & Integrations → iFrame` 官方提供的直接嵌入地址。按钮仍保留 `$crisp.push(["do", "chat:open"])` 的原页面写法，由 `site\assets\js\crisp-embed.js` 统一接管并在右下角弹出官方 Crisp 咨询页。这样全站只有一个客服入口，也避开标准悬浮 SDK 在部分网络环境中一直转圈的问题。客服 iFrame 会在不可见但已布局的容器里提前完成加载，点击按钮时只切换可见状态；网页预加载画面在 DOM 就绪时便关闭，不会等待 Crisp。不要把客服容器改回 HTML `hidden` 或 CSS `display:none`，否则浏览器可能把内部渲染推迟到第一次点击，导致弹窗打开变慢。源码不会调用 `session:reset`、不会删除 Cookie、不会自动刷新页面。
+客服窗口目前使用 Crisp 后台 `Setup & Integrations → iFrame` 官方提供的嵌入地址。按钮仍保留 `$crisp.push(["do", "chat:open"])` 的写法，由 `site\assets\js\crisp-embed.js` 统一接管。三个页面在 body 开头就启动客服加载，关闭时只让容器透明并禁止鼠标/键盘进入，保留内部聊天页面；再次打开不会重建、重新赋值 src 或刷新会话。不要改成 `hidden`、`display:none` 或 `visibility:hidden`。首页和统计页的预加载画面在 DOM 就绪时关闭，不等待 Crisp。首次打开时如果第三方资源尚未完成加载，仍然可能等待；“提前加载”不等于任何网络下都保证秒开。源码不重置会话、不清 Cookie、不自动刷新页面。
+
+#### 为什么当前不用原站的原生悬浮客服？以后在哪里改？
+
+2026-09-13 已做隔离验证：同一个 Website ID、同一份官方标准 SDK，本地能完整打开，当前 Pages 域名只转圈。进一步连接测试发现，Crisp 实时服务器对 Origin `https://aprapp-clone.pages.dev` 返回 HTTP 451，而对原站和本地允许连接。配置文件请求是 200，失败的是第三方实时连接；不是上传网站文件失败，也不是 ID 填错。限制来自 Crisp 或其上游链路的握手响应，具体服务侧规则仍需 Crisp 支持确认。不要通过删除聊天记录、清全部 Cookie 或关闭安全保护来试错。
+
+以后若想恢复原站的原生客服：
+
+1. 先按本教程绑定你自己的域名，并在 Crisp 的 `Domain` 填入该域名；不要把 `pages.dev` 当成你自己的主域名填写。
+2. 在源码中打开 `site\assets\js\crisp-embed.js`。记事本或 VS Code 都可以。
+3. 按 `Ctrl+F` 搜索 `var integrationMode = "iframe";`。
+4. 只把引号里的 `iframe` 改成 `native`，整行变成 `var integrationMode = "native";`。三个 HTML 中的 Website ID 不变。
+5. 保存，提交到 GitHub，等 Cloudflare 自动部署成功后，从你自己的域名打开首页、套餐页、统计页，逐个点击客服按钮。应出现完整窗口和输入框；关闭后重开不应重新加载。
+6. 如果仍然转圈，改回 `iframe` 并重新提交，保留可用客服；联系 Crisp 支持检查该域名的 WebSocket 连接。自有域名不是已验证的万能修复。
+
+原生模式使用官方异步 `l.js`，自动指定当前域名存储 Cookie，只会加载一个客服实现。**不要再粘贴另一份 Crisp 代码，也不要重新加 Tawk。** Website ID 不是密码；客服 API 密钥、邮箱密码不能放进这些 HTML/JS 文件。完整诊断见 `REPORTS\CRISP_LOADING_DIAGNOSIS.md`。
 
 > 重要：正式上线后不要随意更换 Website ID。修改同一 Crisp 工作区的名称、头像、欢迎语或主域名而保持 Website ID 不变，通常不会改变访客身份；换成另一个 Website ID 等同于换客服工作区，旧工作区历史不会自动迁移，老访客在新工作区可能显示为新访客，少数浏览器还可能暂时保留旧会话。如果业务要求跨工作区、跨域名或跨设备保持同一实名用户，必须有登录后台，并按 Crisp 官方方案接入 Identity Verification / Session Continuity；纯静态匿名站无法保证。
 

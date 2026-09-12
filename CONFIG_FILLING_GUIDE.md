@@ -47,7 +47,9 @@
 - 修改文件：`site/index.html`、`site/premium/index.html`、`site/2020-statistics.html`。
 - 怎么填：只用你的 Website ID 替换原 ID，不要填 Crisp 邮箱或密码。
 - 域名填在哪里：Crisp → Settings → Workspace Settings → Information → `Domain`，只填 `aprapp-clone.pages.dev`，不要填写 `https://`、路径或末尾斜杠；没有第二个域名时让 `Additional domains` 保持为空。
-- 客服按钮逻辑：`site/assets/js/crisp-embed.js` 接管页面原有的 `$crisp.push(["do", "chat:open"])` 按钮，并使用 Crisp 后台 `Setup & Integrations → iFrame` 给出的官方地址在右下角弹出咨询页；客服在不可见但已布局的容器中提前渲染，点击时只切换显示状态，网页预加载画面也不会等待 Crisp，因此兼顾首屏速度和客服秒开。不要把客服容器改成 `hidden` 或 `display:none`。
+- 客服按钮逻辑：`site/assets/js/crisp-embed.js` 默认使用官方 iFrame，接管原有的 `$crisp.push(["do", "chat:open"])` 按钮。三个页面在 body 开头启动客服加载，关闭时保留 iFrame，只用透明度隐藏并禁止鼠标/键盘进入；重新打开不会重建或刷新聊天页面。不要改成 `hidden`、`display:none` 或 `visibility:hidden`。首次网络加载尚未完成时仍可能等待，不能保证任何网络下都秒开。
+- 当前域名转圈原因：2026-09-13 实测，Crisp 实时服务器对 `https://aprapp-clone.pages.dev` 的 WebSocket 握手返回 HTTP 451，原站和本地同线路成功；标准 SDK 主线路及备用线路均失败。不是 ID 无效，也不能靠清 Cookie 解决。详细证据和切换原生客服步骤见 `REPORTS/CRISP_LOADING_DIAGNOSIS.md`。
+- 将来恢复原生客服：先绑定自己的域名，并确认 Crisp 接受该域名的实时连接；打开 `site/assets/js/crisp-embed.js`，搜索 `var integrationMode = "iframe";`，只将 `iframe` 改为 `native`，提交到 GitHub 等待自动部署。三个 HTML 的 Website ID 不变。不需要填密码、API Key 或手动添加第二段客服脚本。连接失败就改回 `iframe`，不要关闭安全保护、重置会话或反复清 Cookie。
 - 上线后注意：不要随意更换 Website ID。改同一工作区的名称、头像、欢迎语或主域名通常不影响身份；换成另一个 ID 会进入另一个客服工作区，旧历史不会迁移，老访客可能在新后台显示为新访客。跨工作区、跨域名或跨设备保持同一实名身份需要登录后台配合 Crisp Identity Verification / Session Continuity，静态匿名页面无法保证。
 - 不使用时：删除三个页面中的 `crisp-embed.js` 脚本标签，把调用 `$crisp.push` 的按钮改成你的客服链接；确认不再使用后删除 `site/assets/js/crisp-embed.js`。
 - 怎么检查：分别打开首页、套餐页和统计页，点击“咨询详情”、“Buy Now”和“与在线客服聊天！”，看到完整聊天窗口和输入框后，再确认 Crisp 收件箱出现新访客。
