@@ -23,7 +23,19 @@
 → 做发布前残留检查
 ```
 
-## 第一步：从 GitHub 下载源码
+## 第一步：选择下载方式（推荐先看 Release）
+
+### 方法 A：只想最快部署，下载 Release 成品包
+
+1. 打开 `https://github.com/moyy001/aprapp-clone/releases`。
+2. 打开最新版本，在 `Assets` 下下载：
+   - `aprapp-cloudflare-direct-v1.0.0-baseline.zip`：Cloudflare 后台直接上传版，ZIP 根目录已有网页和 `_worker.js`，表单后台也已包含。
+   - `aprapp-cloudflare-source-v1.0.0-baseline.zip`：完整工程源码版，适合修改后通过 GitHub 或 Wrangler 部署。
+3. 教程不塞进源码包；完整教程始终以本仓库这份文档为准。
+
+> “直接部署”表示网页文件和后台程序已齐全。由于验证码、Telegram、邮箱均属于你的私密账号配置，仍必须按后文填写 Site Key 和 Secrets。当前包还是原版保真基线，公开发布前必须替换原站品牌、客服账号、追踪代码、联系方式和下载地址。
+
+### 方法 B：从仓库下载全部内容
 
 项目私有仓库：
 
@@ -33,7 +45,7 @@ https://github.com/moyy001/aprapp-clone
 
 只有 GitHub 账号 `moyy001` 和以后被邀请的协作者可以打开这个私有仓库。
 
-### 方法 A：完全不会 Git，下载 ZIP
+#### 完全不会 Git，下载仓库 ZIP
 
 1. 登录 GitHub。
 2. 打开 `https://github.com/moyy001/aprapp-clone`。
@@ -59,7 +71,7 @@ functions
 
 ZIP 方法适合第一次下载，但以后无法一键把修改推回 GitHub。要长期维护，推荐方法 B。
 
-### 方法 B：推荐，使用 GitHub Desktop
+#### 推荐，使用 GitHub Desktop
 
 1. 安装并打开 GitHub Desktop。
 2. 登录 GitHub 账号 `moyy001`。
@@ -71,7 +83,7 @@ ZIP 方法适合第一次下载，但以后无法一键把修改推回 GitHub。
 
 以后修改完成，在 GitHub Desktop 左下角填写本次修改说明，点击 `Commit to main`，再点击顶部 `Push origin`，Cloudflare 才能收到最新代码。
 
-### 方法 C：会一点命令行时使用
+#### 会一点命令行时使用
 
 打开 PowerShell，执行：
 
