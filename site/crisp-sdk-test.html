@@ -5,7 +5,31 @@
 <h1>Crisp 标准组件隔离测试</h1>
 <p>仅用于验证当前 Website ID 的原生组件，不包含网站样式、Rocket Loader 或自定义客服外壳。</p>
 <button onclick="$crisp.push(['do','chat:open'])">打开标准 Crisp</button>
+<pre id="diagnostics"></pre>
 <script data-cfasync="false">
+function reportDiagnostic(message) { document.getElementById('diagnostics').textContent += message + '\n'; }
+var originalFetch = window.fetch;
+window.fetch = function () {
+    var requestUrl = new URL(typeof arguments[0] === 'string' ? arguments[0] : arguments[0].url, location.href);
+    var requestLabel = requestUrl.origin + requestUrl.pathname;
+    reportDiagnostic('FETCH ' + requestLabel);
+    return originalFetch.apply(this, arguments).then(function (response) {
+        reportDiagnostic('HTTP ' + response.status + ' ' + requestLabel);
+        return response;
+    }, function (error) { reportDiagnostic('FETCH ERROR ' + requestLabel + ' ' + error.message); throw error; });
+};
+var OriginalSocket = window.WebSocket;
+window.WebSocket = class extends OriginalSocket {
+    constructor(url, protocols) {
+        super(url, protocols);
+        var socketUrl = new URL(url);
+        var socketLabel = socketUrl.origin + socketUrl.pathname;
+        reportDiagnostic('SOCKET ' + socketLabel);
+        this.addEventListener('open', function () { reportDiagnostic('SOCKET OPEN ' + socketLabel); });
+        this.addEventListener('error', function () { reportDiagnostic('SOCKET ERROR ' + socketLabel); });
+        this.addEventListener('close', function (event) { reportDiagnostic('SOCKET CLOSE ' + event.code + ' ' + socketLabel); });
+    }
+};
 window.$crisp = [];
 window.CRISP_COOKIE_DOMAIN = window.location.hostname;
 window.CRISP_WEBSITE_ID = "08441863-8c02-4e0a-8c29-ad0b0dc1e03b";
