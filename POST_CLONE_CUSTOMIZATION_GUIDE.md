@@ -61,6 +61,7 @@ APK 下载链接：
 
 ### 3.3 换客服账号
 
+- 想从当前 iframe 换成原生，按 [原生客服详细替换教程](CRISP_NATIVE_REPLACEMENT_GUIDE.md) 操作。原生代码模板的 ID 留空；逐页填写自己的 ID，模式切换与直接粘贴只能二选一。
 - 首页和统计页的 `CRISP_WEBSITE_ID`。
 - 套餐页的 Crisp 配置；Tawk.to 已删除，不需要填写。
 - `site/assets/js/crisp-embed.js` 是全站统一客服入口，默认官方 iFrame；通常只替换三个 HTML 文件中的 Website ID。要恢复原生 SDK，先验证自有域名能连接 Crisp，再把此文件中 `var integrationMode = "iframe";` 的 `iframe` 改为 `native`。当前 Pages 域名的实时连接返回 HTTP 451，清 Cookie 不是修复；详见 `REPORTS/CRISP_LOADING_DIAGNOSIS.md`。

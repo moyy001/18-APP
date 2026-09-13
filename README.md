@@ -6,6 +6,7 @@ Cloudflare Pages 发布目录：`site`
 
 - [Cloudflare Pages 纯小白部署教程](CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md)
 - [每个配置怎么填、填在哪里（逐字段手册）](CONFIG_FILLING_GUIDE.md)
+- [从 iframe 替换为原生 Crisp（空白 ID 模板、逐页替换和恢复步骤）](CRISP_NATIVE_REPLACEMENT_GUIDE.md)
 - [复刻后重点修改教程](POST_CLONE_CUSTOMIZATION_GUIDE.md)
 - [细节复核报告](DETAIL_AUDIT.md)
 

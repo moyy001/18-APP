@@ -40,6 +40,7 @@
 
 ## 5. Crisp 在线客服
 
+- 完整原生替换教程：[从当前 iframe 切换到原生 Crisp](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。含模式切换、删除旧接入标签后直接粘贴原生代码两种方法；新代码模板的 ID 留空，必须填写自己的 ID，只能选一种方法。
 - 你要准备：Crisp 后台生成的 Website ID，格式类似 UUID。
 - 去哪里拿：Crisp → Settings → Website Settings → Setup instructions。
 - 当前已填写：`08441863-8c02-4e0a-8c29-ad0b0dc1e03b`。

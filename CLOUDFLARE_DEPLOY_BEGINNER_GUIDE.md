@@ -249,6 +249,8 @@ Turnstile 的脚本由 `site\assets\js\cloudflare-forms.js` 自动按需加载�
 
 ### 4.1 Crisp 客服账号
 
+从当前 iframe 替换为原生的逐页操作，见 [原生 Crisp 详细替换教程](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。教程提供空白 ID 的原生代码，说明三个页面分别删除什么、粘贴在哪里、怎样填写 ID、发布验收及恢复 iframe。默认采用后文的模式开关；如果选择直接粘贴原生代码的方法，必须先删除现有接入标签，不能同时加载两套。
+
 当前源码已经配置的 Crisp Website ID：
 
 ```text
@@ -290,7 +292,7 @@ aprapp-clone.pages.dev
 5. 保存，提交到 GitHub，等 Cloudflare 自动部署成功后，从你自己的域名打开首页、套餐页、统计页，逐个点击客服按钮。应出现完整窗口和输入框；关闭后重开不应重新加载。
 6. 如果仍然转圈，改回 `iframe` 并重新提交，保留可用客服；联系 Crisp 支持检查该域名的 WebSocket 连接。自有域名不是已验证的万能修复。
 
-原生模式使用官方异步 `l.js`，自动指定当前域名存储 Cookie，只会加载一个客服实现。**不要再粘贴另一份 Crisp 代码，也不要重新加 Tawk。** Website ID 不是密码；客服 API 密钥、邮箱密码不能放进这些 HTML/JS 文件。完整诊断见 `REPORTS\CRISP_LOADING_DIAGNOSIS.md`。
+原生模式使用官方异步 `l.js`，自动指定当前域名存储 Cookie，只会加载一个客服实现。**采用模式开关时不要再粘贴另一份 Crisp 代码，也不要重新加 Tawk；直接粘贴法须按专门教程先移除旧接入标签。** Website ID 不是密码；客服 API 密钥、邮箱密码不能放进这些 HTML/JS 文件。完整诊断见 `REPORTS\CRISP_LOADING_DIAGNOSIS.md`。
 
 > 重要：正式上线后不要随意更换 Website ID。修改同一 Crisp 工作区的名称、头像、欢迎语或主域名而保持 Website ID 不变，通常不会改变访客身份；换成另一个 Website ID 等同于换客服工作区，旧工作区历史不会自动迁移，老访客在新工作区可能显示为新访客，少数浏览器还可能暂时保留旧会话。如果业务要求跨工作区、跨域名或跨设备保持同一实名用户，必须有登录后台，并按 Crisp 官方方案接入 Identity Verification / Session Continuity；纯静态匿名站无法保证。
 
