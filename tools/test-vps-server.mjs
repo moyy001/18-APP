@@ -51,6 +51,18 @@ test('VPS adapter local integration (no real third-party requests)', async t => 
     assert.match(response.headers.get('content-type'), /text\/html/);
     await response.body.cancel();
   });
+  await t.test('Pages canonical redirects and extensionless statistics route', async () => {
+    for (const [route, target] of Object.entries({ '/index.html': '/', '/premium': '/premium/', '/premium/index.html': '/premium/', '/2020-statistics.html': '/2020-statistics' })) {
+      const response = await networkFetch(base + route + '?source=local', { redirect: 'manual' });
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get('location'), target + '?source=local');
+      await response.body.cancel();
+    }
+    const response = await networkFetch(base + '/2020-statistics');
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /text\/html/);
+    await response.body.cancel();
+  });
   for (const filename of ['appscreen-7.webp', 'appscreen-8.webp', 'MarketAnalysis-3.webp', 'MarketAnalysis-4.webp', 'MarketAnalysis-5.webp']) {
     await t.test(`restored original image ${filename}`, async () => {
       const response = await networkFetch(base + '/assets/images/' + filename);

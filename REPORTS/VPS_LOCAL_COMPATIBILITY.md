@@ -118,5 +118,6 @@ POST 仅接受同来源表单；实际数据体上限 20000 字节，包括无 C
 - 新安装 Wrangler `4.131.1`，本地 `pages dev site --ip 127.0.0.1 --port 8126 --compatibility-date 2026-09-13` 编译成功：三页均 200，真实本地 Pages 路由 GET `/api/contact` 返回 405，缺 Secret 的 POST 返回 503。没有账号登录、远程部署或真实通知；这验证了本地 Workers 运行时，不是 Linux/Nginx。
 - Node VPS 的真实演示视频 Range 请求返回 `206 video/mp4`、`bytes 0-1023/6974637`、1024 字节；仍不等于全设备播放/拖动验收。
 - 本地生成直传/源码检查 ZIP（未发布到 GitHub Release）：直传包含 `_worker.js`、不含 VPS 工具；源码包含 VPS 配置/服务/入口、共享 Functions 和测试。两包未发现 `.env`、`.git`、node_modules 或 .wrangler 目录。真实样例密钥仍为空，教程独立放在仓库。
+- Wrangler 日志进一步确认统计页 `.html` 返回 308 到 `/2020-statistics`，客户端跟随后为 200；VPS 已补齐对应无扩展名路由、首页/套餐页规范地址和查询参数保留，避免迁移后书签 404。新增规范地址测试后最终本地测试计数为 45 项通过、0 失败；前述 39/44 是此前增量记录。
 
 后续真实 VPS 部署前需要实际系统、域名、SSH 接入方式以及你自己的通知/验证码配置。原 Cloudflare Pages 构建仍使用 `site`；VPS 文件不要求改成运行 `npm start`，二者可以独立维护。

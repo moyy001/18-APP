@@ -93,8 +93,22 @@ export function createVpsServer({ env = process.env, siteRoot = path.join(projec
         res.setHeader('allow', 'GET, HEAD');
         throw fail(405, '仅支持 GET 或 HEAD 请求。');
       }
+      // Match the known Pages clean-URL routes, including existing bookmarks.
+      const canonical = {
+        '/index.html': '/',
+        '/premium': '/premium/',
+        '/premium/index.html': '/premium/',
+        '/2020-statistics.html': '/2020-statistics',
+      }[pathname];
+      if (canonical) {
+        const queryAt = (req.url || '').indexOf('?');
+        const query = queryAt < 0 ? '' : req.url.slice(queryAt);
+        res.writeHead(308, { location: canonical + query, 'cache-control': 'no-store' });
+        return res.end();
+      }
+      const filePath = pathname === '/2020-statistics' ? '/2020-statistics.html' : pathname;
       const root = await publicRoot;
-      let file = path.resolve(root, '.' + pathname);
+      let file = path.resolve(root, '.' + filePath);
       if (!within(root, file)) throw fail(404, '页面不存在。');
       let info = await stat(file);
       if (info.isDirectory()) file = path.join(file, 'index.html');

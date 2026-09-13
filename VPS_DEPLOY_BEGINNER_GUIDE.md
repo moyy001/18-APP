@@ -39,6 +39,8 @@ node vps/server.mjs
 
 出现 `VPS adapter listening on http://127.0.0.1:8125` 后，在浏览器打开 `http://127.0.0.1:8125/`。再打开 `/premium/` 和 `/2020-statistics.html`。这一次运行的就是以后 VPS 使用的同一个适配器，不再只是 Python 文件服务器。
 
+统计页 `.html` 会像 Pages 一样跳转到 `/2020-statistics`；首页 `/index.html` 和套餐页 `/premium/index.html` 也会跳转到规范地址。原有 HTML 链接不用为此删改。
+
 另开一个终端运行：
 
 ```powershell
