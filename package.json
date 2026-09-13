@@ -1,0 +1,11 @@
+{
+  "name": "aprapp-clone",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node vps/server.mjs",
+    "test:vps": "node --test tools/test-vps-server.mjs",
+    "check:assets": "node tools/test-vps-compatibility.mjs"
+  }
+}

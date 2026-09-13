@@ -1,6 +1,7 @@
 param([string]$Version = "v1.0.0-baseline")
 
 $ErrorActionPreference = "Stop"
+if ($Version -notmatch '^v[0-9][A-Za-z0-9.-]*$') { throw "Version must be a safe version label." }
 $project = Split-Path -Parent $PSScriptRoot
 $output = Join-Path $project "release-assets"
 $stage = Join-Path ([System.IO.Path]::GetTempPath()) ("aprapp-release-" + [guid]::NewGuid())
@@ -12,6 +13,15 @@ Copy-Item -Recurse -Force (Join-Path $project "site\*") $direct
 Copy-Item -Force (Join-Path $project "tools\release-worker.js") (Join-Path $direct "_worker.js")
 Copy-Item -Recurse -Force (Join-Path $project "site") $source
 Copy-Item -Recurse -Force (Join-Path $project "functions") $source
+Copy-Item -Force (Join-Path $project "package.json") $source
+New-Item -ItemType Directory -Path (Join-Path $source "vps") | Out-Null
+foreach ($vpsFile in @("server.mjs", "config.env.example", "aprapp.service", "nginx.conf.example")) {
+    Copy-Item -LiteralPath (Join-Path $project "vps\$vpsFile") -Destination (Join-Path $source "vps")
+}
+New-Item -ItemType Directory -Path (Join-Path $source "tools") | Out-Null
+foreach ($testFile in @("test-vps-server.mjs", "test-vps-compatibility.mjs", "release-worker.js")) {
+    Copy-Item -LiteralPath (Join-Path $project "tools\$testFile") -Destination (Join-Path $source "tools")
+}
 Copy-Item -Force (Join-Path $project "README.md") $source
 
 $directNote = @'
@@ -30,6 +40,7 @@ $sourceNote = @'
 APR App - 完整工程源码包
 
 这是用于修改、GitHub 集成部署的源码：site/ 是发布目录，functions/ 是 Cloudflare Pages Functions。
+VPS 请使用 vps/server.mjs，按仓库 VPS_DEPLOY_BEGINNER_GUIDE.md 配置 Node、Nginx 和服务器密钥。
 公开发布前必须替换原站品牌、客服、追踪、联系方式和下载地址。
 完整教程位于 GitHub 仓库的 CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md。
 '@
@@ -37,9 +48,16 @@ Set-Content -LiteralPath (Join-Path $source "部署前必读.txt") -Value $sourc
 
 $directZip = Join-Path $output "aprapp-cloudflare-direct-$Version.zip"
 $sourceZip = Join-Path $output "aprapp-cloudflare-source-$Version.zip"
-Remove-Item -Force -ErrorAction SilentlyContinue $directZip, $sourceZip
+if ((Test-Path -LiteralPath $directZip) -or (Test-Path -LiteralPath $sourceZip)) {
+    throw "Archive already exists. Use a new version; existing downloads will not be overwritten."
+}
 Compress-Archive -Path (Join-Path $direct "*") -DestinationPath $directZip -CompressionLevel Optimal
 Compress-Archive -Path (Join-Path $source "*") -DestinationPath $sourceZip -CompressionLevel Optimal
-Remove-Item -Recurse -Force $stage
+$resolvedStage = (Resolve-Path -LiteralPath $stage).Path
+$resolvedTemp = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\', '/')
+if ((Split-Path -Parent $resolvedStage) -ne $resolvedTemp -or (Split-Path -Leaf $resolvedStage) -notlike 'aprapp-release-*') {
+    throw "Refusing cleanup outside the exact release temporary directory."
+}
+Remove-Item -LiteralPath $resolvedStage -Recurse -Force
 Write-Output $directZip
 Write-Output $sourceZip

@@ -1,0 +1,25 @@
+# Replace example.com with your actual domain. This file belongs in sites-available,
+# which Ubuntu includes from the nginx http{} context, NOT inside another server{}.
+limit_req_zone $binary_remote_addr zone=aprapp_forms:10m rate=1r/s;
+
+server {
+    listen 80;
+    server_name example.com;
+    location / {
+        proxy_pass http://127.0.0.1:8125;
+        proxy_set_header Host $host;
+        proxy_read_timeout 30s;
+        proxy_set_header Connection "";
+        proxy_http_version 1.1;
+    }
+    location = /api/contact {
+        limit_req zone=aprapp_forms burst=10 nodelay;
+        limit_req_status 429;
+        client_max_body_size 20k;
+        proxy_pass http://127.0.0.1:8125;
+        proxy_set_header Host $host;
+        proxy_read_timeout 30s;
+        proxy_set_header Connection "";
+        proxy_http_version 1.1;
+    }
+}

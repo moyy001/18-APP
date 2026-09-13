@@ -7,7 +7,7 @@
 - 完整源码：最外层有 `site` 和 `functions`，按本文写出的完整路径操作。
 - Release 直传包：最外层直接有 `index.html` 和 `_worker.js`，把下文路径开头的 `site/` 去掉。
 
-真实密码、Bot Token、Secret Key、Resend API Key 只填 Cloudflare 的 Secret 输入框，绝不能填进源码。
+真实密码、Bot Token、Secret Key、Resend API Key 只填 Cloudflare 的 Secret 输入框；选择 VPS 时填服务器 `/etc/aprapp/aprapp.env`（本地私有 `.env`），绝不能填进网页源码或提交 GitHub。VPS 每个字段的填写和重启步骤见 [VPS 小白教程第 5 节](VPS_DEPLOY_BEGINNER_GUIDE.md#5-每个服务器配置怎么填填在哪里)。
 
 ## 1. 品牌名称
 

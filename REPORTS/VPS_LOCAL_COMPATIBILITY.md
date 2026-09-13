@@ -1,8 +1,8 @@
 # VPS 本地兼容性检查记录
 
-检查日期：2026-09-13。网站运行源码基线：`6227d2a`。本次新增测试脚本和文档，不修改网页、客服模式或表单生产代码。
+检查日期：2026-09-13。首次检查网站源码基线：`6227d2a`；第 1–5 节保留首次只读检查的历史记录。用户随后批准修复，第 6 节记录新结果。
 
-结论：三个静态页面可以通过普通 HTTP 文件服务器访问，但当前版本不能宣称可在普通 VPS 上完整运行且无 bug。发现 5 个 HTML 图片引用缺失；表单还需要 VPS 后端适配。
+最新结论：5 个 HTML 图片引用缺失已补齐；新增 Node VPS 后端适配和小白部署教程。本地后端/资源检查通过，但没有部署真实 VPS，不能宣称 Linux/Nginx、真实通知账号和全部手机交互已验收或无 bug。
 
 ## 1. 实际测试环境与复测命令
 
@@ -73,3 +73,50 @@ VPS 后端需要重新配置环境密钥（不会自动继承 Cloudflare Secrets
 - 源码、服务器目录和环境变量不暴露密钥。
 
 正式发布仍须替换原站品牌、追踪配置、联系方式、应用入口和下载地址，并确认资源使用授权。
+
+## 6. 批准修复后的本地回归
+
+新增 [VPS 小白部署教程](../VPS_DEPLOY_BEGINNER_GUIDE.md)，从 GitHub main 下载源码开始，覆盖 Windows 本地启动、Ubuntu 24.04、Node/Nginx/systemd、HTTPS、全部 env 字段、公开 Site Key、更新方式和排错。真实 Secret 样例全部为空；不发布到网页目录。
+
+### 6.1 图片补齐证据
+
+从原站当前 HTML 再次确认原路径，再请求 `https://www.aprapp.org/assets/images/文件名`：5 个资源均返回 HTTP 200、`image/webp`，下载到相同本地路径；没有用另一套 appscreen7/8 图混代，没有删轮播项。下载后 SHA-256：
+
+| 文件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `appscreen-7.webp` | 35552 | `8684efb88b956c5f9750c3234261d8ed55b8b6d15854a53413ee84a53a9437e3` |
+| `appscreen-8.webp` | 46852 | `68ec5af8a289be9c371c40048677c58777c144309019a8a3d2f2d22ac99e7fa3` |
+| `MarketAnalysis-3.webp` | 24148 | `54c3152c30709afd36df932b834966ed90d0aadfb46f94e2c321d3cb11ea81d8` |
+| `MarketAnalysis-4.webp` | 27908 | `00ce13b5563a8d3bcbb7691c0d315c0055069068ef789d1aa57b2d50487b901f` |
+| `MarketAnalysis-5.webp` | 34524 | `1e7ac50ba76bacf048c2ffd746dec13bb18d8137b202cdeec98a676e6c826c78` |
+
+本地 HTTP 测试确认五图返回 WebP、RIFF/WEBP 文件头正确。Chrome 已实际点击截图轮播末组，`appscreen-7/8` 均解码为 600×1289 并展示。原有懒加载使未切换到的横向轮播图片暂时 `complete=false`，不能据此判定再次丢图。
+
+### 6.2 适配器与安全边界
+
+`vps/server.mjs` 使用 Node 内置 HTTP/Fetch API，复用真实 `functions/api/contact.js`，不引入 npm 第三方运行依赖。只公开 `site/`；检查路径和最终 realpath，拒绝点路径/目录外软链接，未知 API 不回退首页。静态支持 HEAD、MIME、单段 Range、If-Range 不匹配时全量返回。
+
+| 外部输入 | 流向 | 风险与本地验证 |
+|---|---|---|
+| URL 路径 | stat/realpath → 文件读取 | 路径穿越/目录外软链接暴露文件；编码路径与临时目录外软链接回归均拒绝 |
+| POST 字段与数据流 | 体积检查 → formData → 验证/通知 | 大请求、跨站提交或垃圾信息；测试实际 chunked 上限、同来源、字段检查、蜜罐和模拟验证码失败 |
+| 客户端 IP 头 | 共享验证码请求 | 伪造来源；适配器不转发两种代理头，验证请求不存在 remoteip 的测试通过 |
+| 私密 env | 通知认证/服务器进程 | 密钥公开或日志泄漏；公开文件入口拒绝、样例留空、打包目录检查、错误日志不打印异常详情；未使用真实凭据 |
+
+POST 仅接受同来源表单；实际数据体上限 20000 字节，包括无 Content-Length 的 chunked 请求。默认 Node 只监听回环，Nginx 提供域名入口和限流。VPS 不信任客户端 CF-Connecting-IP/X-Forwarded-For，也不把这两个头交给验证码；remoteip 是官方可选字段，Secret/token 验证保留。
+
+共享 Pages 函数和以后直传打包用的 worker 模板增加单请求 10 秒超时、错误日志不输出凭据/正文、无效 form_type/格式拒绝、通知通道独立失败处理。一条通知超时但另一条成功不再被 Promise.all 一并判成失败；所有通知失败仍返回 502，不假成功。
+
+### 6.3 已运行与尚未运行
+
+- Windows Node `v24.19.0`：`node --test tools/test-vps-server.mjs`，39 个计数测试通过、0 失败（38 个子测试和 1 个父测试），第三方模拟，不发送真实消息。包含三页、五图、私密目录/穿越/软链接、同源、体积、错误和成功、模拟超时、通道部分失败、IP 头、Range 等。
+- 安装便携 Node `v24.21.0` 后同一测试复测 39/39；随后增加直传 worker 模板回归，最终 44 个计数测试通过、0 失败（两套父测试包含在内）。VPS、Pages 共享处理器和 worker 通知超时/部分通道成功行为均在模拟环境检查。
+- 启动 `node vps/server.mjs` 后运行资源检查：165 个去重路径，264 项通过、0 失败、56 项 CSS 引用警告。警告仍需目标浏览器/旧字体回退或模板状态验收，不删 CSS 以掩盖。
+- Chrome 本地已操作菜单锚点和截图轮播末组；本轮不是全部浏览器交互/响应式验收。当前 iframe 客服模式与 ID 未改。
+- 未部署真实 Ubuntu/Nginx/systemd/HTTPS；未用真实 Turnstile/Telegram/Resend 密钥验收；模拟抛出 TimeoutError 检查的是失败处理，不是实际等待 10 秒网络超时。
+- 未重新调查原生 Crisp 限制；旧 Release ZIP 不自动更新，本次尚未发布新 Release。新的源码打包脚本纳入 VPS 运行文件，并防止覆盖旧 ZIP、限定临时目录清理。
+- 新安装 Wrangler `4.131.1`，本地 `pages dev site --ip 127.0.0.1 --port 8126 --compatibility-date 2026-09-13` 编译成功：三页均 200，真实本地 Pages 路由 GET `/api/contact` 返回 405，缺 Secret 的 POST 返回 503。没有账号登录、远程部署或真实通知；这验证了本地 Workers 运行时，不是 Linux/Nginx。
+- Node VPS 的真实演示视频 Range 请求返回 `206 video/mp4`、`bytes 0-1023/6974637`、1024 字节；仍不等于全设备播放/拖动验收。
+- 本地生成直传/源码检查 ZIP（未发布到 GitHub Release）：直传包含 `_worker.js`、不含 VPS 工具；源码包含 VPS 配置/服务/入口、共享 Functions 和测试。两包未发现 `.env`、`.git`、node_modules 或 .wrangler 目录。真实样例密钥仍为空，教程独立放在仓库。
+
+后续真实 VPS 部署前需要实际系统、域名、SSH 接入方式以及你自己的通知/验证码配置。原 Cloudflare Pages 构建仍使用 `site`；VPS 文件不要求改成运行 `npm start`，二者可以独立维护。

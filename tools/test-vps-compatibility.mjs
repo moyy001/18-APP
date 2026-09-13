@@ -69,7 +69,7 @@ for (const route of ['/', '/premium/', '/2020-statistics.html']) {
   await response.body?.cancel();
 }
 const apiResponse = await networkFetch(new URL('/api/contact', base), { method: 'POST', body: new FormData() });
-check('Static server does not execute Pages Functions (expected limitation)', !apiResponse.ok, `status=${apiResponse.status}; VPS needs a backend adapter`);
+check('Unconfigured local form endpoint rejects submission (not a fake success)', !apiResponse.ok, `status=${apiResponse.status}; use test:vps for backend coverage`);
 await apiResponse.body?.cancel();
 
 // Load the real Pages handler without changing source/module configuration.
@@ -120,5 +120,5 @@ try {
 const failures = results.filter(result => !result.passed);
 for (const result of failures) console.log(`FAIL ${result.label} ${result.detail}`);
 for (const warning of warnings) console.log(`WARN ${warning}`);
-console.log(JSON.stringify({ checkedFiles: visited.size, passed: results.length - failures.length, failed: failures.length, warnings: warnings.length, backend: 'Real Pages handler with mocked providers; no external notifications sent', limitations: ['Not a real Linux/Nginx deployment', 'No browser interaction or live Crisp test', 'No real Turnstile/Telegram/Resend credentials used', 'Static VPS requires /api/contact server adaptation'] }, null, 2));
+console.log(JSON.stringify({ checkedFiles: visited.size, passed: results.length - failures.length, failed: failures.length, warnings: warnings.length, backend: 'Real Pages handler with mocked providers; no external notifications sent', limitations: ['Not a real Linux/Nginx deployment', 'No browser interaction or live Crisp test', 'No real Turnstile/Telegram/Resend credentials used', 'Use vps/server.mjs instead of a pure static server for form execution'] }, null, 2));
 process.exitCode = failures.length ? 1 : 0;
