@@ -7,6 +7,28 @@ const clean = (value, max) => String(value || "").trim().slice(0, max);
 const emailOk = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 const htmlEscape = (value) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 
+// Count actual bytes even when Content-Length is absent (streamed requests).
+async function readForm(request) {
+  const reader = request.body?.getReader();
+  const chunks = [];
+  let size = 0;
+  if (reader) {
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 20_000) {
+          await reader.cancel();
+          throw Object.assign(new Error("Body limit exceeded"), { status: 413 });
+        }
+        chunks.push(value);
+      }
+    } finally { reader.releaseLock(); }
+  }
+  return new Response(new Blob(chunks), { headers: { "content-type": request.headers.get("content-type") || "" } }).formData();
+}
+
 async function verifyTurnstile(secret, token, ip) {
   const body = new FormData();
   body.append("secret", secret);
@@ -50,8 +72,11 @@ export async function onRequestPost({ request, env }) {
     const contentLength = Number(request.headers.get("content-length") || 0);
     if (contentLength > 20_000) return json({ ok: false, message: "提交内容过大。" }, 413);
     let data;
-    try { data = await request.formData(); }
-    catch { return json({ ok: false, message: "表单格式无效，请刷新后重试。" }, 400); }
+    try { data = await readForm(request); }
+    catch (error) {
+      if (error.status === 413) return json({ ok: false, message: "提交内容过大。" }, 413);
+      return json({ ok: false, message: "表单格式无效，请刷新后重试。" }, 400);
+    }
     if (clean(data.get("website"), 200)) return json({ ok: true, message: "提交成功。" });
 
     const type = clean(data.get("form_type"), 30) || "contact";

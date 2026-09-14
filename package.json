@@ -4,8 +4,12 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
+    "test": "node tools/build-release-worker.mjs --check && node --test tools/test-vps-server.mjs tools/test-forms.mjs",
+    "build:worker": "node tools/build-release-worker.mjs",
+    "test:e2e": "node tools/e2e-acceptance.mjs",
     "start": "node vps/server.mjs",
     "test:vps": "node --test tools/test-vps-server.mjs",
     "check:assets": "node tools/test-vps-compatibility.mjs"
-  }
+  },
+  "devDependencies": { "playwright": "1.62.1" }
 }

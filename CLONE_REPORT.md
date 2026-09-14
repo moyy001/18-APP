@@ -1,5 +1,7 @@
 # original vs clone-home · 克隆评估报告
 
+> 历史视觉基线，非当前版本全功能验收。最新变更与测试范围见 [2026-09-14 修复记录](REPORTS/REPAIR_2026-09-14.md)。
+
 ## 结论
 - 原站 URL: https://www.aprapp.org/
 - 克隆 URL: http://127.0.0.1:8124/

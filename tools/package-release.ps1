@@ -3,6 +3,8 @@ param([string]$Version = "v1.0.0-baseline")
 $ErrorActionPreference = "Stop"
 if ($Version -notmatch '^v[0-9][A-Za-z0-9.-]*$') { throw "Version must be a safe version label." }
 $project = Split-Path -Parent $PSScriptRoot
+& node (Join-Path $project "tools\build-release-worker.mjs") --check
+if ($LASTEXITCODE -ne 0) { throw "Release worker is stale. Run npm run build:worker before packaging." }
 $output = Join-Path $project "release-assets"
 $stage = Join-Path ([System.IO.Path]::GetTempPath()) ("aprapp-release-" + [guid]::NewGuid())
 $direct = Join-Path $stage "direct"
@@ -14,15 +16,19 @@ Copy-Item -Force (Join-Path $project "tools\release-worker.js") (Join-Path $dire
 Copy-Item -Recurse -Force (Join-Path $project "site") $source
 Copy-Item -Recurse -Force (Join-Path $project "functions") $source
 Copy-Item -Force (Join-Path $project "package.json") $source
+Copy-Item -Force (Join-Path $project "package-lock.json") $source
 New-Item -ItemType Directory -Path (Join-Path $source "vps") | Out-Null
 foreach ($vpsFile in @("server.mjs", "config.env.example", "aprapp.service", "nginx.conf.example")) {
     Copy-Item -LiteralPath (Join-Path $project "vps\$vpsFile") -Destination (Join-Path $source "vps")
 }
 New-Item -ItemType Directory -Path (Join-Path $source "tools") | Out-Null
-foreach ($testFile in @("test-vps-server.mjs", "test-vps-compatibility.mjs", "release-worker.js")) {
+foreach ($testFile in @("test-vps-server.mjs", "test-vps-compatibility.mjs", "test-forms.mjs", "build-release-worker.mjs", "e2e-acceptance.mjs", "release-worker.js")) {
     Copy-Item -LiteralPath (Join-Path $project "tools\$testFile") -Destination (Join-Path $source "tools")
 }
 Copy-Item -Force (Join-Path $project "README.md") $source
+Copy-Item -Path (Join-Path $project "*.md") -Destination $source
+Copy-Item -Recurse -LiteralPath (Join-Path $project "REPORTS") -Destination (Join-Path $source "REPORTS")
+Copy-Item -Recurse -LiteralPath (Join-Path $project "tools\lib") -Destination (Join-Path $source "tools\lib")
 
 $directNote = @'
 APR App - Cloudflare Pages 直接上传包

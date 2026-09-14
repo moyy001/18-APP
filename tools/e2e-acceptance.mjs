@@ -1,176 +1,160 @@
 #!/usr/bin/env node
+// Local regression only. Third-party services and form delivery are simulated.
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createVpsServer } from "../vps/server.mjs";
 import { loadPlaywright, launchChromium } from "./lib/playwright-loader.mjs";
 
 const outFile = path.resolve(process.argv[2] || "RECON/e2e-acceptance.json");
-const base = process.argv[3] || "http://127.0.0.1:8124";
-const pw = loadPlaywright();
-const browser = await launchChromium(pw.chromium);
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const results = [];
-const network = [];
-
-function record(pageName, name, pass, details = {}) {
-  results.push({ page: pageName, name, pass: Boolean(pass), details });
-}
-
-async function open(pageName, url, viewport = { width: 1440, height: 900 }) {
-  const page = await context.newPage();
-  await page.setViewportSize(viewport);
-  page.on("response", (response) => network.push({
-    page: pageName,
-    url: response.url(),
-    status: response.status(),
-    type: response.request().resourceType(),
-    local: response.url().startsWith(base),
-  }));
-  await page.goto(url, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(800);
-  return page;
-}
-
-async function submitThroughSiteHandler(form) {
-  await form.evaluate((el) => el.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
-}
-
-async function testSharedForms(page, pageName) {
-  if (await page.locator("#contact-form").count()) {
-    await page.locator("#contact-form").evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await page.evaluate(() => dispatchEvent(new Event("scroll")));
-    await page.waitForTimeout(700);
-    await submitThroughSiteHandler(page.locator("#contact-form"));
-    let text = await page.locator("#contact-result").innerText();
-    record(pageName, "contact-empty-name", text.includes("请输入您的姓名"), { text });
-
-    await page.fill("#contact_name", "Test User");
-    await page.fill("#contact_email", "invalid");
-    await page.fill("#contact_message", "Test message");
-    await submitThroughSiteHandler(page.locator("#contact-form"));
-    text = await page.locator("#contact-result").innerText();
-    record(pageName, "contact-invalid-email", text.includes("邮箱格式不正确"), { text });
-
-    await page.fill("#contact_email", "test@example.com");
-    await submitThroughSiteHandler(page.locator("#contact-form"));
-    text = await page.locator("#contact-result").innerText();
-    const cleared = await page.locator("#contact_name").inputValue() === "";
-    record(pageName, "contact-success-reset", text.includes("我们已收到您的请求") && cleared, { text, cleared });
+let server, browser;
+const results = [], networkFailures = [], pageErrors = [];
+function record(name, pass, details = {}) { results.push({ name, pass: Boolean(pass), details }); }
+try {
+  let base = process.argv[3];
+  if (!base) {
+    server = createVpsServer({ env: {} });
+    await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+    base = "http://127.0.0.1:" + server.address().port;
   }
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(new URL(base).hostname)) throw new Error("E2E accepts only a local server.");
+  browser = await launchChromium(loadPlaywright().chromium);
+  const context = await browser.newContext();
+  await context.route("**/*", route => {
+    if (new URL(route.request().url()).origin === new URL(base).origin) return route.continue();
+    if (route.request().url() === "https://client.crisp.chat/l.js") return route.fulfill({ status: 200, contentType: "application/javascript", body: "/* SDK omitted: inspect native command queue. */" });
+    return route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Simulated external service</title>" });
+  });
+  for (const route of ["/", "/premium/", "/2020-statistics"]) {
+    for (const width of [1440, 768, 390]) {
+      const page = await context.newPage();
+      const label = route + "@" + width;
+      page.on("pageerror", error => pageErrors.push({ label, message: error.message }));
+      page.on("response", response => {
+        if (response.url().startsWith(base) && response.status() >= 400 && !response.url().includes("/api/contact")) networkFailures.push({ label, url: response.url(), status: response.status() });
+      });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(base + route, { waitUntil: "load" });
+      // Scroll through animation/lazy-load sections before checking visible content.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 650) {
+          scrollTo(0, y); await new Promise(resolve => setTimeout(resolve, 25));
+        }
+        scrollTo(0, 0);
+      });
+      await page.waitForTimeout(350);
+      const layout = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        brokenImages: [...document.images].filter(img => img.currentSrc && img.complete && !img.naturalWidth).map(img => img.currentSrc),
+        title: document.title
+      }));
+      record(label + " layout and images", !layout.overflow && !layout.brokenImages.length && Boolean(layout.title), layout);
+      if (route === "/") {
+        record(label + " carousels", await page.locator(".owl-stage").count() >= 4);
+        const faq = page.locator('a[href="#collapse2"]');
+        const before = await page.locator("#collapse2").evaluate(el => el.classList.contains("show"));
+        await faq.click(); await page.waitForTimeout(400);
+        const after = await page.locator("#collapse2").evaluate(el => el.classList.contains("show"));
+        await faq.click(); await page.waitForTimeout(400);
+        record(label + " FAQ toggle", before !== after && before === await page.locator("#collapse2").evaluate(el => el.classList.contains("show")));
+        if (width === 390) {
+          await page.evaluate(() => scrollTo(0, 0));
+          const menu = page.locator(".navbar-toggler");
+          await menu.click(); await page.waitForTimeout(350);
+          record(label + " mobile menu opens", await menu.getAttribute("aria-expanded") === "true");
+          await menu.click(); await page.waitForTimeout(350);
+          record(label + " mobile menu closes", await menu.getAttribute("aria-expanded") === "false");
+        }
+      }
+      if (route === "/2020-statistics") record(label + " report images", await page.locator('img[src*="StatisticalReport_"]').count() === 16);
+      if (route === "/premium/") record(label + " three plans", await page.getByText("Buy Now", { exact: true }).count() === 3);
+      if (await page.locator(".video-popup").count()) {
+        await page.locator(".video-popup").click(); await page.locator(".mfp-iframe").waitFor();
+        record(label + " local video popup", (await page.locator(".mfp-iframe").getAttribute("src")).includes("aprapp-video.mp4"));
+        await page.keyboard.press("Escape");
+      }
+      let chatCommandsWork = true;
+      for (const button of await page.locator("[onclick*='chat:open']").all()) {
+        const before = await page.evaluate(() => window.$crisp.length);
+        await button.click();
+        chatCommandsWork &&= await page.evaluate(before => window.$crisp.length === before + 1 && window.$crisp.at(-1)[1] === "chat:open", before);
+      }
+      record(label + " native SDK ID and button queue (SDK omitted)", chatCommandsWork &&
+        await page.locator('script[src="https://client.crisp.chat/l.js"]').count() === 1 &&
+        await page.locator("#aprapp-crisp-root, #aprapp-crisp-frame").count() === 0 &&
+        await page.evaluate(() => window.CRISP_WEBSITE_ID === "08441863-8c02-4e0a-8c29-ad0b0dc1e03b"));
+      await page.evaluate(() => scrollTo(0, 0));
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      await page.screenshot({ path: path.join(path.dirname(outFile), "repair-" + (route.replaceAll("/", "") || "home") + "-" + width + ".png") });
 
-  if (await page.locator("#mc-form").count()) {
-    await page.locator("#mc-form").evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await page.evaluate(() => dispatchEvent(new Event("scroll")));
-    await page.waitForTimeout(700);
-    await submitThroughSiteHandler(page.locator("#mc-form"));
-    let text = await page.locator("#mc-result").innerText();
-    record(pageName, "newsletter-empty-email", text.includes("请输入您的邮箱地址"), { text });
-    await page.fill('#mc-form [name="mc_email"]', "invalid");
-    await submitThroughSiteHandler(page.locator("#mc-form"));
-    text = await page.locator("#mc-result").innerText();
-    record(pageName, "newsletter-invalid-email", text.includes("邮箱格式不正确"), { text });
-    await page.fill('#mc-form [name="mc_email"]', "test@example.com");
-    await submitThroughSiteHandler(page.locator("#mc-form"));
-    text = await page.locator("#mc-result").innerText();
-    record(pageName, "newsletter-success", text.includes("我们已收到您的请求"), { text });
+      if (width === 1440) {
+        let mode = "success", calls = 0, lastBody = "";
+        await page.route("**/api/contact", async interception => {
+          calls++; lastBody = interception.request().postData() || "";
+          await new Promise(resolve => setTimeout(resolve, 80));
+          await interception.fulfill({ status: mode === "failure" ? 502 : 200, contentType: "application/json", body: JSON.stringify(mode === "failure" ? { ok: false, message: "通知暂时失败" } : { ok: true, message: "提交成功" }) });
+        });
+        const forms = await page.locator("#contact-form, #mc-form, #mc-form-premium").all();
+        for (const form of forms) {
+          const id = await form.getAttribute("id");
+          const result = page.locator(id === "contact-form" ? "#contact-result" : id === "mc-form" ? "#mc-result" : "#mc-result-premium");
+          const submit = () => form.evaluate(el => el.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+          const fill = async () => {
+            if (id === "contact-form") {
+              await form.locator('[name="contact_name"]').fill("Local test");
+              await form.locator('[name="contact_message"]').fill("Do not deliver: regression simulation");
+            }
+            await form.locator('[name="contact_email"], [name="mc_email"], [name="email"]').fill("test@example.invalid");
+          };
+          await fill(); const before = calls;
+          await submit();
+          record(id + route + " unconfigured keeps input", (await result.innerText()).includes("暂未开放") && calls === before);
+        }
+        // Stub only the third-party widget API. Execute the production submit script unchanged.
+        await page.evaluate(() => {
+          window.__resetWidgets = [];
+          window.turnstile = {
+            render(container) {
+              const form = container.closest("form");
+              const input = document.createElement("input");
+              input.type = "hidden"; input.name = "cf-turnstile-response"; input.value = "TEST_ONLY";
+              form.appendChild(input);
+              return form.id;
+            },
+            reset(id) { window.__resetWidgets.push(id); }
+          };
+          document.querySelectorAll(".cf-turnstile").forEach(el => el.setAttribute("data-sitekey", "TEST_ONLY"));
+          window.aprappTurnstileReady();
+        });
+        for (const form of forms) {
+          const id = await form.getAttribute("id");
+          const result = page.locator(id === "contact-form" ? "#contact-result" : id === "mc-form" ? "#mc-result" : "#mc-result-premium");
+          const email = form.locator('[name="contact_email"], [name="mc_email"], [name="email"]');
+          const submit = () => form.evaluate(el => el.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+          await email.fill("invalid"); const before = calls; await submit();
+          record(id + route + " invalid email blocked", (await result.innerText()).includes("邮箱格式") && calls === before);
+          await email.fill("test@example.invalid"); mode = "failure"; await submit();
+          await result.getByText('通知暂时失败', { exact: true }).waitFor();
+          record(id + route + " backend error preserves input", await email.inputValue() === "test@example.invalid" && (await result.innerText()).includes("通知暂时失败"));
+          mode = "success"; const count = calls;
+          await submit(); await submit();
+          await result.getByText('提交成功', { exact: true }).waitFor();
+          record(id + route + " confirmed success and single request", await email.inputValue() === "" && calls === count + 1 && lastBody.includes(id === "contact-form" ? "contact" : "newsletter"));
+          record(id + route + " own widget reset", await page.evaluate(id => window.__resetWidgets.slice(-1)[0] === id, id));
+        }
+      }
+      await page.close();
+    }
   }
+  record("no local resource errors", networkFailures.length === 0, { networkFailures });
+  record("no page JavaScript errors", pageErrors.length === 0, { pageErrors });
+} finally {
+  await browser?.close();
+  if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 }
-
-{
-  const page = await open("home", `${base}/`);
-  record("home", "title", (await page.title()).includes("APRIL-四月"), { title: await page.title() });
-  record("home", "section-count", await page.locator("section").count() === 19, { count: await page.locator("section").count() });
-  record("home", "carousels-mounted", await page.locator(".owl-stage").count() >= 4, { stages: await page.locator(".owl-stage").count() });
-
-  await page.evaluate(() => { scrollTo(0, 700); dispatchEvent(new Event("scroll")); });
-  await page.waitForTimeout(600);
-  const navClass = await page.locator(".navbar-sticky").getAttribute("class");
-  const topVisible = await page.locator(".zero-scrolltop").evaluate((el) => getComputedStyle(el).display !== "none");
-  record("home", "sticky-nav", navClass?.includes("sticky-active"), { navClass });
-  record("home", "back-to-top-visible", topVisible);
-
-  await page.evaluate(() => scrollTo(0, 0));
-  const faq = page.locator('a[href="#collapse2"]').first();
-  await faq.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await page.evaluate(() => dispatchEvent(new Event("scroll")));
-  await page.waitForTimeout(700);
-  const wasOpen = (await page.locator("#collapse2").getAttribute("class"))?.includes("show");
-  await faq.click(); await page.waitForTimeout(500);
-  const closed = !(await page.locator("#collapse2").getAttribute("class"))?.includes("show");
-  await faq.click(); await page.waitForTimeout(500);
-  const reopened = (await page.locator("#collapse2").getAttribute("class"))?.includes("show");
-  record("home", "faq-toggle-cycle", wasOpen && closed && reopened, { wasOpen, closed, reopened });
-
-  await page.locator(".video-popup").evaluate((el) => el.click());
-  await page.waitForTimeout(700);
-  const popupVisible = await page.locator(".mfp-wrap").count() > 0;
-  const popupSrc = popupVisible ? await page.locator(".mfp-iframe").getAttribute("src").catch(() => "") : "";
-  record("home", "video-popup", popupVisible && String(popupSrc).includes("aprapp-video.mp4"), { popupVisible, popupSrc });
-  if (popupVisible) await page.keyboard.press("Escape");
-  await testSharedForms(page, "home");
-  const chatHandlers = await page.locator('button:has-text("咨询详情"), button:has-text("与在线客服聊天")').evaluateAll((els) => els.map((el) => el.getAttribute("onclick") || ""));
-  record("home", "crisp-chat-handler-present", chatHandlers.length === 2 && chatHandlers.every((value) => value.includes("$crisp")), { chatHandlers });
-  await page.close();
-}
-
-{
-  const page = await open("home-mobile", `${base}/`, { width: 390, height: 844 });
-  await page.locator(".navbar-toggler").click(); await page.waitForTimeout(500);
-  const expanded = await page.locator(".navbar-toggler").getAttribute("aria-expanded");
-  const collapseClass = await page.locator("#navbarCollapse").getAttribute("class");
-  record("home-mobile", "mobile-menu-open", expanded === "true" && collapseClass?.includes("show"), { expanded, collapseClass });
-  await page.locator(".navbar-toggler").click(); await page.waitForTimeout(500);
-  const collapsed = await page.locator(".navbar-toggler").getAttribute("aria-expanded");
-  record("home-mobile", "mobile-menu-close", collapsed === "false", { collapsed });
-  await page.close();
-}
-
-{
-  const page = await open("premium", `${base}/premium/index.html`);
-  record("premium", "pricing-plans", await page.locator(".wrapper.first, .wrapper.second, .wrapper.third").count() >= 3 || (await page.locator('a:has-text("Buy Now")').count()) === 3, { buyButtons: await page.locator('a:has-text("Buy Now")').count() });
-  const handlers = await page.locator('a:has-text("Buy Now"), a:has-text("立刻联系我们")').evaluateAll((els) => els.map((el) => el.getAttribute("onclick") || ""));
-  record("premium", "crisp-chat-handler-present", handlers.length >= 4 && handlers.every((value) => value.includes("$crisp")), { handlers });
-  await submitThroughSiteHandler(page.locator("#mc-form-premium"));
-  let text = await page.locator("#mc-result-premium").innerText();
-  record("premium", "newsletter-empty-email", text.includes("请输入您的邮箱地址"), { text });
-  await page.fill('#mc-form-premium [name="email"]', "invalid");
-  await submitThroughSiteHandler(page.locator("#mc-form-premium"));
-  text = await page.locator("#mc-result-premium").innerText();
-  record("premium", "newsletter-invalid-email", text.includes("邮箱格式不正确"), { text });
-  await page.fill('#mc-form-premium [name="email"]', "test@example.com");
-  await submitThroughSiteHandler(page.locator("#mc-form-premium"));
-  text = await page.locator("#mc-result-premium").innerText();
-  record("premium", "newsletter-success", text.includes("我们已收到您的请求"), { text });
-  await page.evaluate(() => { scrollTo(0, document.body.scrollHeight); dispatchEvent(new Event("scroll")); });
-  await page.waitForTimeout(700);
-  const topClass = await page.locator(".cd-top").getAttribute("class");
-  record("premium", "back-to-top-state", topClass?.includes("cd-is-visible"), { topClass });
-  await page.close();
-}
-
-{
-  const page = await open("statistics", `${base}/2020-statistics.html`);
-  const reportImages = await page.locator('img[src*="StatisticalReport_"]').count();
-  record("statistics", "all-report-images", reportImages === 16, { reportImages });
-  await testSharedForms(page, "statistics");
-  await page.locator(".video-popup").evaluate((el) => el.click()); await page.waitForTimeout(700);
-  const popupVisible = await page.locator(".mfp-wrap").count() > 0;
-  record("statistics", "video-popup", popupVisible);
-  if (popupVisible) await page.keyboard.press("Escape");
-  await page.close();
-}
-
-await browser.close();
-const localFailures = network.filter((item) => item.local && item.status >= 400);
-record("network", "all-local-assets-successful", localFailures.length === 0, { localFailures });
-const output = {
-  capturedAt: new Date().toISOString(),
-  base,
-  totals: { checks: results.length, passed: results.filter((r) => r.pass).length, failed: results.filter((r) => !r.pass).length },
-  results,
-  network: { responses: network.length, localResponses: network.filter((r) => r.local).length, localFailures },
-};
+const totals = { checks: results.length, passed: results.filter(r => r.pass).length, failed: results.filter(r => !r.pass).length };
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
-fs.writeFileSync(outFile, JSON.stringify(output, null, 2));
-console.log(JSON.stringify(output.totals));
-for (const failure of results.filter((r) => !r.pass)) console.log(`FAIL ${failure.page}: ${failure.name} ${JSON.stringify(failure.details)}`);
-process.exitCode = output.totals.failed ? 1 : 0;
+fs.writeFileSync(outFile, JSON.stringify({ capturedAt: new Date().toISOString(), totals, results, limitations: ["Local browser only", "External services and form responses simulated; native SDK omitted for command queue assertions", "No live messages sent", "Does not certify native Crisp connectivity or Linux deployment"] }, null, 2));
+console.log(JSON.stringify(totals));
+for (const result of results.filter(r => !r.pass)) console.log("FAIL", result.name, result.details);
+assert.equal(totals.failed, 0, "Browser regressions must pass");

@@ -4,11 +4,9 @@ const require = createRequire(import.meta.url);
 
 export function loadPlaywright() {
   const candidates = [
+    process.env.PLAYWRIGHT_MODULE,
     "playwright",
-    "/Users/jane/.shared-skills/Browser/node_modules/playwright",
-    "/Users/jane/ZenDrop/node_modules/playwright",
-    "/Users/jane/.nvm/versions/node/v22.14.0/lib/node_modules/@playwright/mcp/node_modules/playwright",
-  ];
+  ].filter(Boolean);
   for (const candidate of candidates) {
     try {
       return require(candidate);

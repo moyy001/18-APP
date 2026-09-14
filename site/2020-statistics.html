@@ -8,7 +8,6 @@
         <title>APRIL-四月手机APP应用定制开发服务商 | Mobile Phone App Custom Development</title>
         <meta name="description" content="2020年互联网成人内容统计报告，数据分析成人APP市场规模、用户行为及行业趋势，助力您了解成人内容市场现状。">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="preconnect" href="https://go.crisp.chat" crossorigin>
         <link rel="preconnect" href="https://client.crisp.chat" crossorigin>
         <!-- 修复9：favicon 改为 .webp -->
         <link rel="icon" href="assets/images/favicon.webp">
@@ -245,23 +244,23 @@
                                     </div>
                                     <div class="address-block mb-2">
                                         <i class="lnr lnr-contact-telegram"></i>
-                                        <p class="lead">Telegram:<a href="https://t.me/aprapproot" target="_blank">AprAppRoot</a></p>
+                                        <p class="lead">Telegram:<a href="https://t.me/aprapproot" target="_blank" rel="noopener noreferrer">AprAppRoot</a></p>
                                     </div>
                                     <div class="address-block">
                                         <i class="lnr lnr-contact-line"></i>
-                                        <p class="lead">Line:<a href="https://line.me/ti/p/v_NxA7Vzrf" target="_blank">AprApp</a></p>
+                                        <p class="lead">Line:<a href="https://line.me/ti/p/v_NxA7Vzrf" target="_blank" rel="noopener noreferrer">AprApp</a></p>
                                     </div>
                                     <div class="address-block">
                                         <i class="lnr lnr-contact-whatsapp"></i>
-                                        <p class="lead">WhatsApp:<a href="https://wa.me/14422184631" target="_blank">AprApp</a></p>
+                                        <p class="lead">WhatsApp:<a href="https://wa.me/14422184631" target="_blank" rel="noopener noreferrer">AprApp</a></p>
                                     </div>
                                     <div class="address-block">
                                         <i class="lnr lnr-contact-email"></i>
-                                        <p class="lead">Email:<a href="mailto:AprAppRoot@gmail.com" target="_blank">AprAppRoot@gmail.com</a></p>
+                                        <p class="lead">Email:<a href="mailto:AprAppRoot@gmail.com" target="_blank" rel="noopener noreferrer">AprAppRoot@gmail.com</a></p>
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-lg-6 wow fadeInUp">
-                                    <form id="contact-form" action="contact-form/contact.php" method="post">
+                                    <form id="contact-form" action="/api/contact" method="post">
                                         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
                                         <div class="form-group">
                                             <input type="text" name="contact_name" id="contact_name" class="form-control" placeholder="Full Name" maxlength="20">
@@ -294,7 +293,8 @@
                             <p>留下您的邮箱，我们将在24小时内与您联系，为您提供专属定制方案。</p>
                             <div class="row">
                                 <div class="col-md-8 col-lg-8 ml-auto mr-auto">
-                                    <form action="mailchimp/process-subscribe.php" id="mc-form" method="post">
+                                    <form action="/api/contact" id="mc-form" method="post">
+              <input type="hidden" name="form_type" value="newsletter">
                                         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
                                         <div class="row">
                                             <div class="col-12 col-lg-8 px-md-0 px-lg-2">
@@ -348,7 +348,7 @@
         <!-- Main JS -->
         <script src="assets/js/main.js"></script>
         <!-- 修复10：删除 zero-styleswitch/script.js（无切换器UI，纯冗余） -->
-        <!-- Crisp Chat：官方直接嵌入模式，避免悬浮 SDK 在部分网络环境中持续转圈 -->
+        <!-- Crisp Chat：官方原生 SDK，使用本页的用户 Website ID -->
     <script src="assets/js/cloudflare-forms.js" data-cfasync="false" defer></script>
     </body>
 
