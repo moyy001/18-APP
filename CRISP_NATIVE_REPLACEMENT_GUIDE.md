@@ -178,6 +178,24 @@ window.$crisp.push(["do", "chat:open"]);
 
 ## 7. 怎样确认真的切换成功
 
+### 7.1 先用独立诊断页确认原生连接
+
+当前工程另有 `site/crisp-native-diagnostic/index.html`，用于在真实部署域名测试官方原生 `l.js`，不改变三个正式页面的 iframe 模式。部署后访问 `https://你的实际域名/crisp-native-diagnostic/`，点击“打开原生客服诊断窗口”。不要填写原站或别人的域名，也不要发送业务聊天消息。
+
+如果以后换工作区 ID，该诊断页也必须修改：用编辑器打开它，按 `Ctrl+F` 搜索 `window.CRISP_WEBSITE_ID`，只替换英文引号中间的值。填写位置的空白模板是：
+
+```js
+window.CRISP_WEBSITE_ID = "";
+```
+
+这里填同一个自己的 Website ID，不填邮箱、密码、API Key。该页只含公开标识；`noindex` 是搜索引擎提示，不是访问权限保护。
+
+页面会显示 UTC 加载时间和真实来源，便于向官方提供准确故障时间。若持续转圈，不要先切换正式模式；按 `F12` → `Network` 找到实时 WebSocket 请求，记录真实状态及非敏感响应头。不要发送含 Cookie、Authorization、会话查询参数的完整 HAR 或未脱敏截图。只看到 `l.js` 返回 200、窗口或欢迎语仍不足以证明实时连接成功。
+
+2026-09-14 的真实域名独立测试仍转圈，当前不能宣称已经修复。官方初步怀疑 relay 边缘/WAF 层，并未确认整个 `pages.dev` 被限制。最新真实记录见 [Crisp 诊断报告](REPORTS/CRISP_LOADING_DIAGNOSIS.md)。
+
+### 7.2 正式页面逐项验收
+
 先确认原生窗口能完整打开，再测试功能。测试时不要给原站客服发送消息。
 
 - [ ] 首页、套餐页、统计页都只有一套 Crisp，没有 Tawk 或第二个客服窗口。
