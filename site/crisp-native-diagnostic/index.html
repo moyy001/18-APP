@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>APRAPP Crisp native connection diagnostic</title>
+  <style>
+    body{font:16px/1.6 system-ui,sans-serif;margin:24px;max-width:760px}
+    code{overflow-wrap:anywhere}button{font:inherit;padding:10px 16px}
+  </style>
+</head>
+<body>
+  <h1>Crisp 官方原生 SDK 独立诊断</h1>
+  <p>本页不加载 APRAPP 样式、iframe 客服或代理。右下角客服由官方 SDK 创建。</p>
+  <p>加载时间（UTC）：<code id="started"></code></p>
+  <p>真实页面来源：<code id="origin"></code></p>
+  <p>Website ID：<code id="website-id"></code></p>
+  <p>仅打开窗口检查，不提交聊天消息。看见窗口不等于实时连接通过，仍须核对连接结果。</p>
+  <button type="button" id="open-chat">打开原生客服诊断窗口</button>
+  <script>
+    window.$crisp = [];
+    window.CRISP_WEBSITE_ID = "08441863-8c02-4e0a-8c29-ad0b0dc1e03b";
+    document.getElementById("started").textContent = new Date().toISOString();
+    document.getElementById("origin").textContent = location.origin;
+    document.getElementById("website-id").textContent = window.CRISP_WEBSITE_ID;
+    document.getElementById("open-chat").addEventListener("click", function () {
+      window.$crisp.push(["do", "chat:open"]);
+    });
+    var sdk = document.createElement("script");
+    sdk.src = "https://client.crisp.chat/l.js";
+    sdk.async = true;
+    sdk.setAttribute("data-cfasync", "false");
+    document.head.appendChild(sdk);
+  </script>
+</body>
+</html>

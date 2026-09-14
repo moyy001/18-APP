@@ -28,6 +28,13 @@
 
 ## 本次代码修正
 
+### 2026-09-14 官方回复与复测准备
+
+- 已在 Chrome 官方支持原会话中读到 Angelique 的回复，没有新建支持请求。对方表示：451 不是工作区域名不匹配的预期响应，域名锁与默认防机器人设置不应拒绝握手，未发现 `pages.dev` 的通用限制；怀疑拒绝发生在 relay 边缘/WAF 层。这是官方的初步判断，不是已经确认的根因。
+- 官方表示正在转交技术人员，要求失败时间/时区、HAR 或请求响应截图、可能的关联 ID。只发送获授权的公开站点、Website ID 和脱敏诊断；不上传完整 HAR、Cookie、认证头、API 密钥或聊天历史。
+- 新增无站点 CSS/iframe 的标准 SDK 独立诊断页 `site/crisp-native-diagnostic/index.html`，只在真实页面来源运行官方 `l.js`，记录 UTC 加载时间。该页不代理、不伪造 Origin、不发送业务聊天消息，未改变正式页面的 `integrationMode = "iframe"`。
+- **本阶段原生连接和正式按钮验收尚未通过**。诊断页发布或显示窗口均不能视为修复成功；收到可执行回复并确认原生实时连接恢复后，才切换正式模式并逐项验收。
+
 - `site/assets/js/crisp-embed.js`：默认保留官方 iframe，关闭时透明而不销毁，禁止关闭窗口中的键盘和鼠标操作；明确 eager 加载。
 - 首页、统计页、套餐页 body 开头启动客服，head 预连接 go.crisp.chat 和 client.crisp.chat，不等页面其他底部脚本执行完才发起客服加载。
 - 修复全局 section padding 导致的白边；明确 padding:0。
