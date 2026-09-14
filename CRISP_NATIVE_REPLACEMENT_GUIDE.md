@@ -6,6 +6,8 @@
 
 原生接入需要实际访问域名能够连接 Crisp 实时服务。换接入代码不能保证消除服务端限制，也不能保证所有网络下秒开。先测试，确认成功再正式使用，不要为了切换清聊天历史、批量清 Cookie 或关闭安全保护。
 
+2026-09-14，Crisp 官方客服在原支持会话更新解释：共享 `*.pages.dev` 主机名被其平台层限制，不能按单个工作区解除；支持的方式是为 Pages 绑定自有域名，再使用同一个官方 SDK 和 Website ID。此前“未发现通用限制”只是初步回复。当前尚未完成自有域名测试，不代表已经恢复；不要仅因为读完教程就直接切换模式。
+
 正式公开前，仍必须替换原站品牌、Logo、追踪配置、Telegram/LINE/WhatsApp、邮箱、应用入口和下载地址，详见 [逐字段配置教程](CONFIG_FILLING_GUIDE.md)。
 
 ## 1. 先找到文件并备份
@@ -42,6 +44,17 @@ window.CRISP_WEBSITE_ID = "";
 鼠标点在 `""` 中间，再粘贴从 Crisp 复制的 ID。最终英文引号必须保留。三个 HTML 文件填写同一个工作区 ID。
 
 ## 3. 选择一种方法，不要混用
+
+### 3.1 当前受限域名：先绑定自己选定的域名
+
+1. 先确定你控制且允许用于本项目的完整域名/子域名，例如 `www.example.com`（仅示意，不要照填）。不代选账户中其他站点的域名，不自动购买或覆盖旧 DNS 记录。
+2. Cloudflare → `Workers 和 Pages` → 原项目 `aprapp-clone` → `自定义域` → `设置自定义域`。输入选定的主机名，不带 `https://`、路径或斜杠，按页面继续。
+3. 先在 Pages 关联域名，再按页面完成 DNS。外部 DNS 的子域名需 CNAME 指向 `aprapp-clone.pages.dev`；记录名按 DNS 服务商格式填写，不能替换其他网站正在使用的记录。根域名需由该 Cloudflare 账户管理并按官方要求配置 nameservers。具体以 [Cloudflare 官方域名说明](https://developers.cloudflare.com/pages/configuration/custom-domains/) 为准。
+4. 等域名和 HTTPS 正常后，访问 `https://你选定的主机名/crisp-native-diagnostic/`，按第 7.1 节测试标准 SDK。正式三个页面暂保留 iframe。
+5. 在 Crisp 的 `Information` → `Domain` 填同一个实际主机名，保持已有安全保护；不要为了测试开启或关闭域名锁。如果已有域名锁限制，先核对官方允许的 additional domains，不私自降低保护。
+6. 确认真实原生实时连接恢复后才选择下面的方法 A 或 B，再逐项验收。域名绑定成功或 `l.js` 返回 200 均不是验收成功。
+
+### 3.2 连接恢复后，选择一种接入方式
 
 | 方法 | 适合谁 | 要修改什么 |
 |---|---|---|
@@ -192,7 +205,7 @@ window.CRISP_WEBSITE_ID = "";
 
 页面会显示 UTC 加载时间和真实来源，便于向官方提供准确故障时间。若持续转圈，不要先切换正式模式；按 `F12` → `Network` 找到实时 WebSocket 请求，记录真实状态及非敏感响应头。不要发送含 Cookie、Authorization、会话查询参数的完整 HAR 或未脱敏截图。只看到 `l.js` 返回 200、窗口或欢迎语仍不足以证明实时连接成功。
 
-2026-09-14 的真实域名独立测试仍转圈，当前不能宣称已经修复。官方初步怀疑 relay 边缘/WAF 层，并未确认整个 `pages.dev` 被限制。最新真实记录见 [Crisp 诊断报告](REPORTS/CRISP_LOADING_DIAGNOSIS.md)。
+2026-09-14 的 `aprapp-clone.pages.dev` 独立测试仍转圈，当前不能宣称已经修复。官方客服最新解释是共享 `pages.dev` 主机名的平台层限制，建议自有域名；自有域名尚未实际验证。最新真实记录见 [Crisp 诊断报告](REPORTS/CRISP_LOADING_DIAGNOSIS.md)。
 
 ### 7.2 正式页面逐项验收
 
