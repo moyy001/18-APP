@@ -40,20 +40,20 @@
 
 ## 5. Crisp 在线客服
 
-- 完整原生替换教程：[从当前 iframe 切换到原生 Crisp](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。含模式切换、删除旧接入标签后直接粘贴原生代码两种方法；新代码模板的 ID 留空，必须填写自己的 ID，只能选一种方法。
+- 完整教程：[Crisp 原生客服部署与故障排查](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。当前项目已经使用官方原生 SDK，不需要切换模式或粘贴第二份脚本。
 - 你要准备：Crisp 后台生成的 Website ID，格式类似 UUID。
 - 去哪里拿：Crisp → Settings → Website Settings → Setup instructions。
 - 当前已填写：`08441863-8c02-4e0a-8c29-ad0b0dc1e03b`。
 - 填在哪里：以后更换工作区时，全局搜索上面的当前 ID。
 - 修改文件：`site/index.html`、`site/premium/index.html`、`site/2020-statistics.html`。
 - 怎么填：只用你的 Website ID 替换原 ID，不要填 Crisp 邮箱或密码。
-- 域名填在哪里：Crisp → Settings → Workspace Settings → Information → `Domain`，只填 `aprapp-clone.pages.dev`，不要填写 `https://`、路径或末尾斜杠；没有第二个域名时让 `Additional domains` 保持为空。
-- 客服按钮逻辑：`site/assets/js/crisp-embed.js` 默认使用官方 iFrame，接管原有的 `$crisp.push(["do", "chat:open"])` 按钮。三个页面在 body 开头启动客服加载，关闭时保留 iFrame，只用透明度隐藏并禁止鼠标/键盘进入；重新打开不会重建或刷新聊天页面。不要改成 `hidden`、`display:none` 或 `visibility:hidden`。首次网络加载尚未完成时仍可能等待，不能保证任何网络下都秒开。
-- 当前域名转圈原因：2026-09-13 实测，Crisp 实时服务器对 `https://aprapp-clone.pages.dev` 的 WebSocket 握手返回 HTTP 451，原站和本地同线路成功；标准 SDK 主线路及备用线路均失败。不是 ID 无效，也不能靠清 Cookie 解决。详细证据和切换原生客服步骤见 `REPORTS/CRISP_LOADING_DIAGNOSIS.md`。
-- 将来恢复原生客服：先绑定自己的域名，并确认 Crisp 接受该域名的实时连接；打开 `site/assets/js/crisp-embed.js`，搜索 `var integrationMode = "iframe";`，只将 `iframe` 改为 `native`，提交到 GitHub 等待自动部署。三个 HTML 的 Website ID 不变。不需要填密码、API Key 或手动添加第二段客服脚本。连接失败就改回 `iframe`，不要关闭安全保护、重置会话或反复清 Cookie。
+- 域名填在哪里：Crisp → Settings → Workspace Settings → Information → `Domain`，填写你正式使用的主机名，例如 `www.example.com`；不要填写 `https://`、路径或末尾斜杠。没有第二个域名时让 `Additional domains` 保持为空。
+- 客服按钮逻辑：`site/assets/js/crisp-embed.js` 初始化 `$crisp` 命令队列并异步加载官方 `https://client.crisp.chat/l.js`。当前没有自定义 iframe 外壳和模式开关，三个页面不要再粘贴第二份 Crisp SDK。
+- 以前转圈的原因：2026-09-13 实测，Crisp 实时服务器对 `https://aprapp-clone.pages.dev` 的握手返回 HTTP 451；Crisp 官方支持随后说明，共享 `*.pages.dev` 主机名在平台层受限，不能按单个 Website ID 解封。不是 ID 无效，也不能靠清 Cookie 解决。它不代表所有 Cloudflare 或自定义域名都不能使用 Crisp。
+- Cloudflare 验收：可以用 `pages.dev` 检查网页和表单；原生 Crisp 应绑定自己的域名、在 Crisp 后台填写该主机名后正式验收。本地原生已验证可打开，正式域名仍需逐页测试。
 - 上线后注意：不要随意更换 Website ID。改同一工作区的名称、头像、欢迎语或主域名通常不影响身份；换成另一个 ID 会进入另一个客服工作区，旧历史不会迁移，老访客可能在新后台显示为新访客。跨工作区、跨域名或跨设备保持同一实名身份需要登录后台配合 Crisp Identity Verification / Session Continuity，静态匿名页面无法保证。
 - 不使用时：删除三个页面中的 `crisp-embed.js` 脚本标签，把调用 `$crisp.push` 的按钮改成你的客服链接；确认不再使用后删除 `site/assets/js/crisp-embed.js`。
-- 怎么检查：分别打开首页、套餐页和统计页，点击“咨询详情”、“Buy Now”和“与在线客服聊天！”，看到完整聊天窗口和输入框后，再确认 Crisp 收件箱出现新访客。
+- 怎么检查：分别打开首页、套餐页和统计页，点击“咨询详情”、“Buy Now”和“与在线客服聊天！”，看到完整聊天窗口和输入框；关闭后再次打开，再确认 Crisp 收件箱出现新访客。
 
 ## 6. Tawk.to（已经删除，不需要填写）
 

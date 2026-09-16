@@ -1,3 +1,23 @@
+# v1.0.4-native-crisp-docs
+
+部署教程已经与当前原生 Crisp 实现同步：删除旧 iframe、模式开关和恢复步骤，明确此前打不开是共享 `*.pages.dev` 主机名对应的实时链路限制，不是 Website ID 或原生代码错误。Cloudflare Pages 可先用 `pages.dev` 检查网页和表单，原生 Crisp 应在自定义域名上完成正式验收。
+
+## 下载
+
+- `aprapp-cloudflare-source-v1.0.4-native-crisp-docs.zip`：完整源码，包含最新 Cloudflare、VPS、配置与 Crisp 排错教程。
+- `aprapp-cloudflare-direct-v1.0.4-native-crisp-docs.zip`：Cloudflare Pages 直接上传包，保持 v1.0.3 的原生 Crisp 和表单修复。
+- `SHA256SUMS.txt`：两个 ZIP 的 SHA-256 校验值。
+
+## 验证
+
+- 文档内旧 iframe 模式开关、恢复 iframe 和旧 Release 文件名已经清除。
+- Markdown 差异检查通过，教程内部引用文件均存在。
+- 打包脚本验证 Cloudflare Worker 与源文件同步后生成 ZIP。
+
+代码功能与 `v1.0.3-native-crisp` 相同，本次主要同步教程和发布包说明。
+
+---
+
 # v1.0.3-native-crisp
 
 客服改为 Crisp 官方原生 SDK，使用用户工作区 ID `08441863-8c02-4e0a-8c29-ad0b0dc1e03b`。移除自定义 iframe 和悬浮按钮外壳，首页、套餐页和统计页的咨询入口统一调用原生客服。

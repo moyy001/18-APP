@@ -22,7 +22,7 @@ Cloudflare Pages 发布目录：`site`
 
 - [Cloudflare Pages 纯小白部署教程](CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md)
 - [每个配置怎么填、填在哪里（逐字段手册）](CONFIG_FILLING_GUIDE.md)
-- [从 iframe 替换为原生 Crisp（空白 ID 模板、逐页替换和恢复步骤）](CRISP_NATIVE_REPLACEMENT_GUIDE.md)
+- [Crisp 原生客服部署与故障排查（ID、更换域名、Cloudflare 说明和验收步骤）](CRISP_NATIVE_REPLACEMENT_GUIDE.md)
 - [复刻后重点修改教程](POST_CLONE_CUSTOMIZATION_GUIDE.md)
 - [细节复核报告](DETAIL_AUDIT.md)
 - [VPS 本地兼容性检查：已发现问题及迁移限制](REPORTS/VPS_LOCAL_COMPATIBILITY.md)

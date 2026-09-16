@@ -1,6 +1,6 @@
 # 从 GitHub 下载到 VPS 上线：小白教程
 
-> 这是另一个部署选择，不要求你离开现有。当前网页结构和 iframe 客服保持不变。VPS 新增的是运行静态网页和表单的 Node 适配器，不是 APP 业务后台、会员后台或支付后台。
+> 这是另一个部署选择，不要求你离开现有。当前网页使用官方原生 Crisp。VPS 新增的是运行静态网页和表单的 Node 适配器，不是 APP 业务后台、会员后台或支付后台。
 >
 > **正式公开前必须替换原站品牌、客服/追踪配置、Telegram、LINE、WhatsApp、邮箱、应用入口和下载地址，并确认图片/视频授权。** 每个值填在哪里，请逐项完成 [配置填写手册](CONFIG_FILLING_GUIDE.md)。不要直接公开原版保真基线。
 >
@@ -12,9 +12,9 @@
 2. 选择 `main` 分支，点击绿色 `Code` → `Download ZIP`。
 3. 右键下载的 ZIP → “全部解压”。进入最里面的项目目录，直到能直接看见 `site`、`functions`、`vps` 和 `package.json`。
 4. 用 VS Code 的“文件 → 打开文件夹”打开这个项目目录。
-5. 先完成品牌/账号替换，再上传。保留当前客服时，不要去修改 `crisp-embed.js` 的模式；将来切换原生按 [原生替换教程](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。新原生代码模板 ID 留空，由你填写自己的 ID。
+5. 先完成品牌/账号替换，再上传。客服已经是官方原生 Crisp；按 [原生客服部署与故障排查教程](CRISP_NATIVE_REPLACEMENT_GUIDE.md) 替换三个页面中的 Website ID，不要修改 `crisp-embed.js` 或粘贴第二份 SDK。
 
-**不要使用旧 Release 代替这次源码。** 已发布 ZIP 是固定快照，不会因为 main 更新自动变化。历史 Cloudflare 直传包中的 `_worker.js` 不能在 VPS 上当 Node 后台运行。当前 VPS 方案以 main 下载得到的 `vps/server.mjs` 为准；新的打包脚本会把 VPS 文件纳入以后生成的源码包，但本次没有发布新 Release。
+**优先使用最新的 `v1.0.4-native-crisp-docs` 源码包或 `main`。** Release ZIP 是固定快照，不会因为 main 更新自动变化。Cloudflare 直传包中的 `_worker.js` 不能在 VPS 上当 Node 后台运行；VPS 必须使用源码包中的 `vps/server.mjs`。
 
 主要目录用途：
 
@@ -200,7 +200,7 @@ sudo /snap/bin/certbot renew --dry-run
 - `/README.md`、`/.env`、`/vps/config.env.example`、`/functions/api/contact.js` 不可从公网下载。
 - 视频可以播放和拖动；Node 支持单段 Range（206/416），还需真实视频/浏览器验收。
 - GitHub 没有真实 Secret，VPS 未开放 8125，服务用户不是 root，HTTPS 证书续期 dry-run 成功。
-- 真实换域名后的 Crisp 行为需再次检查；本地正常不能替第三方承诺任何域名/网络下秒开。
+- 用真实 HTTPS 域名逐页检查原生 Crisp 的打开、关闭、重开和消息收发；本地正常不能替代目标域名验收。
 
 完成这些目标环境检查后，才能说 VPS 部署验收完成。本地检查不是已部署真实 Linux，也不是“永远不会有 bug”的保证。
 

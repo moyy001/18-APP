@@ -22,8 +22,9 @@
 → 填写构建目录 site
 → 添加 Telegram/邮箱/Turnstile Secrets
 → 重新部署
-→ 使用 pages.dev 测试
+→ 使用 pages.dev 测试网页和表单
 → 绑定正式域名
+→ 在正式域名验收原生 Crisp
 → 做发布前残留检查
 ```
 
@@ -33,11 +34,11 @@
 
 1. 打开 `https://github.com/moyy001/aprapp-clone/releases`。
 2. 打开最新版本，在 `Assets` 下下载：
-   - `aprapp-cloudflare-direct-v1.0.0-baseline.zip`：Cloudflare 后台直接上传版，ZIP 根目录已有网页和 `_worker.js`，表单后台也已包含。
-   - `aprapp-cloudflare-source-v1.0.0-baseline.zip`：完整工程源码版，适合修改后通过 GitHub 或 Wrangler 部署。
+   - `aprapp-cloudflare-direct-v1.0.4-native-crisp-docs.zip`：Cloudflare 后台直接上传版，ZIP 根目录已有网页和 `_worker.js`，表单后台也已包含。
+   - `aprapp-cloudflare-source-v1.0.4-native-crisp-docs.zip`：完整工程源码版，适合修改后通过 GitHub 或 Wrangler 部署。
 3. 教程不塞进源码包；完整教程始终以本仓库这份文档为准。
 
-> “直接部署”表示网页文件和后台程序已齐全。由于验证码、Telegram、邮箱均属于你的私密账号配置，仍必须按后文填写 Site Key 和 Secrets。当前包还是原版保真基线，公开发布前必须替换原站品牌、客服账号、追踪代码、联系方式和下载地址。
+> “直接部署”表示网页文件和后台程序已齐全。最新版已经使用官方原生 Crisp，但验证码、Telegram、邮箱仍属于你的私密账号配置，必须按后文填写 Site Key 和 Secrets。公开发布前还要替换原站品牌、追踪代码、联系方式和下载地址。
 
 ### 方法 B：从仓库下载全部内容
 
@@ -251,7 +252,7 @@ Turnstile 的脚本由 `site\assets\js\cloudflare-forms.js` 自动按需加载�
 
 ### 4.1 Crisp 客服账号
 
-从当前 iframe 替换为原生的逐页操作，见 [原生 Crisp 详细替换教程](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。教程提供空白 ID 的原生代码，说明三个页面分别删除什么、粘贴在哪里、怎样填写 ID、发布验收及恢复 iframe。默认采用后文的模式开关；如果选择直接粘贴原生代码的方法，必须先删除现有接入标签，不能同时加载两套。
+当前版本已经使用 Crisp 官方原生 SDK，见 [Crisp 原生客服部署与故障排查](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。项目没有自定义 iframe 外壳，也没有 `iframe/native` 模式开关；不要在 HTML 中再粘贴第二份 Crisp SDK。
 
 当前源码已经配置的 Crisp Website ID：
 
@@ -271,34 +272,27 @@ site\2020-statistics.html
 
 取得自己 ID 的常见位置：登录 Crisp 后台 → 选择网站 → Settings → Website Settings → Setup instructions，复制 Website ID。它通常是类似 UUID 的公开标识，不是密码。
 
-还要在 Crisp 后台填写网站域名：Settings → Workspace Settings → Information → `Domain`。这里只填域名，不要填 `https://`、路径或末尾斜杠。例如 Cloudflare 默认域名应填：
+还要在 Crisp 后台填写网站域名：Settings → Workspace Settings → Information → `Domain`。这里只填你正式使用的主机名，不要填 `https://`、路径或末尾斜杠。例如正式网站是 `https://www.example.com/`，应填：
 
 ```text
-aprapp-clone.pages.dev
+www.example.com
 ```
 
-`Additional domains` 只用于同一个客服同时服务其他域名；没有其他域名就保持为空。如果以后绑定自己的域名，例如 `example.com`，把 `Domain` 改为 `example.com`，并按需要将旧域名临时放到 `Additional domains`。不要把同一个域名同时放在两处。
+`Additional domains` 只用于同一个客服同时服务其他域名；没有其他域名就保持为空。不要把同一个域名同时放在 Domain 和 Additional domains。
 
-客服窗口目前使用 Crisp 后台 `Setup & Integrations → iFrame` 官方提供的嵌入地址。按钮仍保留 `$crisp.push(["do", "chat:open"])` 的写法，由 `site\assets\js\crisp-embed.js` 统一接管。三个页面在 body 开头就启动客服加载，关闭时只让容器透明并禁止鼠标/键盘进入，保留内部聊天页面；再次打开不会重建、重新赋值 src 或刷新会话。不要改成 `hidden`、`display:none` 或 `visibility:hidden`。首页和统计页的预加载画面在 DOM 就绪时关闭，不等待 Crisp。首次打开时如果第三方资源尚未完成加载，仍然可能等待；“提前加载”不等于任何网络下都保证秒开。源码不重置会话、不清 Cookie、不自动刷新页面。
+客服按钮继续使用 `$crisp.push(["do", "chat:open"])`，由 `site\assets\js\crisp-embed.js` 初始化官方命令队列并加载 `https://client.crisp.chat/l.js`。这个加载器只负责原生 SDK，没有 iframe 分支。三个页面已在 body 开头加载它，通常只需要替换 Website ID。
 
-#### 为什么当前不用原站的原生悬浮客服？以后在哪里改？
+#### 为什么以前在 Cloudflare 上打不开？
 
-2026-09-13 已做隔离验证：同一个 Website ID、同一份官方标准 SDK，本地能完整打开，当前 Pages 域名只转圈。进一步连接测试发现，Crisp 实时服务器对 Origin `https://aprapp-clone.pages.dev` 返回 HTTP 451，而对原站和本地允许连接。配置文件请求是 200，失败的是第三方实时连接；不是上传网站文件失败，也不是 ID 填错。限制来自 Crisp 或其上游链路的握手响应，具体服务侧规则仍需 Crisp 支持确认。不要通过删除聊天记录、清全部 Cookie 或关闭安全保护来试错。
+2026-09-13 的隔离验证显示：同一个 Website ID、同一份官方 SDK 在本地和原站可以完整打开，但在 `https://aprapp-clone.pages.dev` 一直转圈，实时连接握手返回 HTTP 451。Crisp 官方支持随后说明，共享 `*.pages.dev` 主机名因重复滥用被平台层限制，不能按单个 Website ID 解封。
 
-以后若想恢复原站的原生客服：
+所以以前失败的原因不是你的 ID，也不是原生代码；是 Cloudflare Pages 默认共享 `pages.dev` 域名对应的 Crisp/上游实时链路限制。这不表示所有 Cloudflare 服务或自定义域名都不能使用 Crisp。当前项目已经坚持使用官方原生 SDK：本地验收通过，Cloudflare 上应绑定自己的域名后再做客服正式验收。清 Cookie、重置聊天历史或关闭安全保护不能解决 HTTP 451。
 
-1. 先按本教程绑定你自己的域名，并在 Crisp 的 `Domain` 填入该域名；不要把 `pages.dev` 当成你自己的主域名填写。
-2. 在源码中打开 `site\assets\js\crisp-embed.js`。记事本或 VS Code 都可以。
-3. 按 `Ctrl+F` 搜索 `var integrationMode = "iframe";`。
-4. 只把引号里的 `iframe` 改成 `native`，整行变成 `var integrationMode = "native";`。三个 HTML 中的 Website ID 不变。
-5. 保存，提交到 GitHub，等 Cloudflare 自动部署成功后，从你自己的域名打开首页、套餐页、统计页，逐个点击客服按钮。应出现完整窗口和输入框；关闭后重开不应重新加载。
-6. 如果仍然转圈，改回 `iframe` 并重新提交，保留可用客服；联系 Crisp 支持检查该域名的 WebSocket 连接。自有域名不是已验证的万能修复。
-
-原生模式使用官方异步 `l.js`，自动指定当前域名存储 Cookie，只会加载一个客服实现。**采用模式开关时不要再粘贴另一份 Crisp 代码，也不要重新加 Tawk；直接粘贴法须按专门教程先移除旧接入标签。** Website ID 不是密码；客服 API 密钥、邮箱密码不能放进这些 HTML/JS 文件。完整诊断见 `REPORTS\CRISP_LOADING_DIAGNOSIS.md`。
+上线步骤是：先用 `pages.dev` 检查网页、资源和表单，再绑定自己的域名，在 Crisp 后台填同一个实际主机名，最后从该域名逐页打开客服。若自定义域名仍失败，记录 Network 中的状态码和时间，联系 Crisp 支持检查实时连接。完整说明见 `REPORTS\CRISP_LOADING_DIAGNOSIS.md`。
 
 > 重要：正式上线后不要随意更换 Website ID。修改同一 Crisp 工作区的名称、头像、欢迎语或主域名而保持 Website ID 不变，通常不会改变访客身份；换成另一个 Website ID 等同于换客服工作区，旧工作区历史不会自动迁移，老访客在新工作区可能显示为新访客，少数浏览器还可能暂时保留旧会话。如果业务要求跨工作区、跨域名或跨设备保持同一实名用户，必须有登录后台，并按 Crisp 官方方案接入 Identity Verification / Session Continuity；纯静态匿名站无法保证。
 
-替换后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；分别点击首页“咨询详情”、套餐页“Buy Now”和统计页“与在线客服聊天！”，应看到完整聊天窗口及“输入你的信息…”输入框。最后在你的 Crisp 收件箱确认新访客出现；如果要实际发送测试消息，消息内容应注明“部署测试”。
+部署后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；分别点击首页“咨询详情”、套餐页“Buy Now”和统计页“与在线客服聊天！”，应看到完整聊天窗口及“输入你的信息…”输入框。关闭后再打开一次，最后在你的 Crisp 收件箱确认新访客出现；如果要实际发送测试消息，消息内容应注明“部署测试”。
 
 如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `crisp-embed.js` 脚本标签，并把所有调用 `$crisp.push` 的按钮改成你的客服链接；确认不再需要后，才删除 `site\assets\js\crisp-embed.js`。
 
@@ -994,11 +988,12 @@ site\2020-statistics.html
 按下面顺序检查：
 
 1. 查看三个 HTML 文件中的 Website ID 是否完全一致，不能多空格或少字符。
-2. Crisp → Settings → Workspace Settings → Information → `Domain` 应只填写实际访问域名，例如 `aprapp-clone.pages.dev`，不要带 `https://`。
+2. Crisp → Settings → Workspace Settings → Information → `Domain` 应只填写正式访问域名，例如 `www.example.com`，不要带 `https://`。
 3. Crisp → Chatbox Settings → Security 中确认没有把聊天框锁到其他域名。
 4. Crisp → Chatbox Settings → Restrictions 中确认没有隐藏当前页面、国家、语言或 IP。
-5. 强制刷新页面，再点击页面内的“咨询详情”，等待 Crisp 加载并打开聊天窗口。
-6. 仍无反应时，用无痕窗口访问网站。如果无痕窗口正常，说明只是切换 Website ID 前遗留在这个浏览器里的旧会话；不要在网站代码中自动重置所有访客，也不要随意清空 Crisp 的全部封禁规则。只对受影响的测试浏览器单独清理站点数据即可。
+5. 在 Network 确认 `https://client.crisp.chat/l.js` 已加载；脚本加载成功后，再点击页面内的“咨询详情”。
+6. 如果地址是 `*.pages.dev`，窗口转圈且实时连接出现 HTTP 451 或 WebSocket 异常，应改用已绑定的自定义域名验收，不要反复清 Cookie 或更换 ID。
+7. 自定义域名仍无反应时，用无痕窗口复测。仍失败就记录实际域名、时间和状态码，交给 Crisp 支持检查。
 
 ### 视频打不开
 
@@ -1022,7 +1017,7 @@ site\assets\mp4\aprapp-video.mp4
 - [ ] 手机、平板、电脑布局都已检查。
 - [ ] 图片、字体、视频和文案具有使用授权。
 - [ ] 隐私政策说明了客服、分析和表单数据用途。
-- [ ] `pages.dev` 地址验收通过后才绑定正式域名。
+- [ ] `pages.dev` 已完成网页和表单检查；自定义域名已完成原生 Crisp 打开、关闭、重开和收发验收。
 - [ ] 页面公开 Telegram 与后台 `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` 已分别配置。
 - [ ] 页面公开邮箱与后台 Resend 收发邮箱已分别配置。
 - [ ] Network 中不再请求原站域名、原 Crisp/Tawk 或原追踪标识。
