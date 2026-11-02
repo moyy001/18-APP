@@ -1,26 +1,62 @@
 (function ($) {
     "use strict";
-    /**swiper slider **/
-    var swiper = new Swiper('.swiper-container', {
+    /**swiper slider: keep the dark canvas and do not start a browser image drag. **/
+    var featureSlider = $('#about .swiper-container');
+    featureSlider.find('img').attr('draggable', 'false');
+    featureSlider.on('dragstart', function (event) { event.preventDefault(); });
+    var swiper = new Swiper('#about .swiper-container', {
         effect: 'coverflow',
         loop: true,
         centeredSlides: true,
         slidesPerView: 2,
         initialSlide: 1,
+        speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420,
+        grabCursor: true,
+        threshold: 6,
+        touchAngle: 35,
+        longSwipesRatio: 0.25,
+        touchMoveStopPropagation: false,
         disableAutoResize: false,
         keyboardControl: true,
-        mousewheelControl: true,
-        lazyLoading: true,
+        mousewheelControl: false,
+        mousewheelForceToAxis: true,
+        mousewheelInvert: true,
+        lazyLoading: false,
+        preloadImages: true,
+        updateOnImagesReady: true,
         preventClicks: true,
         preventClicksPropagation: true,
         coverflow: {
             rotate: 0,
             stretch: 0,
-            depth: 300,
-            modifier: 2,
-            slideShadows: true
+            depth: 100,
+            modifier: 1,
+            slideShadows: false
         }
     });
+
+    /** Feature carousel: deliberate horizontal gestures only, never vertical scroll or pinch zoom. **/
+    var featureWheelDistance = 0, featureWheelDirection = 0, featureWheelLocked = false, featureWheelTimer;
+    if (featureSlider[0]) featureSlider[0].addEventListener('wheel', function (event) {
+        if (event.ctrlKey || event.metaKey) return;
+        var unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? featureSlider[0].clientWidth : 1;
+        var dx = event.deltaX * unit, dy = event.deltaY * unit;
+        if (Math.abs(dx) <= Math.abs(dy)) return;
+        if (event.cancelable) event.preventDefault();
+        window.clearTimeout(featureWheelTimer);
+        featureWheelTimer = window.setTimeout(function () {
+            featureWheelDistance = 0; featureWheelDirection = 0; featureWheelLocked = false;
+        }, 180);
+        if (featureWheelLocked) return;
+        var direction = dx > 0 ? 1 : -1;
+        if (featureWheelDirection !== direction) featureWheelDistance = 0;
+        featureWheelDirection = direction;
+        featureWheelDistance += dx;
+        if (Math.abs(featureWheelDistance) < 48) return;
+        featureWheelLocked = true;
+        if (swiper.animating) return;
+        if (direction > 0) swiper.slideNext(); else swiper.slidePrev();
+    }, { passive: false });
     /**owlCarousel slider **/
     $('.mobile-slider').owlCarousel({
         loop: true,

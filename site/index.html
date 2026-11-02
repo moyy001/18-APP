@@ -18,9 +18,12 @@
         <link rel="stylesheet" href="assets/plugins/dist/css/plugins.min.css" />
         <!-- Main Template CSS -->
         <link rel="stylesheet" href="assets/css/main.css" id="zero_color" />
-    </head>
+    <link rel="stylesheet" href="assets/css/modern-ui.css?v=ui-finish-20261101b">
+    <link rel="stylesheet" href="assets/css/admin-demos.css">
+    <link rel="stylesheet" href="assets/css/home-sections.css?v=demo-cta-spacing-20261102">
+</head>
 
-    <body class="transparent-header" data-spy="scroll" data-offset="75" data-target="#navbarCollapse">
+    <body class="apr-modern apr-home transparent-header" data-spy="scroll" data-offset="75" data-target="#navbarCollapse">
         <!-- Loader -->
         <div id="preloader"></div>
         <script data-cfasync="false">window.CRISP_WEBSITE_ID = "08441863-8c02-4e0a-8c29-ad0b0dc1e03b";</script>
@@ -29,32 +32,7 @@
         <!-- Main Wrap -->
         <div class="wrap">
             <!-- Header -->
-            <header class="header">
-                <!-- Navbar -->
-                <nav class="navbar navbar-expand-lg navbar-sticky">
-                    <div class="container">
-                        <a class="navbar-brand" href="index.html"><img class="img-fluid" src="assets/images/logo1.webp" alt="APRIL四月 - APP定制开发"></a>
-                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarCollapse">
-                            <ul class="navbar-nav ml-auto mr-auto">
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#home">首页</a></li>
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#about">关于</a></li>
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#features">特色</a></li>
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#screenshorts">应用截图</a></li>
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#team">团队</a></li>
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#testimonial">市场分析</a></li>
-                                <li class="nav-item"><a class="nav-link" data-scroll href="#contact">联系我们</a></li>
-                            </ul>
-                            <a href="premium/index.html" class="btn btn-light btn-rounded d-none d-lg-block">立刻定制</a>
-                        </div>
-                    </div>
-                </nav>
-                <!-- End Navbar -->
-            </header>
+            <header class="apr-site-header"><div class="apr-nav-inner"><a class="apr-nav-brand" href="#home" aria-label="APRIL首页"><img src="assets/images/logo1.webp" alt="APRIL" width="140" height="32"></a><button class="apr-nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-controls="apr-nav-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="apr-nav-menu" id="apr-nav-menu" aria-label="主导航"><ul class="apr-nav-list"><li><a class="apr-nav-link" data-apr-section="home" href="#home">首页</a></li><li><a class="apr-nav-link" data-apr-section="about" href="#about">产品功能</a></li><li><a class="apr-nav-link" data-apr-section="resource-demo" href="#resource-demo">后台演示</a></li><li><a class="apr-nav-link" data-apr-section="pricing" href="#pricing">版本价格</a></li><li><a class="apr-nav-link" data-apr-section="faq" href="#faq">常见问题</a></li><li><a class="apr-nav-link" data-apr-section="blogs" href="#blogs">更新公告</a></li><li><a class="apr-nav-link" data-apr-section="contact" href="#contact">联系我们</a></li></ul><a class="apr-nav-cta" href="premium/">立刻定制</a></nav></div></header>
             <!-- End Header -->
             <!-- Section main banner -->
             <section id="home" class="parallax-fixed main-banner" data-stellar-background-ratio="0.5">
@@ -66,7 +44,7 @@
                                     <h1  class="text-white text-capitalize strong mt-0">为您开发成人APP软件</h1>
                                     <p class="lead text-white">打造专属您自己的成人手机APP，成功运营经验，加密支付通道，确保资金安全，一站式保姆维护服务，让您轻松月入百万。</p>
                                     <button class="btn btn-light btn-xl btn-rounded mr-md-4 mb-4 mb-md-0 align-top" onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])">咨询详情</button>
-                                    <a href="#testimonial" class="btn btn-outline-light btn-xl btn-rounded mb-4 mb-md-0 align-top">市场分析</a>
+                                    <a href="#resource-demo" class="btn btn-outline-light btn-xl btn-rounded mb-4 mb-md-0 align-top">查看演示</a>
                                 </div>
                                 <div class="col-md-4 col-lg-3 col-xl-4 text-center text-md-left ml-auto wow fadeInRight" data-wow-duration=".2s" data-wow-delay=".1s">
                                     <img class="img-fluid" src="assets/images/mobile-4.webp" alt="APP手机演示效果" />
@@ -136,13 +114,13 @@
             </section>
             <!-- End Section App Feature -->
             <!-- Section About -->
-            <section id="about" class="bg-primary">
+            <section id="about" class="bg-primary apr-intro-overview">
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-8 ml-auto mr-auto text-center text-white wow fadeInUp" data-wow-duration=".2s" data-wow-delay=".1s">
                             <h2 class="text-white text-uppercase">定制App重点功能简介</h2>
-                            <p>我们为您开发定制成人APP，拥有10种以上创收功能，完善的会员及VIP体系，会员推广分享佣金系统，付费视频观看及VIP会员观看频道，炮友及外围女约P打赏功能，网友自拍打赏互动系统，最新最流行的成人APP所有功能，汇聚一体。精细化运营、栏位规则推荐、个性化智能互动等方式，实现高时效性的触达，提升用户体验的同时会员付费转化率平均高达85%以上。
-                            </p>
+                            <p class="apr-intro-copy">会员与 VIP 权限、内容付费、推广佣金及互动功能，均可按运营需求配置。</p><details class="apr-intro-disclosure"><summary>查看功能详情</summary><div class="apr-intro-full"><p>我们为您开发定制成人APP，拥有10种以上创收功能，完善的会员及VIP体系，会员推广分享佣金系统，付费视频观看及VIP会员观看频道，炮友及外围女约P打赏功能，网友自拍打赏互动系统，最新最流行的成人APP所有功能，汇聚一体。精细化运营、栏位规则推荐、个性化智能互动等方式，实现高时效性的触达，提升用户体验的同时会员付费转化率平均高达85%以上。
+                            </p></div></details>
                         </div>
                     </div>
                     <div class="row align-items-center">
@@ -153,8 +131,6 @@
                                     <div data-page-number="2" class="swiper-slide"><img src="assets/images/appscreen2.webp" class="img-fluid" alt="" loading="lazy" /></div>
                                     <div data-page-number="3" class="swiper-slide"><img src="assets/images/appscreen3.webp" class="img-fluid" alt="" loading="lazy" /></div>
                                     <div data-page-number="4" class="swiper-slide"><img src="assets/images/appscreen4.webp" class="img-fluid" alt="" loading="lazy" /></div>
-									<div data-page-number="5" class="swiper-slide"><img src="assets/images/appscreen5.webp" class="img-fluid" alt="" loading="lazy" /></div>
-                                    <div data-page-number="6" class="swiper-slide"><img src="assets/images/appscreen6.webp" class="img-fluid" alt="" loading="lazy" /></div>
                                     <div data-page-number="7" class="swiper-slide"><img src="assets/images/appscreen7.webp" class="img-fluid" alt="" loading="lazy" /></div>
                                     <div data-page-number="8" class="swiper-slide"><img src="assets/images/appscreen8.webp" class="img-fluid" alt="" loading="lazy" /></div>
                                 </div>
@@ -165,10 +141,10 @@
 
                         <div class="col-lg-6 ml-auto text-white wow zoomIn" data-wow-duration=".3s" data-wow-delay=".2s">
                             <h3 class="text-tertiary text-center text-lg-left">成人APP运营维护，您自身的安全是最重要的基本原则</h3>
-                            <p class="text-center text-lg-left">我们为您提供稳定的全球加速服务器，国内浏览不卡顿，4K高清AV视频流畅，SSL/TLS加密传输确保信息安全，层层加密的网络安全维护，支付提现系统的稳定性、保密性、加密程度是我们最重要优势之一。确保您在安全稳定的运营属于自己的成人APP的同时，做到收入安全到账，您的个人信息完全隐形。
-                            </p>
+                            <p class="text-center text-lg-left apr-intro-copy">提供服务器维护、全球加速、加密传输与支付配置支持，协助处理日常运营中的技术问题。</p><details class="apr-intro-disclosure"><summary>了解运营维护说明</summary><div class="apr-intro-full"><p>我们为您提供稳定的全球加速服务器，国内浏览不卡顿，4K高清AV视频流畅，SSL/TLS加密传输确保信息安全，层层加密的网络安全维护，支付提现系统的稳定性、保密性、加密程度是我们最重要优势之一。确保您在安全稳定的运营属于自己的成人APP的同时，做到收入安全到账，您的个人信息完全隐形。
+                            </p></div></details>
                             <div class="text-center text-lg-left">
-                                <p><a href="#screenshorts" class="btn btn-cta btn-lg">APP SCREENSHOTS</a></p>
+                                <p><a href="#screenshorts" class="btn btn-cta btn-lg">查看 APP 界面</a></p>
                             </div>
                         </div>
                     </div>
@@ -280,7 +256,9 @@
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-lg-6 ml-auto ml-auto wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
-                            <img class="img-fluid" src="assets/images/Rear-stand-3.webp" alt="" loading="lazy" />
+                            <div id="resource-demo" class="apr-admin-demo-root" data-admin-demo="resource" tabindex="-1" aria-label="资源管理交互演示">
+                                <img class="img-fluid" src="assets/images/Rear-stand-3.webp" alt="" loading="lazy" />
+                            </div>
                         </div>
                         <div class="col-lg-6 ml-auto mr-auto wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                             <h2 class="text-capitalize h1">强大的资源管理后台</h2>
@@ -293,7 +271,7 @@
                                 <i class="lnr lnr-magic-wand"></i>
                                 <p>可对图文和视频内容进行标记、提示、推荐、专栏、特殊性、备注等相关操作。炮友板块模仿朋友圈模式，会员可自拍上传1-9张分组图片和信息，并对相关内容进行收费和等级观看控制，支持会员上传自拍图获得其他网友打赏，极大的丰富了APP内容资源，提高会员之间的互动性，会员在APP消费同时也可上传图文视频创收。</p>
                             </div>
-                            <p><a href="#" class="btn btn-primary btn-lg">实时更新资源</a></p>
+                            <p><a href="#resource-demo" class="btn btn-primary btn-lg">体验资源管理</a></p>
                         </div>
                     </div>
                 </div>
@@ -305,7 +283,9 @@
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-lg-6 ml-auto order-md-2 wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
-                            <img class="img-fluid" src="assets/images/Rear-stand-2.webp" alt="" loading="lazy" />
+                            <div id="member-demo" class="apr-admin-demo-root" data-admin-demo="member" tabindex="-1" aria-label="会员管理交互演示">
+                                <img class="img-fluid" src="assets/images/Rear-stand-2.webp" alt="" loading="lazy" />
+                            </div>
                         </div>
                         <div class="col-lg-6 mr-auto text-left text-lg-right order-md-1 wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                             <h2 class="text-capitalize h1">完善的VIP会员管理体系</h2>
@@ -318,7 +298,7 @@
                                 <i class="lnr lnr-six-dots"></i>
                                 <p>会员推广功能，可实现后台开启或关闭，推广活动广告图设置，投稿和销售订单数量、每日签到、固定签到奖励、提现、提交工单、工单图片上传等功能。推广消费提成百分比设置，一二三级推广消费提成及网友上传内容作者提成。</p>
                             </div>
-                            <p><a href="#" class="btn btn-primary btn-lg">及时掌握会员信息</a></p>
+                            <p><a href="#member-demo" class="btn btn-primary btn-lg">体验会员管理</a></p>
                         </div>
                     </div>
                 </div>
@@ -329,7 +309,9 @@
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-lg-6 ml-auto ml-auto wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
-                            <img class="img-fluid" src="assets/images/Rear-stand-1.webp" alt="" loading="lazy" />
+                            <div id="payment-demo" class="apr-admin-demo-root" data-admin-demo="payment" tabindex="-1" aria-label="支付配置交互演示">
+                                <img class="img-fluid" src="assets/images/Rear-stand-1.webp" alt="" loading="lazy" />
+                            </div>
                         </div>
                         <div class="col-lg-6 ml-auto mr-auto wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                             <h2 class="text-capitalize h1">安全的在线支付平台</h2>
@@ -342,7 +324,7 @@
                                 <i class="lnr lnr-link-one"></i>
                                 <p>安全稳定支付渠道，确保管理者信息安全，资金管理安全，稳定多样性的支付渠道选择，随时更换，方便快捷，可靠性极高。</p>
                             </div>
-                            <p><a href="#" class="btn btn-primary btn-lg">多层加密安全稳定</a></p>
+                            <p><a href="#payment-demo" class="btn btn-primary btn-lg">体验支付配置</a></p>
                         </div>
                     </div>
                 </div>
@@ -498,7 +480,7 @@
                                 <div class="owl-carousel owl-theme owl-testimonials-full">
 								    <!--/testimonial-->
                                     <div class="item text-center text-md-left">
-                                        <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-1.webp" alt="" loading="lazy" /></p>
+                                        <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-1.webp?v=market-original-20261101" alt="" loading="lazy" width="1983" height="793" loading="lazy" decoding="async" /></p>
                                         <div class="testimonial-full">
                                             <p class="lead-testimonial">人类大脑对于色情的兴奋程度与海洛因类似，在特定情况下极具渴望甚至完全被这种情绪所左右。很多时候，数据就是这么简单，清清楚楚的放在那里，任你蹂躏，但是如何用得漂亮，那就需要对数据对用户的潜心研究。请允许我们向一位真正的色情数据专家致敬，Jon Millward。</p>
                                             <h5 class="mb-0 text-white">Alfred Kinsey</h5>
@@ -507,7 +489,7 @@
                                     </div>
                                     <!--/testimonial-->
                                     <div class="item text-center text-md-left">
-                                        <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-2.webp" alt="" loading="lazy" /></p>
+                                        <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-2.webp?v=market-original-20261101" alt="" loading="lazy" width="1983" height="793" loading="lazy" decoding="async" /></p>
                                         <div class="testimonial-full">
                                             <p class="lead-testimonial">所有成人内容几乎都有在手机移动端应用中体现。移动应用由于私有性更强，几乎是完美匹配成人内容的各种模式。特殊是约炮一夜情等寻芳体验，让手机客户端上的成人APP上更是发挥的淋漓尽致。且移动应用更容易躲过监管，风险更小。再加上各种线上支付模式也让相关的地下成人产业环境变得更便捷。由于用户体验的更加优越，也让手机端成人APP的变现得到了非常惊人的发展空间。</p>
                                             <h5 class="mb-0 text-white">Jon Millward</h5>
@@ -516,7 +498,7 @@
                                     </div>
                                     <!--/testimonial-->
                                     <div class="item text-center text-md-left">
-                                       <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-3.webp" alt="" loading="lazy" /></p>
+                                       <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-3.webp?v=market-original-20261101" alt="" loading="lazy" width="1983" height="793" loading="lazy" decoding="async" /></p>
                                         <div class="testimonial-full">
                                             <p class="lead-testimonial">成人APP运营一般有几种直接的变现方式：会员制、AV影片、一夜情模式、裸聊、广告收入等。会员制可能大家都很了解，把一些高质量内容做成会员收费内容，一般按月收费。对于内容来说，来源也会有上游产业链，但是一般由于成人APP的特殊性，很多人愿意分享，从而导致了内容成本较低，传播速度几何式增长，几乎不用做宣传。所以对于优化好的成人APP来说，会员制是一种要比流量分发盈利水平高出很多的盈利方式。</p>
                                             <h5 class="mb-0 text-white">Chris Taggart</h5>
@@ -525,7 +507,7 @@
                                     </div>
                                     <!--/testimonial-->
 									<div class="item text-center text-md-left">
-                                       <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-4.webp" alt="" loading="lazy" /></p>
+                                       <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-4.webp?v=market-original-20261101" alt="" loading="lazy" width="1983" height="793" loading="lazy" decoding="async" /></p>
                                         <div class="testimonial-full">
                                             <p class="lead-testimonial">据2024年Pornhub发布的绘制地图显示，虽然Pornhub在中国无法正常观看，但中国网民在Pornhub上观看成人视频却是最长的，达到14分34秒，超过美国的10分17秒。而根据时间排名，北京网民16分29秒，上海15分58秒，香港11分14秒。据以色列一家市场调研公司SimilarWeb的报告显示，保守国家在对成人内容的人均访问数据要远高于开放国家，尤其中国名列前茅，美国、加拿大、荷兰等国家反而垫底。话说“饱暖思淫欲”，成人内容行业就宛如“野火烧不尽、春风吹又生”，甚至还有媒体报道，色情行业是世上最赚钱的行业。</p>
                                             <h5 class="mb-0 text-white">Kevin O'Connor</h5>
@@ -534,7 +516,7 @@
                                     </div>
                                     <!--/testimonial-->
 									<div class="item text-center text-md-left">
-                                       <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-5.webp" alt="" loading="lazy" /></p>
+                                       <p class="mb-0"><img class="img-fluid" src="assets/images/MarketAnalysis-5.webp?v=market-original-20261101" alt="" loading="lazy" width="1983" height="793" loading="lazy" decoding="async" /></p>
                                         <div class="testimonial-full">
                                             <p class="lead-testimonial">在一天中的任何一秒都有多达3000万的访问者通过手机APP观看成人内容。这意味着在你看到这里的时候有大约3000万的访问者正在浏览成人APP，而同一时间有560万人正在为新的内容支付费用。上面图表在中国每年2368亿的成人内容消费，也只是冰山一角，由于私密性大部分数据未曾统计到。而更让其他APP相形见绌的是，用户停留在成人APP的时间是停留在非成人APP的时间5倍。没有数据证明，一个成人APP是不赚钱的。只是赚的多少而已，这完全取决于经营者是否用心。</p>
                                             <h5 class="mb-0 text-white">Stevenwei</h5>
@@ -547,10 +529,36 @@
                         </div>
                     </div>
                 </div>
+            <style id="apr-market-original-layout">
+body.apr-home #testimonial .lead-testimonial { font-size:16px; line-height:1.9; }
+body.apr-home #testimonial .item > p > img { border-radius:0; }
+@media (prefers-reduced-motion: reduce) {
+  body.apr-home #testimonial .owl-height { transition:none; }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var element = document.querySelector('#testimonial .owl-testimonials-full');
+    if (!element || !window.jQuery) return;
+    var carousel = window.jQuery(element).data('owl.carousel');
+    if (!carousel || !carousel._plugins.autoHeight) return;
+    carousel.options.autoHeight = true;
+    carousel.settings.autoHeight = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        carousel.options.smartSpeed = 0;
+        carousel.settings.smartSpeed = 0;
+    }
+    var fit = function () { carousel._plugins.autoHeight.update(); };
+    element.querySelectorAll('img').forEach(function (image) {
+        image.addEventListener('load', fit, { once:true });
+    });
+    fit();
+}, { once:true });
+</script>
             </section>
             <!-- TESTIMONIAL END -->
             <!-- Section Pricing Table -->
-            <section class="pricing-section">
+            <section id="pricing" class="pricing-section">
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-8 ml-auto mr-auto text-center">
@@ -562,8 +570,8 @@
                         <div class="col-lg-4 mb-4">
                             <div class="price-box wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                                 <div class="price-header">
-                                    <h3 class="text-uppercase">基础版<br>Basic</h3>
-                                    <h1>₮10880U</h1>
+                                    <h3 class="text-uppercase">基础版<br><span class="plan-code">Basic</span></h3>
+                                    <h1>10880<span class="price-unit">U</span></h1>
                                     <p class="text-uppercase">EVERLASTING</p>
                                 </div>
                                 <ul class="list-unstyled price-features">
@@ -576,7 +584,7 @@
                                     <li>APP下载宣传页设计制作</li>
                                 </ul>
                                 <div class="price-footer">
-                                    <a href="premium/index.html" class="btn btn-primary btn-xl btn-rounded">learn more</a>
+                                    <a href="premium/index.html" class="btn btn-primary btn-xl btn-rounded">查看方案</a>
                                 </div>
                             </div>
                         </div>
@@ -585,8 +593,8 @@
                             <div class="price-box best-plan text-white wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                                 <div class="price-header">
 
-                                    <h3 class="text-uppercase">标准版<br>Standard</h3>
-                                    <h1>₮15360U</h1>
+                                    <h3 class="text-uppercase">标准版<br><span class="plan-code">Standard</span></h3>
+                                    <h1>15360<span class="price-unit">U</span></h1>
                                     <p class="text-uppercase">EVERLASTING</p>
                                 </div>
                                 <ul class="list-unstyled price-features">
@@ -599,7 +607,7 @@
 									<li>支付渠道搭建调试</li>
                                 </ul>
                                 <div class="price-footer">
-                                    <a href="premium/index.html" class="btn btn-light btn-xl btn-rounded">learn more</a>
+                                    <a href="premium/index.html" class="btn btn-light btn-xl btn-rounded">查看方案</a>
                                 </div>
                             </div>
                         </div>
@@ -608,8 +616,8 @@
                             <div class="price-box wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
                                 <div class="price-header">
 
-                                    <h3 class="text-uppercase">终极版<br>Premium</h3>
-                                    <h1>₮20160U</h1>
+                                    <h3 class="text-uppercase">终极版<br><span class="plan-code">Premium</span></h3>
+                                    <h1>20160<span class="price-unit">U</span></h1>
                                     <p class="text-uppercase">EVERLASTING</p>
                                 </div>
                                 <ul class="list-unstyled price-features">
@@ -622,7 +630,7 @@
 									<li>7*24小时技术及维护服务3年</li>
                                 </ul>
                                 <div class="price-footer">
-                                    <a href="premium/index.html" class="btn btn-primary btn-xl btn-rounded">learn more</a>
+                                    <a href="premium/index.html" class="btn btn-primary btn-xl btn-rounded">查看方案</a>
                                 </div>
                             </div>
                         </div>
@@ -632,73 +640,54 @@
             </section>
             <!-- End Pricing Table -->
             <!-- Section FAQs -->
-            <section class="bg-light">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-8 ml-auto mr-auto text-center">
-                            <h2 class="text-uppercase">常见问题解答</h2>
-                            <p>软硬件服务内容较多，过程较为复杂，我们无法在网站上阐述所有操作流程和客户问题。以下是客户比较关心的常见若干问题，如您需要更深层了解具体方案，请联系我们在线客服。
+            <section id="faq" class="apr-refresh-section apr-refresh-faq" aria-labelledby="apr-faq-title">
+  <div class="container apr-refresh-faq-grid">
+    <div class="apr-refresh-faq-intro">
+      <span class="apr-refresh-eyebrow">常见问题</span>
+      <h2 id="apr-faq-title">常见问题解答</h2>
+      <p>软硬件服务内容较多，过程较为复杂，我们无法在网站上阐述所有操作流程和客户问题。以下是客户比较关心的常见若干问题，如您需要更深层了解具体方案，请联系我们在线客服。
                             </p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-6 mr-auto wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
-                            <img class="img-fluid" src="assets/images/phone-safe1.webp" alt="APP安全支付演示" loading="lazy" />
-                        </div>
-                        <div class="col-lg-6 ml-auto wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
-                            <div class="accordion panel-group" id="faq">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <a data-toggle="collapse" data-parent="#faq" aria-expanded="true" href="#collapse2">有哪些支付方式？三种版本具体有什么区别？</a>
-                                    </div>
-                                    <div class="collapse show" id="collapse2" style="">
-                                        <div class="card-body">
-                                            <p>为双方安全考虑，也为我们能长期为您提供可靠的服务，我们仅支持比特币BTC支付购买程序，不懂比特币支付的请联系管理员协助您解决。
+      <a class="apr-refresh-text-link" href="#contact">联系咨询 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="apr-refresh-faq-list">
+      <details class="apr-refresh-faq-item" id="collapse2" name="apr-faq-question" open>
+        <summary><span>有哪些支付方式？三种版本具体有什么区别？</span><span class="apr-refresh-disclosure-icon" aria-hidden="true"></span></summary>
+        <div class="apr-refresh-faq-answer"><p>为双方安全考虑，也为我们能长期为您提供可靠的服务，我们仅支持比特币BTC支付购买程序，不懂比特币支付的请联系管理员协助您解决。
 											三个版本内容较多，以上也只是简单描述，具体内容，请联系管理员获取PDF文件，可了解最为详细的服务内容。
-											</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="card-header"> <a data-toggle="collapse" data-parent="#faq" aria-expanded="false" href="#collapse3" class="collapsed">运营过程中是否会被封IP，导致国内用户无法使用APP？</a></div>
-                                    <div class="collapse" id="collapse3">
-                                        <div class="card-body">
-                                            <p>目前数据看，国内成人APP会员超过10万，覆盖面和影响力较广的才会引起有关部门重视，从而封锁APP的IP访问国内网络。起初6个月的运营，非常小几率遇到这种情况。<br>						一旦出现IP封锁情况，程序自带IP检测功能，1秒内自动切换备用IP，采取IP轮播模式，不影响APP国内正常访问。同时APP本身安全机制完善，通信IP已做好加密和隐藏，除非动用顶级黑客否则很难探知APP通信。</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="card-header"><a data-toggle="collapse" data-parent="#faq" aria-expanded="false" href="#collapse4" class="collapsed">APP的营收资金，如何安全到达我的账户?</a></div>
-                                    <div class="collapse" id="collapse4">
-                                        <div class="card-body">
-                                            <p>我们有自己运营的支付系统，支付通道层层加密，进行多次伪装，完全不存在资金风险。确保您的收入安全到达您私人账户，您也可选择其他任意支付系统，我们将为您提供技术支持。具体方式，需购买程序后，详细为您阐述。</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+											</p></div>
+      </details>
+      <details class="apr-refresh-faq-item" id="collapse3" name="apr-faq-question">
+        <summary><span>运营过程中是否会被封IP，导致国内用户无法使用APP？</span><span class="apr-refresh-disclosure-icon" aria-hidden="true"></span></summary>
+        <div class="apr-refresh-faq-answer"><p>目前数据看，国内成人APP会员超过10万，覆盖面和影响力较广的才会引起有关部门重视，从而封锁APP的IP访问国内网络。起初6个月的运营，非常小几率遇到这种情况。<br>						一旦出现IP封锁情况，程序自带IP检测功能，1秒内自动切换备用IP，采取IP轮播模式，不影响APP国内正常访问。同时APP本身安全机制完善，通信IP已做好加密和隐藏，除非动用顶级黑客否则很难探知APP通信。</p></div>
+      </details>
+      <details class="apr-refresh-faq-item" id="collapse4" name="apr-faq-question">
+        <summary><span>APP的营收资金，如何安全到达我的账户?</span><span class="apr-refresh-disclosure-icon" aria-hidden="true"></span></summary>
+        <div class="apr-refresh-faq-answer"><p>我们有自己运营的支付系统，支付通道层层加密，进行多次伪装，完全不存在资金风险。确保您的收入安全到达您私人账户，您也可选择其他任意支付系统，我们将为您提供技术支持。具体方式，需购买程序后，详细为您阐述。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
             <!-- End FAQs -->
             <!-- Section Download App -->
-            <section class="bg-white">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-8 ml-auto mr-auto text-center wow fadeIn" data-wow-duration=".4s" data-wow-delay=".2s">
-                            <h5>Now Available On</h5>
-                            <h2 class="text-uppercase">下载演示版(香蕉视频)APP</h2>
-                            <p>演示版(香蕉视频)功能和正式版相同，不同之处在于演示版内的数据仅作为测试使用，也可以理解为初始版，APP内容在您的程序测试上线后陆续添加和更新。
+            <section id="download" class="apr-refresh-section apr-refresh-download" aria-labelledby="apr-download-title">
+  <div class="container apr-refresh-download-grid">
+    <div class="apr-refresh-download-copy">
+      <span class="apr-refresh-eyebrow">产品体验</span>
+      <h2 id="apr-download-title">下载演示版(香蕉视频)APP</h2>
+      <p>演示版(香蕉视频)功能和正式版相同，不同之处在于演示版内的数据仅作为测试使用，也可以理解为初始版，APP内容在您的程序测试上线后陆续添加和更新。
                             </p>
-                            <p><a href="https://app.aprapp.org" target="_blank" rel="noopener noreferrer"><img src="assets/images/google-play.webp" alt="Google Play 下载" class="img-fluid mr-md-3 mb-3" width="180" loading="lazy" /></a>
-                                <a href="https://app.aprapp.org" target="_blank" rel="noopener noreferrer"><img class="img-fluid mb-3" width="180" src="assets/images/app-store.webp" alt="App Store 下载" loading="lazy" /></a></p>
-                            <p class="mb-0"><img class="img-fluid" src="assets/images/app-screen.webp" alt="演示版APP界面截图" loading="lazy" /></p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </section>
+      <div class="apr-refresh-download-actions">
+        <a class="apr-refresh-primary-link" href="https://app.aprapp.org" target="_blank" rel="noopener noreferrer">体验演示版 <span aria-hidden="true">↗</span></a>
+        <a class="apr-refresh-domain-link" href="https://app.aprapp.org" target="_blank" rel="noopener noreferrer">app.aprapp.org <span aria-hidden="true">↗</span></a>
+      </div>
+      
+    </div>
+    <figure class="apr-refresh-download-preview">
+      <div class="apr-refresh-screen-frame"><img src="assets/images/appscreen-7.webp" width="600" height="1289" loading="lazy" alt="现有演示版账户中心页面截图" /></div>
+      <figcaption>现有演示界面 · 账户中心</figcaption>
+    </figure>
+  </div>
+</section>
             <!-- End Download App -->
             <!-- Section CTA -->
             <section class="cta bg-primary text-white">
@@ -716,206 +705,50 @@
             </section>
             <!-- End CTA -->
             <!-- Section Blogs -->
-            <section id="blogs">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-8 ml-auto mr-auto text-center">
-                            <h2 class="text-uppercase">近期APP功能更新日志</h2>
-                            <p>为了更好的使用体验，我们从视觉、交互、性能等方面对管理者功能进行了全方位升级。</p>
-                        </div>
-                    </div>
-                    <div class="blog-slider center-align owl-carousel owl-theme">
-                        <div class="item">
-                            <div class="post-block">
-                                <a href="#">
-                                    <img class="img-fluid w-100" src="assets/images/Rounded-Rectangle-35.webp" alt="" loading="lazy" />
-                                </a>
-                                <div class="post-meta">
-                                    <ul class="list-inline mb-0">
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-user" aria-hidden="true"></i>ChingLun Lin</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-calendar"></i> 21 Feb. 2025</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-comments"></i> 27 Comments</a></li>
-                                    </ul>
-                                </div>
-                                <h6 class="mb-3 mt-3"><a href="#">优化功能，修复已发现bug</a></h6>
-                                <p>1.【后台】用户数据备份，支持对用户信息的备份；2.固定全局所有弹窗的顶部操作栏；3.优化全局创建的反馈信息，并支持打开刚创建的内容；4.项目内可编辑数据源，支持手动排序；5.个人维度下的OKR，目标字段支持导出；6.信息删除后，将会通知管理员；</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="post-block">
-                                <a href="#">
-                                    <img class="img-fluid w-100" src="assets/images/Rounded-Rectangle-352.webp" alt="" loading="lazy" />
-                                </a>
-                                <div class="post-meta">
-                                    <ul class="list-inline mb-0">
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-user" aria-hidden="true"></i>Jack Wills</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-calendar"></i> 18 Mar. 2025</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-comments"></i> 36 Comments</a></li>
-                                    </ul>
-                                </div>
-                                <h6 class="mb-3 mt-3"><a href="#">修复部分bug</a></h6>
-                                <p>1. 修复了全局视图新建子分组、子分组项目过滤无效的问题；2. 修复了圈子板块，无点击数统计问题；3.修复了视频点赞按钮偏移问题和安全级别不生效的问题；4. 修复了后台管理-视频管理，除“其他”外的按钮不展示的问题；</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="post-block">
-                                <a href="#">
-                                    <img class="img-fluid w-100" src="assets/images/Rounded-Rectangle-353.webp" alt="" loading="lazy" />
-                                </a>
-                                <div class="post-meta">
-                                    <ul class="list-inline mb-0">
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-user" aria-hidden="true"></i>Lvy Hsueh</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-calendar"></i> 26 Apr. 2025</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-comments"></i> 32 Comments</a></li>
-                                    </ul>
-                                </div>
-                                <h6 class="mb-3 mt-3"><a href="#">新增若干会员互动功能</a></h6>
-                                <p>一、1.新增VIP会员支付自定义功能；2.新增普通会员登陆验证功能；3.新增游客观看权限功能；二、优化：1.导航重构突出项目，将其他板块收起；2.消息通知由全屏式，改为弹窗式；3.支付安全通道第3次优化；</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="post-block">
-                                <a href="#">
-                                    <img class="img-fluid w-100" src="assets/images/Rounded-Rectangle-351.webp" alt="" loading="lazy" />
-                                </a>
-                                <div class="post-meta">
-                                    <ul class="list-inline mb-0">
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-user" aria-hidden="true"></i>ChingLun Lin</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-calendar"></i> 21 June. 2025</a></li>
-                                        <li class="list-inline-item"><a href="#"><i class="fa fa-comments"></i> 16 Comments</a></li>
-                                    </ul>
-                                </div>
-                                <h6 class="mb-3 mt-3"><a href="#">优化图片显示若干问题</a></h6>
-                                <p>1.迭代-圈子板块视图中，现在不会随打赏向上滚动而消失了；2.单个用户组图数量上限从90优化为450；3.更新直播版块</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
+            <section id="blogs" class="apr-refresh-section apr-refresh-updates apr-updates-journal apr-updates-panel" aria-labelledby="apr-updates-title"><div class="container"><header class="apr-release-panel-heading"><h2 id="apr-updates-title">更新公告</h2></header><div class="apr-release-panel"><details class="apr-release-record" name="apr-release-records" id="apr-release-2025-06-21" open><summary><time datetime="2025-06-21">21 June. 2025</time><span class="apr-release-name">优化图片显示若干问题</span><svg class="apr-release-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="apr-release-body"><ol class="apr-update-lines"><li>1.迭代-圈子板块视图中，现在不会随打赏向上滚动而消失了；</li><li>2.单个用户组图数量上限从90优化为450；</li><li>3.更新直播版块</li></ol></div></details>
+<details class="apr-release-record" name="apr-release-records" id="apr-release-2025-04-26"><summary><time datetime="2025-04-26">26 Apr. 2025</time><span class="apr-release-name">新增若干会员互动功能</span><svg class="apr-release-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="apr-release-body"><ol class="apr-update-lines"><li>一、1.新增VIP会员支付自定义功能；</li><li>2.新增普通会员登陆验证功能；</li><li>3.新增游客观看权限功能；</li><li>二、优化：1.导航重构突出项目，将其他板块收起；</li><li>2.消息通知由全屏式，改为弹窗式；</li><li>3.支付安全通道第3次优化；</li></ol></div></details>
+<details class="apr-release-record" name="apr-release-records" id="apr-release-2025-03-18"><summary><time datetime="2025-03-18">18 Mar. 2025</time><span class="apr-release-name">修复部分bug</span><svg class="apr-release-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="apr-release-body"><ol class="apr-update-lines"><li>1. 修复了全局视图新建子分组、子分组项目过滤无效的问题；</li><li>2. 修复了圈子板块，无点击数统计问题；</li><li>3.修复了视频点赞按钮偏移问题和安全级别不生效的问题；</li><li>4. 修复了后台管理-视频管理，除“其他”外的按钮不展示的问题；</li></ol></div></details>
+<details class="apr-release-record" name="apr-release-records" id="apr-release-2025-02-21"><summary><time datetime="2025-02-21">21 Feb. 2025</time><span class="apr-release-name">优化功能，修复已发现bug</span><svg class="apr-release-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="apr-release-body"><ol class="apr-update-lines"><li>1.【后台】用户数据备份，支持对用户信息的备份；</li><li>2.固定全局所有弹窗的顶部操作栏；</li><li>3.优化全局创建的反馈信息，并支持打开刚创建的内容；</li><li>4.项目内可编辑数据源，支持手动排序；</li><li>5.个人维度下的OKR，目标字段支持导出；</li><li>6.信息删除后，将会通知管理员；</li></ol></div></details></div></div></section>
             <!-- End Blogs -->
             <!-- Section Contact -->
-            <section id="contact" class="bg-dark text-white">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-8 ml-auto mr-auto text-center wow fadeInUp">
-                            <h2 class="text-white text-uppercase">与我们联系</h2>
-                            <p>请通过以下方式联系我们：官网在线客服(推荐)、Line、Telegram、Email，请添加以下任意账号与我们取得联系，或直接点击页面上的“在线咨询”客服随时为您服务。Email回复时间为2小时内。
-                            </p>
-                        </div>
-                    </div>
-                    <div class="row align-items-center">
-                        <div class="col-md-12 col-xl-10 mr-auto ml-auto">
-                            <div class="row">
-                                <div class="col-md-6 col-lg-6 wow zoomIn" data-wow-duration=".5s" data-wow-delay=".2s">
-                                    <div class="address-block mb-2">
-                                        <i class="lnr lnr-user"></i>
-                                        <p class="lead"><button class="btn btn-rounded d-lg-block" onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])">与在线客服聊天！</button></p>
-                                    </div>
-                                    <div class="address-block mb-2">
-                                        <i class="lnr lnr-contact-telegram"></i>
-                                        <p class="lead">Telegram:<a href="https://t.me/aprapproot" target="_blank" rel="noopener noreferrer">AprAppRoot</a></p>
-                                    </div>
-									<div class="address-block">
-                                        <i class="lnr lnr-contact-line"></i>
-                                        <p class="lead">Line:<a href="https://line.me/ti/p/v_NxA7Vzrf" target="_blank" rel="noopener noreferrer">AprApp</a></p>
-                                    </div>
-                                    <div class="address-block">
-                                        <i class="lnr lnr-contact-whatsapp"></i>
-                                        <p class="lead">WhatsApp:<a href="https://wa.me/14422184631" target="_blank" rel="noopener noreferrer">AprApp</a></p>
-                                    </div>
-                                    <div class="address-block">
-                                        <i class="lnr lnr-contact-email"></i>
-                                        <p class="lead">Email:<a href="mailto:AprAppRoot@gmail.com" target="_blank" rel="noopener noreferrer">AprAppRoot@gmail.com</a></p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 col-lg-6 wow fadeInUp">
-                                    <form id="contact-form" action="/api/contact" method="post">
+            <section id="contact" class="bg-dark text-white apr-contact-section"><div class="container apr-contact-layout"><div class="apr-contact-info"><h2>联系我们</h2><p class="apr-contact-intro">如需了解定制方案，可以通过在线客服或以下方式联系。</p><button type="button" class="btn apr-contact-chat" onclick="window.$crisp=window.$crisp||[];window.$crisp.push(['do','chat:open'])">在线咨询 <span aria-hidden="true">↗</span></button><ul class="apr-contact-channels"><li><i class="lnr lnr-contact-telegram" aria-hidden="true"></i><span>Telegram</span><a href="https://t.me/aprapproot" target="_blank" rel="noopener noreferrer">AprAppRoot</a></li><li><i class="lnr lnr-contact-whatsapp" aria-hidden="true"></i><span>WhatsApp</span><a href="https://wa.me/14422184631" target="_blank" rel="noopener noreferrer">AprApp</a></li><li><i class="lnr lnr-contact-email" aria-hidden="true"></i><span>Email</span><a href="mailto:AprAppRoot@gmail.com">AprAppRoot@gmail.com</a></li></ul></div><div class="apr-contact-form-wrap"><form class="apr-contact-form" id="contact-form" action="/api/contact" method="post"><h3>留言咨询</h3><p class="apr-contact-form-note">留言暂未开放，请优先通过在线客服或其他联系方式咨询。</p>
                                         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+                                        <div class="apr-contact-fields"><div class="form-group">
+                                            <label for="contact_name">姓名</label>
+<input type="text" name="contact_name" id="contact_name" class="form-control" placeholder="怎么称呼您" maxlength="20">
+                                        </div><div class="form-group">
+                                            <label for="contact_email">邮箱</label>
+<input type="text" name="contact_email" id="contact_email" class="form-control" placeholder="用于回复您的邮箱">
+                                        </div></div>
                                         <div class="form-group">
-                                            <input type="text" name="contact_name" id="contact_name" class="form-control" placeholder="Full Name" maxlength="20">
+                                            <label for="contact_message">咨询内容</label>
+<textarea class="form-control" name="contact_message" id="contact_message" placeholder="请简要说明您的需求（100字以内）" rows="4" cols="4" maxlength="100"></textarea>
                                         </div>
-                                        <div class="form-group">
-                                            <input type="text" name="contact_email" id="contact_email" class="form-control" placeholder="E-mail Address">
-                                        </div>
-                                        <div class="form-group">
-                                            <textarea class="form-control" name="contact_message" id="contact_message" placeholder="Your Message" rows="5" cols="4" maxlength="100"></textarea>
-                                        </div>
-                                        <div class="d-flex justify-content-start mb-4"><input type="submit" name="contact_submit" class="btn btn-cta text-uppercase btn-xl" value="Submit"></div>
+                                        <div class="apr-contact-submit"><input type="submit" name="contact_submit" class="btn btn-cta text-uppercase btn-xl" value="提交留言"></div>
                                         <div id="contact-result"></div>
                                         <div class="cf-turnstile mt-3" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
-                                    </form>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                                    </form></div></div></section>
             <!-- End Contact -->
             <!-- Section Newsletter -->
-            <section class="bg-newsletter text-white">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-lg-8 ml-auto mr-auto wow fadeInUp text-center text-white">
-                            <h2 class="text-white text-uppercase">留下您的意向邮箱</h2>
-                            <p>在这里留下您的Email地址，我们将在24小时内为您回复。紧急问题请直接点击在线咨询或添加我们的通讯软件。</p>
-                            <div class="row">
-                                <div class="col-md-8 col-lg-8 ml-auto mr-auto">
-                                    <form action="/api/contact" id="mc-form" method="post">
-              <input type="hidden" name="form_type" value="newsletter">
-                                        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-                                        <div class="row">
-                                            <div class="col-12 col-lg-8 px-md-0 px-lg-2">
-                                                <div class="form-group">
-                                                    <input type="text" name="mc_email" required class="form-control" placeholder="Email address..." maxlength="38">
-                                                </div>
-                                            </div>
-                                            <div class="col-12 col-lg-4 px-md-0">
-                                                <input type="submit" name="mc_add" class="btn btn-cta btn-sm mb-4" value="Subscribe">
-                                            </div>
-                                        </div>
-                                        <div class="cf-turnstile mt-3 d-flex justify-content-center" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
-                                        <div class="text-center" id="mc-result"></div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
             <!-- End Newsletter -->
             <!-- Footer -->
-            <div class="footer">
-                <div class="container">
-                    <div class="row text-lg-left text-center">
-                        <div class="col-12 col-lg-6">
-                            <span class="copyright">Copyright @ 2019 <a href="#">April App Landing Page.</a>   |   All right reserved. </span>
-                        </div>
-                        <div class="col-12 col-lg-6 text-center text-lg-right">
-                            <ul class="list-inline my-auto social">
-                                <li class="list-inline-item pr-2"><a href="#" class="facebook" title="密切沟通"><i class="fa fa-facebook"></i></a></li>
-                                <li class="list-inline-item pr-2"><a href="#" class="twitter" title="安全加密"><i class="fa fa-twitter"></i></a></li>
-                                <li class="list-inline-item pr-2"><a href="#" class="dribbble" title="CND加速"><i class="fa fa-dribbble"></i></a></li>
-                                <li class="list-inline-item pr-2"><a href="#" class="pinterest" title="视频加速"><i class="fa fa-pinterest-p"></i></a></li>
-                                <li class="pr-0 list-inline-item pr-0"><a href="#" class="linkedin" title="全球同步"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <footer id="site-footer" class="footer apr-site-footer"><div class="container"><div class="apr-footer-minimal"><a class="apr-footer-brand" href="#home" aria-label="APRIL首页"><img src="assets/images/logo1.webp" alt="APRIL" width="132" height="30"><span>APP 定制开发</span></a><p class="apr-footer-copyright">© 2019–<span data-copyright-year>2026</span> APRIL. All rights reserved.</p></div></div></footer>
             <!-- End Footer -->
         </div>
         <!-- End Main Wrap -->
         <!-- back to top -->
-        <a href="#" class="zero-scrolltop"><i class="fa fa-sort-asc" aria-hidden="true"></i></a>
+        <a href="#" class="zero-scrolltop apr-back-top" aria-label="返回顶部" title="返回顶部" data-visible="false"><i class="fa fa-sort-asc" aria-hidden="true"></i></a>
         <!-- jQuery Plugins JS -->
         <script src="assets/plugins/dist/js/plugins.min.js"></script>
         <!-- Main JS -->
-        <script src="assets/js/main.js"></script>
+        <script src="assets/js/main.js?v=about-gesture-20261101"></script>
+        <script src="assets/js/admin-demos.js?v=clean-notes-20261101" defer></script>
+        <script src="assets/js/home-sections.js" defer></script>
         <!-- Crisp Chat：官方原生 SDK，使用本页的用户 Website ID -->
         <!-- Start clicky
         <script async src="//static.getclicky.com/101310822.js"></script>-->
     <script src="assets/js/cloudflare-forms.js" data-cfasync="false" defer></script>
-    </body>
+        <script src="assets/js/site-meta.js?v=ui-finish-20261101b" defer></script>
+<script src="assets/js/site-ui.js?v=ui-finish-20261101b" defer></script>
+</body>
 </html>

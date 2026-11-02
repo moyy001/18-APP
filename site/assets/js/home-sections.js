@@ -1,0 +1,2 @@
+/* Only legacy FAQ hash targets; no other page behavior is changed. */
+(()=>{const open=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(_){return;}const el=document.getElementById(id);if(el&&el.matches('#faq details'))el.open=true;};window.addEventListener('hashchange',open);document.addEventListener('click',e=>{const a=e.target.closest('#faq a[href^="#"]');if(a)requestAnimationFrame(open);});open();})();
