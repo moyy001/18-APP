@@ -1,1034 +1,707 @@
-# APR App 部署到 Cloudflare Pages：纯小白教程
+# APR App：Cloudflare Pages 详细部署教程
 
-> 适用项目：`D:\xmu\aprapp-clone`
->
-> **先不要直接公开上线原版。** 当前工程仍保留原站品牌、客服账号、追踪配置、联系方式和下载地址，仅用于保真验收。请先完成本文第四步的替换。
->
-> 想直接按照“每个值怎么填、填在哪里”操作，请打开同目录的 `CONFIG_FILLING_GUIDE.md`，里面按 1–18 项逐字段列出。
->
-> 将来改用 VPS：[VPS 下载到上线教程](VPS_DEPLOY_BEGINNER_GUIDE.md)。Node 后端文件不影响本项目现有 Pages 发布目录 `site`；不要将 Pages 构建命令改成 `npm start`，服务器需要另外设置密钥。旧 Release 是快照，不会自动获得新代码。
+适用仓库：[moyy001/18-APP](https://github.com/moyy001/18-APP)  
+适用版本：`v1.0.5` 及保持相同目录结构的后续版本。  
+教程更新：2026-11-02。文件位置、表单数量和配置名均按当前项目核对。
 
-## 教程总路线
+**推荐选择 GitHub 自动部署。** 以后将修改推送到 `main`，Cloudflare 即可自动发布。只想先上传一次，也可选择 direct ZIP。两条路线都写在下面，选一条完成即可。
 
-请严格按照这个顺序操作：
+本文不要求重新设计网站，也不需要改现有页面文字、图片或价格。
 
-```text
-从 GitHub 下载源码
-→ 解压并用 VS Code 打开
-→ 替换原版品牌、账号、联系方式和下载链接
-→ 创建 Turnstile
-→ 将修改后的源码推回 GitHub
-→ Cloudflare Pages 连接 GitHub
-→ 填写构建目录 site
-→ 添加 Telegram/邮箱/Turnstile Secrets
-→ 重新部署
-→ 使用 pages.dev 测试网页和表单
-→ 绑定正式域名
-→ 在正式域名验收原生 Crisp
-→ 做发布前残留检查
-```
+## 目录
 
-## 第一步：选择下载方式（推荐先看 Release）
+1. [先认识项目和两种部署方式](#before)
+2. [准备账号和资料](#prepare)
+3. [下载哪个包，解压后应是什么结构](#download)
+4. [方法一：GitHub 自动部署，推荐](#git)
+5. [方法二：直接上传 ZIP](#upload)
+6. [首次部署后先检查网页](#first-check)
+7. [创建 Turnstile 验证码](#turnstile)
+8. [把 Site Key 填进网页，当前只有两处](#site-key)
+9. [添加 Cloudflare 后台密钥](#secrets)
+10. [配置 Telegram 留言通知](#telegram)
+11. [配置 Resend 邮件通知](#resend)
+12. [重新部署并验证留言真正送达](#form-check)
+13. [绑定自己的域名和 HTTPS](#domain)
+14. [检查 Crisp 在线客服](#crisp)
+15. [以后如何更新网站](#update)
+16. [更新出问题如何回退](#rollback)
+17. [常见问题和排错表](#troubleshoot)
+18. [验收清单、可选命令和官方资料](#acceptance)
 
-### 方法 A：只想最快部署，下载 Release 成品包
+<a id="before"></a>
+## 1. 先认识项目和两种部署方式
 
-1. 打开 `https://github.com/moyy001/aprapp-clone/releases`。
-2. 打开最新版本，在 `Assets` 下下载：
-   - `aprapp-cloudflare-direct-v1.0.4-native-crisp-docs.zip`：Cloudflare 后台直接上传版，ZIP 根目录已有网页和 `_worker.js`，表单后台也已包含。
-   - `aprapp-cloudflare-source-v1.0.4-native-crisp-docs.zip`：完整工程源码版，适合修改后通过 GitHub 或 Wrangler 部署。
-3. 教程不塞进源码包；完整教程始终以本仓库这份文档为准。
+### 1.1 你部署的是什么
 
-> “直接部署”表示网页文件和后台程序已齐全。最新版已经使用官方原生 Crisp，但验证码、Telegram、邮箱仍属于你的私密账号配置，必须按后文填写 Site Key 和 Secrets。公开发布前还要替换原站品牌、追踪代码、联系方式和下载地址。
+这是网站前台和留言通知接口。主要入口：
 
-### 方法 B：从仓库下载全部内容
+| 地址 | 内容 |
+|---|---|
+| `/` | 首页 |
+| `/premium/` | 套餐和服务详情 |
+| `/2020-statistics` | 统计报告 |
+| `/api/contact` | 留言接口，只接受 POST |
 
-项目私有仓库：
+部署这个仓库不会自动创建 APP 会员后台、支付商户、订单系统或视频存储。展示站和这些业务后台不是一回事。
 
-```text
-https://github.com/moyy001/aprapp-clone
-```
+### 1.2 选 Pages，不要建成空白 Worker
 
-只有 GitHub 账号 `moyy001` 和以后被邀请的协作者可以打开这个私有仓库。
+进入 Cloudflare **Workers & Pages** 后，要创建 **Pages 项目**。不要误选空白 Worker，也不要把网页 HTML 粘贴到 Worker 编辑器。
 
-#### 完全不会 Git，下载仓库 ZIP
+本项目已经提供后台：
 
-1. 登录 GitHub。
-2. 打开 `https://github.com/moyy001/aprapp-clone`。
-3. 点击绿色的 `Code` 按钮。
-4. 点击 `Download ZIP`。
-5. 下载完成后，右键 ZIP 文件，选择“全部解压”。
-6. 将解压出来的文件夹放到容易找到的位置，例如：
+- 源码 / Git 部署：`functions/api/contact.js`。
+- Release direct 包：根目录的 `_worker.js`。
 
-```text
-D:\websites\aprapp-clone
-```
+不用再手写一套接口。
 
-7. 确认文件夹里面直接能看到：
+### 1.3 两种方式怎么选
 
-```text
-README.md
-CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md
-site
-functions
-```
+| 对比 | GitHub 自动部署 | direct ZIP 上传 |
+|---|---|---|
+| 适用情况 | 经常修改、长期维护 | 快速部署固定版本 |
+| 部署来源 | 本 GitHub 仓库 | Release 的 direct ZIP |
+| 第一次要授权 GitHub | 需要 | 不需要 |
+| 发布目录 | `site` | ZIP 根目录 |
+| 留言后台 | `functions/api/contact.js` | `_worker.js` |
+| 后续更新 | 推送 `main`，等待自动部署 | 手动创建新部署并上传整包 |
+| 需要自己买 VPS | 不需要 | 不需要 |
 
-如果最外层还有一个同名文件夹，要进入下一层，直到看见 `site` 和 `functions`。
+**创建项目前选定方式。** Direct Upload 项目不能原地改成 Git 集成；要自动部署需另建项目。Git 集成项目也不能改用后台拖拽上传入口；有经验的用户可按官方流程用 Wrangler 手工发布。第一次不要混用两条路线。[官方 Git 集成](https://developers.cloudflare.com/pages/get-started/git-integration/)、[直接上传](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
 
-ZIP 方法适合第一次下载，但以后无法一键把修改推回 GitHub。要长期维护，推荐方法 B。
+<a id="prepare"></a>
+## 2. 准备账号和资料
 
-#### 推荐，使用 GitHub Desktop
+### 必需
 
-1. 安装并打开 GitHub Desktop。
-2. 登录 GitHub 账号 `moyy001`。
-3. 选择 `File` → `Clone repository`。
-4. 在 GitHub.com 列表中找到 `moyy001/aprapp-clone`。
-5. Local path 选择你希望保存源码的位置。
-6. 点击 `Clone`。
-7. 下载完成后点击 `Show in Explorer` 可以打开源码文件夹。
+- Cloudflare 账号。
+- 有权限访问 `moyy001/18-APP` 的 GitHub 账号。
+- 浏览器；需要本机改文件时可使用 VS Code。
+- 启用留言时：Turnstile，加 Telegram 或 Resend 至少一种通知渠道。
 
-以后修改完成，在 GitHub Desktop 左下角填写本次修改说明，点击 `Commit to main`，再点击顶部 `Push origin`，Cloudflare 才能收到最新代码。
+### 可以稍后准备
 
-#### 会一点命令行时使用
+- 正式域名：没有也能先用 Cloudflare 分配的 Pages 域名验收。
+- Crisp 工作区：需要自己的在线客服时核对。
 
-打开 PowerShell，执行：
+### 私下记好这些信息
 
-```powershell
-cd D:\websites
-git clone https://github.com/moyy001/aprapp-clone.git
-cd aprapp-clone
-```
+| 信息 | 用途 |
+|---|---|
+| `HOST_PROJECT` | 你实际创建的 Pages 项目名 |
+| `HOST` | Pages 分配的完整主机名，或你的正式域名 |
+| Turnstile Site Key | 公开标识，填 HTML |
+| Turnstile Secret Key | 后台验证码密钥，只填 Cloudflare |
+| Telegram Bot Token、Chat ID | 选择 Telegram 通知时使用 |
+| Resend API Key、FROM、TO | 选择邮件通知时使用 |
+| Crisp Website ID | 公开客服标识，不是客服账号密码 |
 
-如果提示登录，用 GitHub 浏览器授权。不要输入 GitHub 账号密码，也不要把 Token 写进命令。
+GitHub 密码、Cloudflare API Token、机器人 Token、验证码 Secret 和邮件 API Key，不得写入网页、公开截图或 Release ZIP。
 
-### 下载完成后的目录说明
+**只看网页可以先不配置留言。要留言真正送达，必须完成第 7–12 节。**
 
-```text
-aprapp-clone\
-├─ site\                 Cloudflare 实际发布的网站文件
-├─ functions\            Cloudflare 表单后台函数
-├─ tools\                本地分析和验收工具
-├─ REPORTS\              原站分析报告
-├─ README.md              仓库首页说明
-├─ CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md
-├─ POST_CLONE_CUSTOMIZATION_GUIDE.md
-└─ .gitignore             防止密钥和分析证据被上传
-```
+<a id="download"></a>
+## 3. 下载哪个包，解压后应是什么结构
 
-日常修改主要集中在 `site`。表单服务器代码在 `functions`。真实密钥不在任何源码目录中，而是在 Cloudflare Dashboard 的 Secrets 里。
+### 3.1 下载位置
 
-## 第二步：认识要部署的内容
+打开 [v1.0.5 Releases](https://github.com/moyy001/18-APP/releases/tag/v1.0.5)，展开附件区。仓库是私有的，下载时保持有权限的 GitHub 账号登录。
 
-整个过程只有四件事：
+| 文件名 | 用途 |
+|---|---|
+| `aprapp-cloudflare-direct-v1.0.5.zip` | Cloudflare 后台直接上传 |
+| `aprapp-cloudflare-source-v1.0.5.zip` | 完整源码、部署工具和原有文档 |
+| `SHA256SUMS.txt` | 校对两个 ZIP 是否下载完整 |
 
-1. 把原站留下的账号和品牌换成你自己的。
-2. 把项目上传到一个 **GitHub 私有仓库**。
-3. 在 Cloudflare Pages 连接这个 GitHub 仓库。
-4. 绑定你的域名并测试。
+GitHub 自动提供的 “Source code” ZIP/TAR 是仓库快照，**不等于 direct 上传包**。Git 自动部署则可以直接连接仓库，不必先下载 ZIP。
 
-这个项目是静态 HTML 网站，不需要安装 React、Vue，也不需要运行打包命令。Cloudflare 实际需要发布的目录是：
+### 3.2 完整源码的结构
 
 ```text
-site
+18-APP/
+├─ site/
+│  ├─ index.html
+│  ├─ 2020-statistics.html
+│  ├─ premium/
+│  └─ assets/
+├─ functions/
+│  └─ api/contact.js
+├─ tools/
+├─ vps/
+├─ package.json
+├─ README.md
+└─ CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md
 ```
 
-不要把整个项目根目录填成发布目录，也不要填写 `RECON`。
+网页发布目录是 `site`，但 Git 项目的根目录保持仓库根目录，因为旁边的 `functions` 也需要部署。
 
-## 第三步：先备份
+### 3.3 direct 包的结构
 
-在 Windows 文件资源管理器打开：
+右键 ZIP，选择“全部解压”，进入解压目录应直接看到：
 
 ```text
-D:\xmu\aprapp-clone
+index.html
+2020-statistics.html
+_worker.js
+assets/
+premium/
+cdn-cgi/
+crisp-native-diagnostic/
+部署前必读.txt
 ```
 
-复制整个文件夹，改名为：
+这里没有外层 `site`。重新压缩时，应选中**目录里的文件和子目录**，不要再套一层文件夹。
+
+编辑时先完整解压，用编辑器保存，然后重新压缩；不要直接在 ZIP 预览窗口中编辑。
+
+<a id="git"></a>
+## 4. 方法一：GitHub 自动部署，推荐
+
+### 4.1 创建并授权
+
+1. 登录 [Cloudflare 控制台](https://dash.cloudflare.com/)。
+2. 多个账户时，先选你准备部署的账户。
+3. 打开 **Workers & Pages**。
+4. 创建应用，进入 **Pages**，选择连接 Git 的入口。
+5. 选择 GitHub。
+6. 跳到 GitHub 后，确认当前账号可以访问本仓库。
+7. 安装/授权 Cloudflare Pages 的 GitHub 应用；支持仅授权部分仓库时，勾选 `18-APP`。
+8. 回到 Cloudflare，选择 `moyy001/18-APP`，继续设置。
+
+找不到仓库时先检查 GitHub 账号和授权，不要随便选择另一个项目。Cloudflare 支持从有权限的私有仓库部署。[官方操作](https://developers.cloudflare.com/pages/get-started/git-integration/)。
+
+### 4.2 构建设置直接照表填
+
+| 后台字段 | 本项目填写 |
+|---|---|
+| 项目名 | 自己选择的合法、未占用的小写名称，即 `HOST_PROJECT` |
+| 生产分支 | `main` |
+| 框架预设 | `None`，不使用框架 |
+| 构建命令 | 留空；界面要求必填时用 `exit 0` |
+| 构建输出目录 | `site`，全部小写 |
+| 根目录 / Root directory | 留空，保持仓库根目录 |
+
+**不要填 `npm start`、`npm run build`、`dist`、`public` 或电脑上的 Windows 路径。**
+
+网页已经是 HTML/CSS/JavaScript，不需要启动 Node 服务生成网页。`npm start` 属于另一套 VPS 运行方式，不是 Pages 的构建命令。[官方构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/)。
+
+若日志以后提示 Node 版本不兼容，可在构建环境将 `NODE_VERSION` 设为 `22` 或项目要求的兼容版本；它不是留言密钥。不要为排查构建而随意改页面。[官方构建环境](https://developers.cloudflare.com/pages/configuration/build-image/)。
+
+### 4.3 第一次发布
+
+1. 检查分支和目录后，保存并开始部署。
+2. 打开构建日志，核对取得的是本仓库 `main`。
+3. 等待部署成功，不要把“开始构建”当成完成。
+4. 打开控制台给出的 Pages 地址，实际主机名以控制台为准。
+5. 按第 6 节检查三个网页。
+6. 再继续配置验证码和通知。
+
+没有填写通知密钥时，网页可显示，但留言不能发送。不要因此重新建一个不同类型的项目。
+
+### 4.4 本机修改如何推回仓库
+
+推荐 GitHub Desktop：
+
+1. 克隆 `https://github.com/moyy001/18-APP.git`。
+2. 用编辑器打开克隆目录。
+3. 只需要改网页时，文件主要在 `site`。
+4. 保存后在 GitHub Desktop 查看差异。
+5. 写修改说明，提交到 `main`。
+6. 点击推送。
+7. 返回 Cloudflare，确认出现对应提交的新部署。
+
+仅保存到电脑，不会自动出现在 GitHub；仅提交但未推送，也不会触发远程自动部署。
+
+<a id="upload"></a>
+## 5. 方法二：直接上传 ZIP
+
+完成 Git 路线的人不必再做这一节。
+
+### 5.1 上传步骤
+
+1. 下载 `aprapp-cloudflare-direct-v1.0.5.zip`。
+2. 需要先改公开配置时，解压、修改、保存，再按第 3 节重新压缩。
+3. 登录 Cloudflare，进入 **Workers & Pages**。
+4. 创建 **Pages** 项目，选上传预构建资源的入口，不选连接 Git。
+5. 填自己的项目名。
+6. 拖入 direct ZIP；也可选择解压后的资源目录。
+7. 确认没有文件上传失败，再确认部署。
+8. 等成功后打开 Pages 地址，执行第 6 节检查。
+
+此路线不需要填框架、构建命令或本机服务地址。
+
+### 5.2 不要漏掉后台
+
+后台拖拽上传不能替你编译源码中的 `functions` 目录，但支持已生成的 `_worker.js`。本项目 direct 包已包含它。
+
+**不要把源码包的 `site` 单独拖上去，然后以为留言后台也会自动跟上。** 要么上传 direct 包，要么用 Git 集成部署完整仓库。
+
+`_worker.js` 会接管请求并转发静态资源，现有实现已经处理好，不需要你再手工重写。[上传与 Functions](https://developers.cloudflare.com/pages/get-started/direct-upload/#functions)、[高级模式](https://developers.cloudflare.com/pages/functions/advanced-mode/)。
+
+### 5.3 上传限制
+
+后台显示红色文件失败标记时不能忽略。官方当前列出的拖拽限制为最多 1,000 个文件、单文件最多 25 MiB；以后以官方现行限制为准。本版 direct 包有 127 个文件。[官方限制](https://developers.cloudflare.com/pages/get-started/direct-upload/#limits)。
+
+<a id="first-check"></a>
+## 6. 首次部署后先检查网页
+
+将 `HOST` 换成控制台实际分配的域名，打开：
 
 ```text
-aprapp-clone-backup
+https://HOST/
+https://HOST/premium/
+https://HOST/2020-statistics
 ```
 
-以后改错时可以从备份恢复。
+检查：
 
-## 第四步：上线前必须替换的内容
+- 首页不是 404、目录列表或源码文本。
+- 套餐页没有错误地变成首页。
+- 统计图片、CSS、JS 正常加载。
+- 缩小窗口或手机访问时，没有整页横向溢出。
+- 导航、折叠内容和咨询入口能操作。
+- 浏览器 Network 中没有大量本地资源 404。
 
-推荐使用 VS Code。打开 VS Code 后选择“文件 → 打开文件夹”，选择：
+再在地址栏打开 `https://HOST/api/contact`。这会发送 GET，正常应返回 **405** 和“仅支持 POST 请求。”，说明接口路由存在；它不是实际发送留言的验收。
 
-```text
-D:\xmu\aprapp-clone
-```
+若返回 404 或整张 HTML 首页，先检查发布方式和后台文件，不要先乱换 Secret。
 
-按 `Ctrl + Shift + F` 可以搜索整个项目。修改后按 `Ctrl + S` 保存。
+<a id="turnstile"></a>
+## 7. 创建 Turnstile 验证码
 
-### 4.0 原版保留项总表：每一项在哪里改
+### 7.1 创建控件
 
-| 原版保留内容 | 搜索什么 | 修改文件 | 应该换成什么 |
-|---|---|---|---|
-| Crisp 客服 | 当前为 `08441863-8c02-4e0a-8c29-ad0b0dc1e03b` | `site/index.html`、`site/premium/index.html`、`site/2020-statistics.html` | 已换成你的 Crisp Website ID；以后换工作区时再替换 |
-| Tawk.to 客服 | 原版曾使用 `58127f62c7829d0cd36c88a9/default` | 已从 `site/premium/js/scripts.js` 删除 | 不需要填写；正式版统一使用 Crisp |
-| Telegram 联系链接 | `https://t.me/aprapproot` | `site/index.html`、`site/2020-statistics.html` | 你的公开 Telegram 联系链接 |
-| LINE 联系链接 | `https://line.me/ti/p/v_NxA7Vzrf` | 同上 | 你的 LINE 链接 |
-| WhatsApp 联系链接 | `https://wa.me/14422184631` | 同上 | 你的 WhatsApp 链接 |
-| 联系邮箱 | `AprAppRoot@gmail.com` | 同上 | 你的公开客服邮箱 |
-| APP/商店入口 | `https://app.aprapp.org` | `site/index.html` | 你的商店或下载地址 |
-| 原品牌 | `APRIL`、`AprApp`、`APR-Team` | 三个 HTML 和图片目录 | 你的品牌名、团队名和 Logo |
-| 原域名 | `aprapp.org` | 全项目搜索，重点三个 HTML | 你的正式域名 |
-| 原价格 | `10880`、`15360`、`20160` | `site/index.html`、`site/premium/index.html` | 你的价格和币种 |
-| Turnstile 占位符 | `YOUR_TURNSTILE_SITE_KEY` | 三个 HTML | 你的公开 Turnstile Site Key |
+1. 在 Cloudflare 找到 **Turnstile**。
+2. 新增一个控件，起便于识别的名称。
+3. 添加自己网站允许使用的主机名。
+4. 模式先选择托管模式，其他配置先用默认值。
+5. 创建后分别保存 **Site Key** 和 **Secret Key**。
 
-修改时不要使用“全部替换”后直接关闭。逐个查看结果，尤其不要修改报告文件中的历史说明。真正上线使用的是 `site` 和 `functions` 目录。
+Site Key 是公开标识；Secret Key 只供后台验证，不能放 HTML。两者填反会失败。[官方创建步骤](https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/)。
 
-Turnstile 的脚本由 `site\assets\js\cloudflare-forms.js` 自动按需加载：只要页面里仍是 `YOUR_TURNSTILE_SITE_KEY`，就不会加载无效验证码，也不会产生 `400020` 错误；替换为真实 Site Key 后会自动启用，无需再手工加入脚本标签。
+### 7.2 主机名具体填什么
 
-### 4.0.1 小白实际操作：先判断你下载的是哪个包
+只填域名，不带协议、端口或路径：
 
-解压后先看最外层文件：
+| 使用场景 | 添加的主机名 |
+|---|---|
+| Pages 生产地址 | 你实际的 `HOST_PROJECT.pages.dev` |
+| 正式主域名 | 自己控制的域名，如 `example.com` |
+| 只允许特定子域名 | 对应完整子域名，如 `www.example.com` |
 
-- 看见 `site`、`functions`：这是**完整工程源码包**。网页内容在 `site`，表单后台在 `functions`。Cloudflare Git 集成部署时输出目录填写 `site`。
-- 直接看见 `index.html`、`assets`、`premium`、`_worker.js`：这是**Cloudflare 直接上传包**。所有路径都从当前文件夹开始，不需要再找 `site`。
+`example.com` 只是格式示例，不是让你原样填写。
 
-以下教程统一使用完整工程路径。如果使用直接上传包，只需去掉开头的 `site\`：
+这里不接受 `https://example.com`、`example.com/path` 或 `*.example.com`。添加主机名会允许该主机名下面的子域名，不能添加自己不控制的公共父域名。[官方主机名规则](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/)。
 
-```text
-完整工程：site\index.html
-直接上传包：index.html
-完整工程：site\premium\js\scripts.js
-直接上传包：premium\js\scripts.js
-```
+以后换正式域名，需要回到控件设置里更新允许主机名；只改 DNS 不会替你完成这一步。
 
-不要直接双击 ZIP 在压缩包预览窗口里修改。正确步骤是：右键 ZIP → “全部解压” → 修改解压后的文件夹 → 测试 → 重新压缩。
+<a id="site-key"></a>
+## 8. 把 Site Key 填进网页，当前只有两处
 
-### 4.0.2 在 VS Code 中逐项替换
+### 8.1 当前准确位置
 
-1. 打开 VS Code，点击“文件”→“打开文件夹”，选择解压后的项目文件夹。
-2. 按 `Ctrl + Shift + F` 打开全局搜索，粘贴下文给出的原值。
-3. 点击每一条结果确认位置，只修改 `site`、`functions`，或直接上传包根目录中的对应运行文件。
-4. 修改一项就按 `Ctrl + S` 保存；完成后再次搜索原值。
-5. 搜索结果必须为 0，或者确认剩余结果只存在于教程和历史报告中。
+当前实际 HTML 中，`YOUR_TURNSTILE_SITE_KEY` **总共 2 处**：
 
-建议先填写自己的资料表：
+| Git / 源码包 | direct 包 | 数量 |
+|---|---|---|
+| `site/index.html` | `index.html` | 1 |
+| `site/2020-statistics.html` | `2020-statistics.html` | 1 |
 
-```text
-我的品牌名：
-我的正式域名：https://
-我的客服邮箱：
-我的 Telegram 公开链接：https://t.me/
-我的 LINE 公开链接：
-我的 WhatsApp 公开链接：https://wa.me/
-我的 Crisp Website ID（不用就写“不用”）：
-我的 Google Play 链接：
-我的 App Store 链接：
-我的 APK 下载链接：
-我的应用后台/登录入口：
-我的 Cloudflare Web Analytics Token（不用就写“不用”）：
-```
+当前套餐页没有留言表单，不要在 premium 页面额外新建验证码。
 
-### 4.0.3 我的资料表每一格具体填什么
+### 8.2 一步步修改
 
-| 字段 | 填写格式与例子 | 去哪里取得 | 是否能放进源码 |
-|---|---|---|---|
-| 我的品牌名 | 对外显示的完整名称，例如 `星河科技` | 由你决定；应与营业/品牌资料一致 | 可以 |
-| 我的正式域名 | 必须带 `https://`，例如 `https://example.com` | 域名注册商或 Cloudflare 域名列表 | 可以 |
-| 我的客服邮箱 | 完整邮箱，例如 `service@example.com` | 你能登录并收信的邮箱 | 可以公开，但密码不可以 |
-| Telegram 公开链接 | `https://t.me/用户名`，不是手机号 | Telegram 个人/频道资料中的 Username | 可以 |
-| LINE 公开链接 | LINE 提供的完整加好友链接 | LINE 的分享/加好友页面 | 可以 |
-| WhatsApp 公开链接 | `https://wa.me/国家代码手机号` | 用自己的 WhatsApp 号码拼接 | 可以 |
-| Crisp Website ID | 类似 `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` | Crisp 网站设置的安装说明 | 可以；它不是登录密码 |
-| Google Play 链接 | `https://play.google.com/store/apps/details?id=...` | 应用在 Google Play 的公开页面 | 可以 |
-| App Store 链接 | `https://apps.apple.com/.../app/.../id...` | 应用在 App Store 的公开页面 | 可以 |
-| APK 下载链接 | 必须是公网 HTTPS 文件地址 | 你的 R2、服务器或可信下载服务 | 可以 |
-| 应用后台/登录入口 | 例如 `https://app.example.com` | 你的实际产品地址 | 可以 |
-| Web Analytics Token | 只复制 Cloudflare Web Analytics 安装代码里的 token | Cloudflare Web Analytics → Setup | 可以；API Token 不可以 |
+1. 用编辑器打开解压目录，或 Git 克隆目录。
+2. 全局搜索 `YOUR_TURNSTILE_SITE_KEY`。
+3. 只替换上述两处的属性值为自己的 **Site Key**。
+4. 保留原来的引号、标签和其他属性。
+5. 保存后再搜一次，当前网页文件内的占位符应为 0。
+6. Git 路线提交并推送；direct 路线重新压缩整包上传。
 
-如果某项不用，不要把中文“不用”写进 HTML。应删除相应按钮/脚本，或暂时隐藏对应区块。所有示例域名、号码和 ID 都是假例子，不能原样上线。
-
-### 4.0.4 必须分清两类 Telegram 和邮箱配置
-
-项目中有两套完全不同的 Telegram 用途：
-
-1. 页面公开联系按钮 `https://t.me/aprapproot`：访客点击后联系原站账号，必须在 HTML 中换成你的公开 Telegram 链接。
-2. 表单后台通知 `TELEGRAM_BOT_TOKEN` 和 `TELEGRAM_CHAT_ID`：访客提交表单后机器人向你发送通知。这两个值不能写进 HTML、JavaScript、GitHub 或 Release ZIP，只能添加到 Cloudflare 的 Variables and Secrets。
-
-同理，页面公开邮箱 `AprAppRoot@gmail.com` 与后台邮件通知的 `NOTIFY_EMAIL_TO`、`NOTIFY_EMAIL_FROM` 不是同一处配置，二者都要检查。
-
-### 4.1 Crisp 客服账号
-
-当前版本已经使用 Crisp 官方原生 SDK，见 [Crisp 原生客服部署与故障排查](CRISP_NATIVE_REPLACEMENT_GUIDE.md)。项目没有自定义 iframe 外壳，也没有 `iframe/native` 模式开关；不要在 HTML 中再粘贴第二份 Crisp SDK。
-
-当前源码已经配置的 Crisp Website ID：
-
-```text
-08441863-8c02-4e0a-8c29-ad0b0dc1e03b
-```
-
-需要修改三个文件：
-
-```text
-site\index.html
-site\premium\index.html
-site\2020-statistics.html
-```
-
-以后更换 Crisp 工作区时，在 VS Code 全局搜索上面的当前 ID，把三个结果全部替换成新工作区的 Website ID。不要填写 Crisp 登录邮箱、密码或 API 密钥。
-
-取得自己 ID 的常见位置：登录 Crisp 后台 → 选择网站 → Settings → Website Settings → Setup instructions，复制 Website ID。它通常是类似 UUID 的公开标识，不是密码。
-
-还要在 Crisp 后台填写网站域名：Settings → Workspace Settings → Information → `Domain`。这里只填你正式使用的主机名，不要填 `https://`、路径或末尾斜杠。例如正式网站是 `https://www.example.com/`，应填：
-
-```text
-www.example.com
-```
-
-`Additional domains` 只用于同一个客服同时服务其他域名；没有其他域名就保持为空。不要把同一个域名同时放在 Domain 和 Additional domains。
-
-客服按钮继续使用 `$crisp.push(["do", "chat:open"])`，由 `site\assets\js\crisp-embed.js` 初始化官方命令队列并加载 `https://client.crisp.chat/l.js`。这个加载器只负责原生 SDK，没有 iframe 分支。三个页面已在 body 开头加载它，通常只需要替换 Website ID。
-
-#### 为什么以前在 Cloudflare 上打不开？
-
-2026-09-13 的隔离验证显示：同一个 Website ID、同一份官方 SDK 在本地和原站可以完整打开，但在 `https://aprapp-clone.pages.dev` 一直转圈，实时连接握手返回 HTTP 451。Crisp 官方支持随后说明，共享 `*.pages.dev` 主机名因重复滥用被平台层限制，不能按单个 Website ID 解封。
-
-所以以前失败的原因不是你的 ID，也不是原生代码；是 Cloudflare Pages 默认共享 `pages.dev` 域名对应的 Crisp/上游实时链路限制。这不表示所有 Cloudflare 服务或自定义域名都不能使用 Crisp。当前项目已经坚持使用官方原生 SDK：本地验收通过，Cloudflare 上应绑定自己的域名后再做客服正式验收。清 Cookie、重置聊天历史或关闭安全保护不能解决 HTTP 451。
-
-上线步骤是：先用 `pages.dev` 检查网页、资源和表单，再绑定自己的域名，在 Crisp 后台填同一个实际主机名，最后从该域名逐页打开客服。若自定义域名仍失败，记录 Network 中的状态码和时间，联系 Crisp 支持检查实时连接。完整说明见 `REPORTS\CRISP_LOADING_DIAGNOSIS.md`。
-
-> 重要：正式上线后不要随意更换 Website ID。修改同一 Crisp 工作区的名称、头像、欢迎语或主域名而保持 Website ID 不变，通常不会改变访客身份；换成另一个 Website ID 等同于换客服工作区，旧工作区历史不会自动迁移，老访客在新工作区可能显示为新访客，少数浏览器还可能暂时保留旧会话。如果业务要求跨工作区、跨域名或跨设备保持同一实名用户，必须有登录后台，并按 Crisp 官方方案接入 Identity Verification / Session Continuity；纯静态匿名站无法保证。
-
-部署后打开三个页面，确认右下角出现你自己的 Crisp 客服入口；分别点击首页“咨询详情”、套餐页“Buy Now”和统计页“与在线客服聊天！”，应看到完整聊天窗口及“输入你的信息…”输入框。关闭后再打开一次，最后在你的 Crisp 收件箱确认新访客出现；如果要实际发送测试消息，消息内容应注明“部署测试”。
-
-如果你不使用 Crisp：不要只删除 ID。还要删除三个页面中的 `crisp-embed.js` 脚本标签，并把所有调用 `$crisp.push` 的按钮改成你的客服链接；确认不再需要后，才删除 `site\assets\js\crisp-embed.js`。
-
-### 4.2 Tawk.to 已删除，不需要填写
-
-原站 Premium 模板遗留了 Tawk.to，同时又加载 Crisp，造成两套客服代码共存。现已从 `site\premium\js\scripts.js` 删除 Tawk.to 的 `livechat()` 调用和加载函数。你不需要申请或填写 Tawk.to Property ID/Widget ID。
-
-正式版统一使用 Crisp。检查 `site` 目录时搜索 `embed.tawk.to` 和 `Tawk_API`，结果应为 0；教程和历史分析报告中仍可能出现原值，用于说明原站情况。
-
-### 4.3 Telegram、LINE、WhatsApp 和邮箱
-
-修改两个文件：
-
-```text
-site\index.html
-site\2020-statistics.html
-```
-
-全局搜索并替换：
-
-```text
-https://t.me/aprapproot
-https://line.me/ti/p/v_NxA7Vzrf
-https://wa.me/14422184631
-AprAppRoot@gmail.com
-```
-
-注意：链接和页面上显示的文字都要修改。例如更换邮箱时，`mailto:` 后面的地址和用户看见的邮箱文字都要换。
-
-正确格式示例：
+只替换值，格式示意如下；`SITE_KEY` 需改成真实公开 Site Key：
 
 ```html
-<a href="https://t.me/你的用户名" target="_blank">你的 Telegram 名称</a>
-<a href="你的 LINE 完整链接" target="_blank">你的 LINE 名称</a>
-<a href="https://wa.me/国家代码加手机号" target="_blank">你的 WhatsApp 名称</a>
-<a href="mailto:service@example.com">service@example.com</a>
+<div class="cf-turnstile" data-sitekey="SITE_KEY"></div>
 ```
 
-WhatsApp 地址只写国家代码和号码，不带 `+`、空格或短横线。例如中国大陆号码格式类似 `https://wa.me/8613812345678`。修改后逐个点击，确认打开的是你的账号。
+**不要填 Secret Key。**
 
-### 4.4 APP、Google Play、App Store 和 APK 链接
+已有 `assets/js/cloudflare-forms.js` 会按需加载验证脚本并处理表单。不要重复安装验证码脚本，也不要删除后台验证来“绕过测试”。
 
-主要修改文件：
+### 8.3 为什么只加环境变量不行
 
-```text
-site\index.html
-```
+当前网页是静态 HTML，没有自动替换模板。在 Cloudflare 新增一个 Site Key 环境变量，不会自动改掉 HTML 占位符。公开标识按本节改文件；后台 Secret 按下一节配置。
 
-搜索：
+<a id="secrets"></a>
+## 9. 添加 Cloudflare 后台密钥
 
-```text
-https://app.aprapp.org
-```
+### 9.1 最小配置
 
-把两个结果分别改成你的 Google Play/App Store 地址。如果暂时没有商店链接，可以改成你的产品介绍页，但不要保留原站地址。
-
-还要全局搜索这些关键词，逐项确认：
-
-```text
-Google Play
-App Store
-.apk
-download
-下载
-```
-
-每个下载按钮都要实际点击测试。APK 如果放在自己的服务器或对象存储，应使用完整 HTTPS 链接，不能填写本机 `D:\...` 路径。文件尚未准备好时可暂时隐藏按钮，但上线页面不能继续把用户送到原站。
-
-- 应用入口：用户登录或使用产品的网址，例如 `https://app.example.com`。
-- 商店入口：Google Play 或 App Store 商品页。
-- APK 下载：直接下载 Android 安装包的地址。
-
-### 4.5 品牌、域名、标题和文案
-
-重点修改三个页面：
-
-```text
-site\index.html
-site\premium\index.html
-site\2020-statistics.html
-```
-
-全局搜索以下原品牌残留：
-
-```text
-APRIL
-April App
-AprApp
-APR-Team
-aprapp.org
-```
-
-需要检查的位置包括：
-
-- 浏览器标签标题 `<title>`。
-- 页面描述 `<meta name="description">`。
-- 页面正文、按钮、套餐名称和页脚版权。
-- 图片的 `alt` 文本。
-- 所有绝对链接。
-
-还要检查公司/团队名称、版权年份、服务地区、套餐价格、隐私政策、服务条款、案例、团队头像和统计数字。原站文案不能只替换品牌名后就当作你的真实业务声明。
-
-### 4.6 Logo、favicon 和图片
-
-首页通用图片目录：
-
-```text
-site\assets\images\
-```
-
-Premium 图片目录：
-
-```text
-site\premium\img\
-```
-
-最常用文件：
-
-```text
-site\assets\images\logo1.webp
-site\assets\images\favicon.webp
-```
-
-最省事的替换方法：把你的图片转为 WebP，保持原文件名覆盖，并尽量保持原图片宽高比例。覆盖后刷新浏览器；如果图片被拉伸，再调整 HTML 中的 `width` 或对应 CSS。
-
-不要只换 Logo。继续查看两个图片目录中的首页横幅、应用截图、二维码、团队头像、案例图、商店徽章、统计报告、视频封面。图片里画进去的原品牌无法被文本搜索发现，必须人工逐张查看。
-
-### 4.7 价格、团队资料和统计内容
-
-价格和首页内容：
-
-```text
-site\index.html
-```
-
-Premium 套餐明细：
-
-```text
-site\premium\index.html
-```
-
-团队头像和统计图片：
-
-```text
-site\assets\images\member1.webp
-site\assets\images\member2.webp
-site\assets\images\member3.webp
-site\assets\images\member4.webp
-site\assets\images\StatisticalReport_*.webp
-```
-
-修改价格时全局搜索：
-
-```text
-10880
-15360
-20160
-```
-
-### 4.8 Cloudflare 追踪
-
-当前 HTML 保留原版 Cloudflare Rocket Loader 标记：
-
-```text
-site\index.html
-site\premium\index.html
-site\2020-statistics.html
-```
-
-部署到你自己的 Cloudflare Pages 后，Cloudflare 会根据你的账户和域名提供边缘服务。不要复制或手工伪造原域名的 RUM Token。
-
-如果需要 Web Analytics：登录 Cloudflare → Web Analytics → Add a site，复制 Cloudflare 为你的站点生成的脚本，再放到三个 HTML 的 `</body>` 前。只使用你自己的 Token。
-
-全局搜索 `data-cf-beacon`、`cloudflareinsights.com` 和 `token`。旧 Token 必须删除或替换；不要把 Cloudflare API Token 当作网页 Analytics Token。
-
-### 4.9 表单后台
-
-原站存在 PHP 地址，但 Cloudflare Pages **不能直接运行 PHP**：
-
-```text
-contact-form/contact.php
-mailchimp/process-subscribe.php
-```
-
-当前本地页面会做前端验证和提示，但不会可靠地把数据发送到你的邮箱。正式使用时有三种选择：
-
-1. 最简单：Formspree、Web3Forms 等第三方表单。
-2. 推荐：Cloudflare Pages Functions/Workers + 邮件服务。
-3. 你已有服务器：把表单提交到你自己的 HTTPS API。
-
-需要修改的主要脚本：
-
-```text
-site\assets\js\main.js
-```
-
-Premium 订阅表单还在：
-
-```text
-site\premium\index.html
-```
-
-不要把邮件服务私钥、Cloudflare API Token 或数据库密码写进 HTML/JS。私钥必须放在 Cloudflare 项目的 Settings → Variables and Secrets。
-
-### 4.10 本项目已经加入的表单功能
-
-源码已经准备好以下功能：
-
-- 首页联系表单发送通知。
-- 首页邮箱订阅发送通知。
-- Statistics 页面联系表单和邮箱订阅发送通知。
-- Premium 页面邮箱订阅发送通知。
-- Telegram 通知，可选。
-- Resend 邮箱通知，可选。
-- Cloudflare Turnstile 验证码。
-- 隐藏蜜罐字段，普通访客看不到，机器人填写后会被静默拦截。
-- 服务端再次检查邮箱、姓名和留言，不能只靠浏览器验证。
-- 提交成功、验证失败、未配置和通知失败状态。
-
-代码位置：
-
-```text
-functions\api\contact.js
-site\assets\js\cloudflare-forms.js
-site\index.html
-site\2020-statistics.html
-site\premium\index.html
-```
-
-### 4.11 创建 Cloudflare Turnstile 密钥
-
-1. 登录 Cloudflare Dashboard。
-2. 左侧找到 `Turnstile`。
-3. 点击 `Add widget`（添加小组件）。
-4. Widget name 可填写：
-
-```text
-aprapp-contact-forms
-```
-
-5. Hostname 添加你的正式域名，例如：
-
-```text
-example.com
-www.example.com
-```
-
-6. Widget Mode 选择 `Managed`。
-7. 点击 `Create`。
-8. 页面会显示两项：`Site Key` 和 `Secret Key`。
-
-Turnstile 创建页面每个输入项这样填：
-
-| Cloudflare 输入项 | 具体填写 | 示例 | 注意事项 |
-|---|---|---|---|
-| Widget name | 便于自己识别的名称 | `aprapp-contact-forms` | 可任意命名，不会显示给访客 |
-| Hostname | 允许显示验证码的网站域名 | `example.com`、`www.example.com` | 不带 `https://`、不带 `/` 路径；一行/一项一个域名 |
-| Widget Mode | 选择 `Managed` | `Managed` | 让 Cloudflare 自动决定交互方式 |
-| Site Key | 不用自己填写，是创建后生成的 | 类似一长串公开字符 | 写入三个 HTML 的占位符 |
-| Secret Key | 不用自己填写，是创建后生成的 | 类似一长串秘密字符 | 只填 Cloudflare Pages Secret |
-
-如果先用 `项目名.pages.dev` 测试，应把实际的 `项目名.pages.dev` 也加入 Hostname；以后绑定 `example.com` 和 `www.example.com` 时，再把这两个域名加进去。
-
-两者用途不同：
-
-```text
-Site Key：公开标识，可以写在 HTML 中。
-Secret Key：秘密验证密钥，绝对不能写入源码或 GitHub。
-```
-
-### 4.12 把 Turnstile Site Key 写进网页
-
-在 VS Code 按 `Ctrl + Shift + F`，全局搜索：
-
-```text
-YOUR_TURNSTILE_SITE_KEY
-```
-
-把所有搜索结果替换为 Cloudflare 给你的 **Site Key**。涉及文件：
-
-```text
-site\index.html
-site\2020-statistics.html
-site\premium\index.html
-```
-
-Site Key 本来就是给浏览器公开使用的，可以提交到 GitHub。不要在这里填写 Secret Key。
-
-判断是否填对：HTML 中应类似 `data-sitekey="Cloudflare给你的SiteKey"`。不要保留尖括号、中文说明、引号外的空格，也不要把 `TURNSTILE_SECRET_KEY` 这个变量名填到 HTML。
-
-### 4.13 把 Turnstile Secret Key 加到 Cloudflare
-
-网站部署完成后：
-
-1. Cloudflare → `Workers & Pages`。
-2. 点击你的 Pages 项目。
-3. 点击 `Settings`。
-4. 点击 `Variables and Secrets`。
-5. 点击 `Add`。
-6. Variable name 必须准确填写：
+只用 Telegram：
 
 ```text
 TURNSTILE_SECRET_KEY
+TELEGRAM_BOT_TOKEN
+TELEGRAM_CHAT_ID
 ```
 
-7. Value 粘贴 Turnstile 的 **Secret Key**。
-8. 选择 `Encrypt` 或变量类型选择 `Secret`。
-9. 点击 `Save`。
-
-变量名不能增加空格、不能改成中文、大小写不能改变。保存以后 Cloudflare 通常不会再次显示完整 Secret，这是正常现象。
-
-Cloudflare 添加变量时各输入框填写：
+只用邮件：
 
 ```text
-Type/类型：Secret 或 Encrypt
-Variable name/名称：TURNSTILE_SECRET_KEY
-Value/值：Cloudflare Turnstile 页面生成的 Secret Key 原文
-Environment/环境：Production 和 Preview 都需要测试时，两边都添加
+TURNSTILE_SECRET_KEY
+RESEND_API_KEY
+NOTIFY_EMAIL_FROM
+NOTIFY_EMAIL_TO
 ```
 
-不要填写 Site Key、Widget name、域名或 Cloudflare 登录密码。复制密钥时不要带前后空格和引号。
+两套也可同时配置。此项目在至少一个已配置通知渠道确认成功后才返回成功；两套都失败则失败。**Crisp 不是这个留言接口的通知渠道。**
 
-### 4.14 创建 Telegram Bot 通知
+### 9.2 后台怎么添加
 
-1. 在 Telegram 搜索官方账号 `@BotFather`，确认用户名拼写正确。
-2. 向 BotFather 发送 `/newbot`。
-3. 按提示填写机器人显示名称和以 `bot` 结尾的用户名。
-4. BotFather 会返回一段 Bot Token。
-5. 不要把 Token 发给其他人，也不要写进 GitHub。
-6. 打开你刚创建的机器人，点击 `Start`，随便发送一句话。
-7. 获取 Chat ID。最简单的方式是浏览器打开下面地址，把 `<BOT_TOKEN>` 换成你的 Token：
+1. 打开正在部署的 Pages 项目。
+2. 进入设置中的 **Variables and Secrets**。
+3. 选择生产环境，确认没有填到另一个项目或只填预览环境。
+4. 新增一项，名称按表填写，大小写保持一致。
+5. 粘贴自己的值，不额外加引号，不带前后空格。
+6. 密钥使用 Secret / 加密类型；若界面显示 Encrypt，启用它。
+7. 保存，然后依次添加其他项。
+8. 全部保存后，创建一次新部署。
 
-```text
-https://api.telegram.org/bot<BOT_TOKEN>/getUpdates
-```
-
-8. 在返回内容中找到类似：
-
-```json
-"chat":{"id":123456789}
-```
-
-数字 `123456789` 就是私人 Chat ID。群组 Chat ID 通常是负数。
-
-BotFather 要求填写的两项：
-
-| Telegram 提示 | 填什么 | 示例 |
+| 名称 | 具体填什么 | 建议类型 |
 |---|---|---|
-| Bot name | 用户看得见的机器人名称，可含中文和空格 | `网站表单通知` |
-| Bot username | 唯一用户名，只能用英文、数字、下划线，并以 `bot` 结尾 | `example_form_notice_bot` |
+| `TURNSTILE_SECRET_KEY` | 同一个 Turnstile 控件的 Secret Key | Secret |
+| `TELEGRAM_BOT_TOKEN` | BotFather 提供的机器人 Token | Secret |
+| `TELEGRAM_CHAT_ID` | 数字聊天 ID，群组可能带负号 | 可作为 Secret |
+| `RESEND_API_KEY` | Resend 发信密钥 | Secret |
+| `NOTIFY_EMAIL_FROM` | 已验证域名下的发信地址 | 可作为 Secret |
+| `NOTIFY_EMAIL_TO` | 一个能收到信的完整邮箱地址 | 可作为 Secret |
 
-Bot Token 常见形态类似 `123456789:AA...`，整段都要复制。Chat ID 只填写数字；私人聊天通常为正数，群组常以 `-100` 开头。不要把 `@用户名`、机器人名称或 Telegram 链接当成 Chat ID。
+生产与预览配置分开；密钥不会随 GitHub 或 ZIP 自动同步。保存后要让新部署使用它们。[官方变量与密钥](https://developers.cloudflare.com/pages/functions/bindings/#secrets)。
 
-如果 `getUpdates` 返回空的 `result:[]`，先进入机器人聊天点击 Start，再发送一条普通消息，然后刷新 `getUpdates`。用于群组时，要先把机器人加入群组并在群里发送消息，再从返回结果的 `chat.id` 读取群组 ID。
+<a id="telegram"></a>
+## 10. 配置 Telegram 留言通知
 
-然后在 Cloudflare Pages → Settings → Variables and Secrets 中添加两个 Secret：
+只想用邮件可跳过。
 
-```text
-TELEGRAM_BOT_TOKEN = BotFather 给你的 Token
-TELEGRAM_CHAT_ID = 你的 Chat ID
-```
+### 10.1 创建专用机器人
 
-两项都选择 `Encrypt/Secret`。如果只配置其中一项，Telegram 通知不会工作。
+1. 在 Telegram 打开官方 `@BotFather`。
+2. 发送 `/newbot`，按提示设置名称和用户名。
+3. 私下保存 Bot Token。
+4. 打开自己的新机器人，点击 Start，或发送 `/start`。
+5. 再发一句可辨识的文字。
+6. 新建专用机器人比复用已被其他平台接管的机器人更容易排错。
 
-准确填写示例（示例值不可使用）：
+[Telegram 官方教程](https://core.telegram.org/bots/tutorial)。
 
-```text
-名称：TELEGRAM_BOT_TOKEN
-类型：Secret
-值：BotFather 返回的完整 Token
+### 10.2 查询 Chat ID
 
-名称：TELEGRAM_CHAT_ID
-类型：Secret
-值：123456789 或 -100xxxxxxxxxx
-```
+Chat ID 是数字，不是机器人用户名，也不是自己的 @用户名。
 
-### 4.15 创建邮箱通知（Resend）
-
-邮箱通知采用 Resend API。步骤：
-
-1. 注册并登录 Resend。
-2. 在 Resend → Domains → Add Domain，填写你控制的发件域名，例如 `mail.example.com`。
-3. Resend 会给出 DNS 记录；逐条到 Cloudflare DNS 中添加，Name、Type、Content/Value 必须照抄，然后等待 Resend 显示 Verified。
-4. 在 Resend → API Keys → Create API Key，名称可填 `aprapp-cloudflare`，权限选择只发送邮件所需的权限。
-5. 创建后立即复制 API Key；关闭页面后通常不能再次查看完整值。
-6. 不要把 API Key 写进源码或 GitHub。
-7. 在 Cloudflare Pages → Settings → Variables and Secrets 添加：
-
-```text
-RESEND_API_KEY = Resend 创建的 API Key
-NOTIFY_EMAIL_TO = 你接收通知的邮箱
-NOTIFY_EMAIL_FROM = 网站通知 <notice@你已验证的域名>
-```
-
-建议设置：
-
-- `RESEND_API_KEY`：选择 Secret/Encrypt。
-- `NOTIFY_EMAIL_TO`：可以选择普通 Variable；如果不想公开配置，也可选择 Secret。
-- `NOTIFY_EMAIL_FROM`：普通 Variable 即可。
-
-`NOTIFY_EMAIL_FROM` 的域名必须已在 Resend 验证，否则邮件会发送失败。例如：
-
-```text
-网站通知 <notice@example.com>
-```
-
-三个字段逐项解释：
-
-- `RESEND_API_KEY`：Resend 创建后显示的完整密钥，通常以 `re_` 开头；类型选 Secret。
-- `NOTIFY_EMAIL_TO`：谁接收网站留言，例如你自己的 `owner@example.com`。这是收件人，不需要与发件域名相同。
-- `NOTIFY_EMAIL_FROM`：访客看到的发件人，格式为 `显示名称 <邮箱地址>`。尖括号中的域名必须已在 Resend 验证，例如验证了 `example.com` 后可用 `notice@example.com`。
-
-不要把访客在表单里填写的邮箱当作 `NOTIFY_EMAIL_FROM`，否则容易因未验证发件人而失败。本项目会把访客邮箱写进通知正文。
-
-### 4.16 Cloudflare 最终变量清单
-
-至少必须配置 Turnstile Secret，再选择 Telegram或邮箱中的一种通知方式：
-
-| 变量名 | 填什么 | 是否加密 | 是否必需 |
-|---|---|---|---|
-| `TURNSTILE_SECRET_KEY` | Turnstile Secret Key | 是 | 必需 |
-| `TELEGRAM_BOT_TOKEN` | Telegram Bot Token | 是 | Telegram 通知需要 |
-| `TELEGRAM_CHAT_ID` | Telegram Chat ID | 是 | Telegram 通知需要 |
-| `RESEND_API_KEY` | Resend API Key | 是 | 邮箱通知需要 |
-| `NOTIFY_EMAIL_TO` | 接收通知的邮箱 | 推荐 | 邮箱通知需要 |
-| `NOTIFY_EMAIL_FROM` | 已验证域名的发件地址 | 否 | 邮箱通知需要 |
-
-如果 Telegram 和邮箱全部配置，访客提交一次，你会同时收到 Telegram 和邮件。
-
-最小可用组合只有两种，任选其一：
-
-```text
-组合 A（Telegram）：TURNSTILE_SECRET_KEY + TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
-组合 B（邮箱）：TURNSTILE_SECRET_KEY + RESEND_API_KEY + NOTIFY_EMAIL_TO + NOTIFY_EMAIL_FROM
-```
-
-只填 `TURNSTILE_SECRET_KEY` 不能收到通知；只填 Telegram Token 不填 Chat ID 也不能工作。变量应添加到实际部署使用的环境，通常至少是 Production。
-
-### 4.17 保存密钥后重新部署
-
-变量保存后：
-
-1. 进入 Pages 项目的 `Deployments`。
-2. 找到最新一次成功部署。
-3. 点击重新部署 `Retry deployment`，或者向 GitHub 推送一次新提交。
-4. 等部署状态变成 `Success`。
-
-旧部署在创建时可能没有读取到新变量，因此添加 Secret 后一定要重新部署再测试。
-
-### 4.18 配置频率限制
-
-Turnstile 和蜜罐已经能过滤大量机器人。如果你的 Cloudflare 套餐提供 Rate limiting rules，再增加一层：
-
-1. Cloudflare 选择你的正式域名。
-2. 进入 `Security` → `Security rules`。
-3. 点击 `Create rule` → `Rate limiting rules`。
-4. Rule name 填写 `Protect contact form`。
-5. 匹配条件选择 URI Path equals：
-
-```text
-/api/contact
-```
-
-6. 建议从每个 IP 每分钟 5 次开始。
-7. 超过后选择 `Block`，持续 10 分钟。
-8. 点击 `Deploy`。
-
-不同 Cloudflare 套餐可用次数和界面可能不同。如果你的账户没有该功能，Turnstile + 蜜罐仍然可以使用。
-
-限速表单中的字段可照下面填写：
-
-```text
-Rule name：Protect contact form
-Field：URI Path
-Operator：equals
-Value：/api/contact
-Requests：5
-Period：1 minute
-Action：Block
-Duration：10 minutes
-```
-
-先用这个保守值观察；如果真实客户经常连续提交，可适度提高次数。不要把 Value 写成完整域名，也不要漏掉开头的 `/`。
-
-### 4.19 怎样测试表单是否成功
-
-1. 使用正式 `pages.dev` 或自定义域名打开网站，不能双击本地 HTML 文件测试 Turnstile。
-2. 填写真实测试邮箱和留言。
-3. 完成 Turnstile 验证。
-4. 点击提交。
-5. 页面应该显示“提交成功，我们会尽快联系您”。
-6. 检查 Telegram 和接收邮箱。
-
-常见错误：
-
-```text
-管理员尚未配置验证码密钥：TURNSTILE_SECRET_KEY 没有保存或没有重新部署。
-验证码未通过：Site Key 与 Secret Key 不是同一小组件，或正式域名未加入 Turnstile Hostname。
-管理员尚未配置通知渠道：Telegram 和 Resend 都没有完整配置。
-通知发送失败：Bot Token、Chat ID、Resend API Key 或发件域名错误。
-```
-
-不要把真实密钥发在聊天截图、教程截图或 GitHub Issue 中。需要我代为配置时，也应通过 Cloudflare 的 Secret 输入流程，不要写进源码文件。
-
-## 第五步：修改完成后的本地检查
-
-项目当前预览地址：
-
-```text
-http://127.0.0.1:8124/
-```
-
-逐页打开：
-
-```text
-http://127.0.0.1:8124/
-http://127.0.0.1:8124/premium/index.html
-http://127.0.0.1:8124/2020-statistics.html
-```
-
-至少检查：电脑宽屏、浏览器缩窄后的手机布局、菜单、轮播、FAQ、视频、客服按钮、表单提示、全部联系方式和下载按钮。
-
-最后在 VS Code 全局搜索原版残留，确保结果为 0 或每一处都经过确认：
-
-```text
-124d1889-7744-4366-a7e7-ae1eaf961a5a
-58127f62c7829d0cd36c88a9
-AprAppRoot@gmail.com
-aprapproot
-v_NxA7Vzrf
-14422184631
-app.aprapp.org
-aprapp.org
-```
-
-### 第五步补充：文本搜索之后还要肉眼检查
-
-- 打开每一张 Logo、二维码、团队头像、应用截图，确认图片本身没有原站名称或联系方式。
-- 点击每个客服、邮箱、社交平台、应用入口、商店和下载按钮。
-- 打开浏览器开发者工具的 Network，刷新页面，确认没有继续请求原站 Crisp/Tawk、旧分析服务或 `aprapp.org`。
-- 提交一次正确表单和一次错误表单，分别确认成功、验证码失败、网络失败提示。
-- 用手机宽度检查悬浮客服按钮、菜单、表单和下载按钮没有重叠。
-
-### 第五步补充：修改后如何更新 GitHub 与 Release
-
-两种发布渠道不会互相覆盖，但需要分别更新：
-
-1. **Cloudflare 绑定 GitHub**：把修改提交并推送到 `main`，Cloudflare 自动部署最新代码。
-2. **GitHub Release 下载包**：旧 ZIP 是固定快照，不会随 `main` 更新。修改完成后运行 `tools\package-release.ps1` 重新打包，并发布新版本，例如 `v1.0.1-customized`。不要继续把 baseline ZIP 当正式版本分发。
-
-Release 直传包由打包脚本从 `site` 复制生成，所以应先修改完整工程的 `site`，再运行脚本，不要只改已经生成的 ZIP。
-
-## 第六步：把修改后的源码上传到 GitHub
-
-### 推荐方式：私有仓库
-
-因为当前源码包含原站设计、文字、图片、字体、视频和账号字符串，替换与授权确认完成前必须使用私有仓库。
-
-1. 登录 GitHub。
-2. 点击右上角 `+` → `New repository`。
-3. Repository name 填写 `aprapp-clone`。
-4. Visibility 选择 **Private**。
-5. 不要勾选自动创建 README、`.gitignore` 或 License。
-6. 点击 `Create repository`。
-
-如果使用 Git 命令，在 PowerShell 中依次执行：
+Windows 打开 PowerShell，粘贴以下完整代码。先给自己的机器人发送消息，再查询：
 
 ```powershell
-cd D:\xmu\aprapp-clone
-git init
-git add .
-git commit -m "Initial private baseline and Cloudflare guide"
-git branch -M main
-git remote add origin https://github.com/你的GitHub用户名/aprapp-clone.git
-git push -u origin main
+$secureToken = Read-Host '输入自己的 Bot Token（不会回显）' -AsSecureString
+$botToken = [Net.NetworkCredential]::new('', $secureToken).Password
+try {
+    $updates = Invoke-RestMethod -Method Get -Uri ('https://api.telegram.org/bot{0}/getUpdates' -f $botToken)
+    $updates.result | ForEach-Object {
+        if ($_.message.chat) {
+            [pscustomobject]@{
+                ChatId = $_.message.chat.id
+                Type = $_.message.chat.type
+                Name = $_.message.chat.first_name
+            }
+        }
+    } | Sort-Object ChatId -Unique | Format-Table
+} catch {
+    Write-Host '读取失败：请检查网络、Token，或确认机器人未绑定其他服务。'
+} finally {
+    $botToken = $null
+    $secureToken = $null
+}
 ```
 
-不要把密码粘贴到命令里。GitHub 要求登录时，使用浏览器授权或 GitHub Personal Access Token。
+不要把 Token 写成明文命令再公开截图。以上用输入框接收，不将 Token 本身写进命令历史。
 
-以后每次更新只需要：
+没有记录时：
+
+- 确认消息发给了正确机器人，再发一句后重新查询。
+- 已被其他平台设置 Webhook 的机器人可能无法使用 getUpdates。
+- 不要直接删除其他服务的 Webhook；改用专用新机器人更稳妥。
+- 本机网络不通，不等于 Cloudflare 的发送链路必然不通。
+
+[官方 getUpdates 说明](https://core.telegram.org/bots/api#getupdates)。
+
+### 10.3 保存并测试
+
+- `TELEGRAM_BOT_TOKEN` 填机器人 Token。
+- `TELEGRAM_CHAT_ID` 填刚取得的数字，负号不能删。
+- 确认已保存 `TURNSTILE_SECRET_KEY`。
+- 重新部署，按第 12 节提交真实测试留言。
+
+<a id="resend"></a>
+## 11. 配置 Resend 邮件通知
+
+已成功使用 Telegram、暂时不需要邮件可跳过。
+
+### 11.1 验证发信域名
+
+1. 登录自己的 Resend 账号。
+2. 添加自己控制的发信域名或子域名。
+3. 按 Resend 给出的记录，在域名 DNS 增加对应验证记录。
+4. 类型、主机名、内容都照当场显示填写，不能抄别人的 DKIM 值。
+5. 等验证通过后，创建有发信权限的 API Key。
+
+不能把 Gmail 地址直接当成自己已验证的 Resend 域名。Resend 的发信域名验证与 Pages 域名绑定是两个独立配置。[官方域名说明](https://resend.com/docs/dashboard/domains/introduction)。
+
+### 11.2 三个值怎么填
+
+| 名称 | 填写要求 |
+|---|---|
+| `RESEND_API_KEY` | 刚创建的发信 Key，只保存在 Cloudflare |
+| `NOTIFY_EMAIL_FROM` | 已验证域名下的发信地址；可带 `APRIL <notice@你的域名>` 形式的显示名 |
+| `NOTIFY_EMAIL_TO` | 一个真实收件邮箱；不要直接填逗号分隔的多个地址 |
+
+保存后重新部署。测试时同时查看收件箱、垃圾邮件箱和 Resend 投递记录。接口接受发送不代表一定进入主收件箱，投递情况还需核对。
+
+<a id="form-check"></a>
+## 12. 重新部署并验证留言真正送达
+
+### 12.1 先重部署
+
+- Git：HTML 修改后提交并推送；仅改 Secret 时，在部署列表重新部署对应生产版本。
+- direct：用填好 Site Key 的完整 direct 包创建新部署，保留 `_worker.js`。
+
+等新部署成功，再打开生产域名，不要一直停留在旧预览地址。
+
+### 12.2 真正的验收
+
+1. 打开主页联系区。
+2. 填自己的姓名、可用邮箱和可辨认的测试内容。
+3. 等待验证码通过，提交一次。
+4. 等待最终结果，不把“正在安全提交”当成成功。
+5. 在 Telegram 或邮箱确认收到对应内容。
+6. 再到统计页联系区重复一次，核对第二处配置。
+7. 手机打开正式域名，再测一次。
+
+项目失败时保留输入，后台确认成功后才清空。浏览器超时不表示一定没送达，先查通知记录再重发，避免重复。
+
+### 12.3 返回内容怎么理解
+
+| 结果 | 意思 | 先检查 |
+|---|---|---|
+| 留言暂未开放 | 网页仍用占位 Site Key | 第 8 节两处 HTML |
+| 400，验证码未通过 | 验证配对、主机名、Token 有效期等问题 | 第 7–9 节 |
+| GET 返回 405 | 接口存在，但不接受 GET | 不用因此更换密钥 |
+| 503，未配验证码密钥 | 当前部署读不到 Secret | 生产环境和重部署 |
+| 503，未配通知渠道 | Telegram / Resend 配置不完整 | 第 9 节配置表 |
+| 502，通知发送失败 | 已配置渠道未确认成功 | Token、Chat ID、发信域名和服务记录 |
+| 413 | 请求体过大 | 缩短留言 |
+| 返回 HTML | 错误路由到了网页 | 后台文件和重写规则 |
+
+Turnstile Token 有效期 5 分钟且只能用一次，过期或重复请求需要新验证，不能重放旧 Token。[官方服务端验证](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)。
+
+<a id="domain"></a>
+## 13. 绑定自己的域名和 HTTPS
+
+先让 Pages 地址正常，再绑定域名，方便定位问题。
+
+### 13.1 先在 Pages 添加域名
+
+1. 打开本 Pages 项目的 **Custom domains**。
+2. 添加自己有权管理的完整域名。
+3. 按后台提示处理 DNS。
+4. 等域名和 HTTPS 状态都正常。
+5. 用正式域名再测试三个网页和留言。
+
+**不能只加 DNS CNAME、不在 Pages 关联域名。** 这可能导致 522。[官方自定义域名说明](https://developers.cloudflare.com/pages/configuration/custom-domains/)。
+
+### 13.2 主域名和子域名
+
+- 主域名，如自己持有的 `example.com`：需将域名作为同一 Cloudflare 账户下的 Zone 接入，并在注册商按 Cloudflare 提供的值修改 Nameserver。先备份旧 DNS，特别是邮箱 MX/TXT。
+- 子域名，如 `www.example.com`：按 Pages 提示创建 CNAME，目标是本项目的 Pages 主机名；DNS 不一定必须迁到 Cloudflare，但必须先完成 Pages 域名关联。
+
+CNAME 目标不带 `https://` 或路径，不使用临时预览地址。
+
+### 13.3 绑定后别漏三项
+
+1. 将正式主机名加入 Turnstile 允许列表。
+2. 核对 Crisp 的网站域名设置。
+3. 在正式域名验收网页、留言和客服。
+
+同时用主域名和 www 时，按自己的需要选择主要入口及重定向。证书未就绪时先查后台，不要随意把 SSL 改成 Flexible。
+
+GitHub 仓库私有，不代表 Pages 网站自动私有；需要登录访问控制，应另配 Cloudflare Access。
+
+<a id="crisp"></a>
+## 14. 检查 Crisp 在线客服
+
+Crisp 客服和留言接口是两条链路，必须分别验收。
+
+### 14.1 代码位置
+
+- `site/assets/js/crisp-embed.js`：共享加载文件。
+- 三个 HTML：设置 `window.CRISP_WEBSITE_ID`。
+- 页面咨询按钮：调用原生 Crisp 命令。
+
+现有 ID 是否属于自己的工作区，要登录 Crisp 核对；不要仅凭网页里有 ID 就认定归属。更换工作区时只替换三个 HTML 的公开 Website ID，不额外安装第二套客服。Website ID 可公开，登录密码和 API 密钥不可公开。
+
+### 14.2 实际验收
+
+1. 在自己的工作区核对网站域名。
+2. 正式域名打开网站，点击悬浮客服。
+3. 确认能出现对话窗口，关闭后能再打开。
+4. 页面咨询按钮应打开同一客服。
+5. 手机检查按钮没有遮挡其他操作。
+
+不出现时依次检查扩展拦截、网络、域名设置、工作区限制和 `client.crisp.chat` 请求。不要把所有 `pages.dev` 一概说成不能用，应以当前工作区和实际域名测试为准。
+
+<a id="update"></a>
+## 15. 以后如何更新网站
+
+### Git 路线
+
+```text
+修改并保存 → 查看差异 → 提交 main → 推送 GitHub
+→ 等新部署成功 → 核对提交 → 验收生产域名
+```
+
+只改教程可能也触发构建，但不等于网页内容发生变化。
+
+### direct 路线
+
+1. 保留当前可用 ZIP 和必要的私密配置记录。
+2. 下载新版 direct 包，或在自己的解压目录修改。
+3. 核对 Site Key 等公开配置没有退回占位符。
+4. 保持根目录结构，重新压缩。
+5. 在原项目创建新部署，上传整包。
+6. 验收后再把它当成新的可用版本。
+
+不要将源码 ZIP 与 direct ZIP 的目录互相覆盖。
+
+### GitHub 更新了，网页没变时
+
+按顺序查：是否推送成功 → 仓库与分支是否正确 → 构建是否成功 → 打开的是生产地址还是旧预览 → 浏览器缓存。
+
+可用 `Ctrl + F5` 或无痕窗口对照。自行配置过 HTML 缓存规则时，也要检查规则，不要先重写页面。
+
+<a id="rollback"></a>
+## 16. 更新出问题如何回退
+
+### 16.1 先恢复网站
+
+1. Pages 打开部署列表。
+2. 找到以前验收正常的**生产部署**。
+3. 打开它的操作菜单，选择回退到该部署。
+4. 核对目标并确认。
+5. 重新检查三个网页和留言。
+
+官方允许使用成功构建的生产部署回退，预览部署不能作为生产回退目标。[官方回退说明](https://developers.cloudflare.com/pages/configuration/rollbacks/)。
+
+### 16.2 再修源头
+
+Cloudflare 回退不会自动撤销 GitHub 代码。Git 项目应撤销/修复错误提交后正常推送，不要强制覆盖历史。
+
+direct 项目保留此前可用 ZIP，必要时重新上传旧包。
+
+代码回退不表示 DNS、Turnstile 主机名和 Secret 自动恢复。修改这些值前应私下记录；泄露过的密钥要在服务提供方撤销并重新配置。
+
+<a id="troubleshoot"></a>
+## 17. 常见问题和排错表
+
+| 问题 | 常见原因 | 处理 |
+|---|---|---|
+| 找不到仓库 | 账号或 GitHub 应用权限不对 | 确认本仓库和授权，不选其他项目 |
+| 进入 Worker 编辑器 | 创建错产品 | 返回创建 Pages |
+| 首页 404 | 输出目录错或 ZIP 套了外层 | Git 用 `site`，direct 根目录有首页 |
+| 样式图片 404 | 漏文件、目录或大小写变了 | 保持结构、整包部署 |
+| 子页面变首页 | 错加 SPA 全路径重写 | 本项目多页面，不随意加 `/* /index.html 200` |
+| 构建一直不结束 | 用了 `npm start` | 改为无框架配置 |
+| 留言接口 404 | direct 没有 Worker | 用正确 direct 包，或 Git 部署完整仓库 |
+| 验证码不显示 | 占位符没改、请求被阻止 | 检查两处 HTML 与浏览器网络 |
+| 只有某域名验证失败 | 未加入允许列表 | 填正确主机名，不带协议和路径 |
+| 加 Secret 还说没配置 | 项目/环境错、没重部署 | 核对生产环境并重部署 |
+| Telegram 收不到 | 没 Start、Chat ID 或 Token 错 | 第 10 节逐项检查 |
+| 邮件收不到 | 发信域名、FROM、TO 或垃圾箱 | 查看 Resend 投递记录 |
+| 域名 522 | 只加 DNS，没关联 Pages | 先 Custom domains 再查 CNAME |
+| HTTPS 未就绪 | DNS/证书尚未完成 | 查看后台状态，不乱改 SSL |
+| 仍显示旧版本 | 部署失败、旧预览或缓存 | 核对提交、生产地址后刷新 |
+| 客服和留言只有一项可用 | 两套独立配置 | 分别验收，不用一套结果代替另一套 |
+
+求助时记录：地址、时间、部署 ID/提交、HTTP 状态和不含密钥的提示。不要公开完整环境变量、Token、私人邮箱消息或含凭据的网络截图。
+
+<a id="acceptance"></a>
+## 18. 验收清单、可选命令和官方资料
+
+### 18.1 上线检查清单
+
+- [ ] 选择了正确仓库与 Pages 项目。
+- [ ] 三个页面能打开，图片、CSS 和 JS 无明显加载失败。
+- [ ] 电脑、手机均检查布局和操作。
+- [ ] 两处 Site Key 均填写，网页没有遗留占位。
+- [ ] Turnstile 允许实际访问主机名。
+- [ ] 生产 Secret 保存后已创建新部署。
+- [ ] 至少一个通知渠道真实收到测试留言。
+- [ ] 首页和统计页两处表单均测过。
+- [ ] Crisp 连接自己确认的工作区。
+- [ ] 正式域名和 HTTPS 正常，换域名后已重测。
+- [ ] 密钥未进入 GitHub、ZIP 或公开截图。
+- [ ] 保留可用版本和明确回退路径。
+
+### 18.2 可选：核对下载包
+
+在 ZIP 和校验文件目录打开 PowerShell：
 
 ```powershell
-cd D:\xmu\aprapp-clone
-git add .
-git commit -m "Update website"
-git push
+Get-FileHash -Algorithm SHA256 .\aprapp-cloudflare-direct-v1.0.5.zip
+Get-FileHash -Algorithm SHA256 .\aprapp-cloudflare-source-v1.0.5.zip
+Get-Content .\SHA256SUMS.txt
 ```
 
-## 第七步：在 Cloudflare Pages 连接 GitHub
+核对完整校验串，不只看文件名。不同版本校验值不同。
 
-1. 登录 Cloudflare Dashboard。
-2. 左侧进入 `Workers & Pages`。
-3. 点击 `Create application`。
-4. 选择 `Pages`，再选择 `Connect to Git` 或 `Import an existing Git repository`。
-5. 选择 GitHub，并授权 Cloudflare 访问刚才的私有仓库。
-6. 选择 `aprapp-clone`。
-7. Production branch 填写：
+### 18.3 可选：只查线上路由，不发送留言
 
-```text
-main
+```powershell
+$base = (Read-Host '输入网站完整 HTTPS 地址').TrimEnd('/')
+curl.exe -I "$base/"
+curl.exe -I "$base/premium/"
+curl.exe -I "$base/2020-statistics"
+curl.exe -i "$base/api/contact"
 ```
 
-8. Framework preset 选择：
+前三项应返回网页或正常跳转；最后 GET 预期 405。此检查不会主动发 Telegram/邮件，也不能代替真实送达验收。
 
-```text
-None
+### 18.4 可选：Wrangler 上传
+
+不会命令行的人可跳过。安装本项目要求的 Node.js 后，在**完整源码根目录**运行：
+
+```powershell
+npx wrangler login
+npx wrangler pages deploy site --project-name=HOST_PROJECT --branch=main
 ```
 
-9. Build command 填写：
+把 `HOST_PROJECT` 改成自己的实际项目名。此目录旁有 `functions`，Wrangler 可按官方流程处理。
 
-```text
-exit 0
-```
+若在 direct 解压目录上传，输出目录用当前目录 `.`，保留 `_worker.js`。Wrangler 接受文件夹，不接受 ZIP 作为输出目录。[官方命令](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
 
-10. Build output directory 填写：
+### 18.5 官方资料
 
-```text
-site
-```
+- [Git 集成](https://developers.cloudflare.com/pages/get-started/git-integration/)
+- [构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+- [直接上传与 Functions](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+- [高级模式](https://developers.cloudflare.com/pages/functions/advanced-mode/)
+- [变量与 Secret](https://developers.cloudflare.com/pages/functions/bindings/#secrets)
+- [Turnstile 创建](https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/)
+- [Turnstile 主机名](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/)
+- [Turnstile 后台验证](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
+- [自定义域名](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+- [回退](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+- [Telegram 教程](https://core.telegram.org/bots/tutorial)
+- [Telegram getUpdates](https://core.telegram.org/bots/api#getupdates)
+- [Resend 发信域名](https://resend.com/docs/dashboard/domains/introduction)
 
-11. Root directory 保持仓库根目录，不要改成 `site`。因为 Build output directory 已经填写了 `site`。
-12. 点击 `Save and Deploy`。
+**真正完成：三个网页正常、两处留言真实送达、客服与正式域名通过自己的验收，并能找到可用的回退版本。看到“部署成功”图标只是其中一步。**
 
-这一页每个项目具体填写如下：
-
-| 页面字段 | 填写值 | 含义/不要怎么填 |
-|---|---|---|
-| Project name | 例如 `aprapp-clone` | 决定默认 `pages.dev` 地址；只能使用 Cloudflare 接受的字符 |
-| Production branch | `main` | 正式上线分支，不是 Release 标签 |
-| Framework preset | `None` | 本项目是静态 HTML，不选 React/Next/Vue |
-| Build command | `exit 0` 或按界面允许留空 | 本项目不需要编译；不要填 `npm run build` |
-| Build output directory | `site` | GitHub 完整工程的网页目录；不要填 `/site`、`D:\...` 或仓库网址 |
-| Root directory | 留空/仓库根目录 | 不要再填 `site`，否则可能寻找 `site/site` |
-| Environment variables | 先可留空，部署后按 4.13–4.16 添加 | 密钥必须用 Secret/Encrypt |
-
-如果使用 Release 的直接上传 ZIP，则不填写 Production branch、Build command 或 output directory；应在 Direct Upload 页面上传 ZIP，ZIP 根目录必须直接包含 `index.html` 和 `_worker.js`。
-
-部署完成后会得到类似地址：
-
-```text
-https://aprapp-clone.pages.dev
-```
-
-如果首页 404，第一件事是确认 Build output directory 为 `site`，并确认仓库里存在 `site/index.html`。
-
-## 第八步：绑定自己的域名
-
-1. 打开 Cloudflare → Workers & Pages → 你的项目。
-2. 点击 `Custom domains`。
-3. 点击 `Set up a domain`。
-4. 输入你的域名，例如 `www.example.com`。
-5. 按提示确认 DNS 记录。
-
-如果绑定根域名 `example.com`，域名的 Nameserver 通常需要托管到 Cloudflare。绑定完成后等待证书状态变成 Active，再访问 HTTPS 地址。
-
-不要删除还在使用的旧 DNS 记录。正式切换前先用 `pages.dev` 地址完整测试。
-
-域名输入框只填写域名本身，例如 `www.example.com`，不要填写 `https://`、路径 `/index.html` 或端口。根域名填写 `example.com`，子域名填写 `www.example.com`；两者要同时使用时分别添加。
-
-## 第九步：以后每次修改如何自动上线
-
-GitHub 集成成功后，每次执行 `git push`，Cloudflare Pages 都会自动重新部署。流程是：
-
-```text
-修改文件 → 本地测试 → git add → git commit → git push → 等待 Cloudflare 部署完成
-```
-
-不要直接在 Cloudflare 线上临时改文件，否则 GitHub 源码和线上版本可能不一致。
-
-## 第十步：常见问题
-
-### 页面只有文字，没有样式
-
-确认发布目录是 `site`，并检查 `site/assets`、`site/premium/css` 是否已经上传。
-
-### 首页正常，Premium 或统计页 404
-
-确认以下文件存在：
-
-```text
-site\premium\index.html
-site\2020-statistics.html
-```
-
-文件名大小写必须一致。Cloudflare/Linux 对大小写比 Windows 严格。
-
-### 表单没有收到邮件
-
-这是预期现象：Cloudflare Pages 不运行 PHP。需要接入第三方表单、Pages Functions 或你自己的 API。
-
-### 客服按钮没反应
-
-按下面顺序检查：
-
-1. 查看三个 HTML 文件中的 Website ID 是否完全一致，不能多空格或少字符。
-2. Crisp → Settings → Workspace Settings → Information → `Domain` 应只填写正式访问域名，例如 `www.example.com`，不要带 `https://`。
-3. Crisp → Chatbox Settings → Security 中确认没有把聊天框锁到其他域名。
-4. Crisp → Chatbox Settings → Restrictions 中确认没有隐藏当前页面、国家、语言或 IP。
-5. 在 Network 确认 `https://client.crisp.chat/l.js` 已加载；脚本加载成功后，再点击页面内的“咨询详情”。
-6. 如果地址是 `*.pages.dev`，窗口转圈且实时连接出现 HTTP 451 或 WebSocket 异常，应改用已绑定的自定义域名验收，不要反复清 Cookie 或更换 ID。
-7. 自定义域名仍无反应时，用无痕窗口复测。仍失败就记录实际域名、时间和状态码，交给 Crisp 支持检查。
-
-### 视频打不开
-
-确认文件存在：
-
-```text
-site\assets\mp4\aprapp-video.mp4
-```
-
-### GitHub 更新了，Cloudflare 没更新
-
-进入 Cloudflare 项目的 Deployments，查看最新提交是否构建失败。确认生产分支仍为 `main`。
-
-## 第十一步：正式发布前最后确认
-
-- [ ] GitHub 仓库目前为 Private。
-- [ ] 原版 Crisp 和联系方式全部替换，Tawk.to 运行代码保持已删除。
-- [ ] 原品牌、域名、团队资料和价格全部替换。
-- [ ] 下载链接全部属于你。
-- [ ] 表单已连接你的服务并测试成功/失败状态。
-- [ ] 手机、平板、电脑布局都已检查。
-- [ ] 图片、字体、视频和文案具有使用授权。
-- [ ] 隐私政策说明了客服、分析和表单数据用途。
-- [ ] `pages.dev` 已完成网页和表单检查；自定义域名已完成原生 Crisp 打开、关闭、重开和收发验收。
-- [ ] 页面公开 Telegram 与后台 `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` 已分别配置。
-- [ ] 页面公开邮箱与后台 Resend 收发邮箱已分别配置。
-- [ ] Network 中不再请求原站域名、原 Crisp/Tawk 或原追踪标识。
-- [ ] 已生成新的 customized Release，不再把 baseline ZIP 当正式版本分发。
-
-## 第十二步：官方参考
-
-- Cloudflare Pages 静态 HTML：https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
-- GitHub 集成：https://developers.cloudflare.com/pages/get-started/git-integration/
-- 自定义域名：https://developers.cloudflare.com/pages/configuration/custom-domains/
-- 直接上传：https://developers.cloudflare.com/pages/get-started/direct-upload/
-- 自定义响应头：https://developers.cloudflare.com/pages/configuration/headers/
-
-如果你只记住一句话：**先替换所有原版账号和品牌，再把 GitHub 私有仓库连接到 Cloudflare，构建目录填写 `site`。**

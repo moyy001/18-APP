@@ -2,6 +2,12 @@
 
 Cloudflare Pages 发布目录：`site`
 
+## Cloudflare 部署：从这里开始
+
+- [详细部署教程：GitHub 自动部署、ZIP 上传、域名、验证码、通知及排错](CLOUDFLARE_DEPLOY_BEGINNER_GUIDE.md)。
+- [v1.0.5 发布与下载](https://github.com/moyy001/18-APP/releases/tag/v1.0.5)。
+- 教程按当前代码核对；页面布局、文字和图片不因文档更新而改变。
+
 ## 当前修复版（2026-09-14）
 
 本地原生客服已实测打开与关闭，当前预览 `http://127.0.0.1:8137/`；见 [原生客服本地验收](REPORTS/CRISP_NATIVE_LOCAL_2026-09-14.md)。
@@ -12,7 +18,7 @@ Cloudflare Pages 发布目录：`site`
 
 浏览器回归：先执行 `npm ci`、`npx playwright install chromium`，再运行 `npm run test:e2e`。测试会自动启动本地临时服务，覆盖三个页面、1440/768/390 三种宽度；验证码和表单响应模拟，Crisp SDK 在回归中省略以检查原生命令队列，不发送真实消息。结果和截图写入 `RECON/`，不能当作真实验证码、通知渠道或原生 Crisp 的上线验收。
 
-表单启用需要替换 HTML 中五处 `YOUR_TURNSTILE_SITE_KEY`，并配置 `TURNSTILE_SECRET_KEY` 和至少一个通知渠道；无需改动客服 ID。未提供真实配置时不会填入测试密钥或绕过验证码。
+表单启用需要替换 HTML 中两处 `YOUR_TURNSTILE_SITE_KEY`（主页、统计页各一处），并配置 `TURNSTILE_SECRET_KEY` 和至少一个通知渠道；无需改动客服 ID。未提供真实配置时不会填入测试密钥或绕过验证码。
 
 `functions/api/contact.js` 是各部署方式的唯一后端源码。修改后运行 `npm run build:worker` 更新直接上传版，`npm test` 和打包脚本会检查生成文件是否同步。
 
